@@ -64,7 +64,8 @@ export default async function RootLayout({
     <html lang={lang} className={`${redHatDisplay.variable} ${redHatText.variable}`} data-scroll-behavior="smooth">
       <body>
         <GoogleAnalyticsWrapper />
-        <NextIntlClientProvider messages={messages}>
+        {/* Only the namespaces that client components read. */}
+        <NextIntlClientProvider messages={{ consent: messages.consent, contactForm: messages.contactForm }}>
           <a className="skip-link" href="#main">{t('skipToContent')}</a>
           <Header locale={lang} legalLinks={legalLinks} showPetition={homePage.petition !== null} />
           <main id="main">{children}</main>

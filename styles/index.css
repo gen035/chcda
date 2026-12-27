@@ -27,7 +27,7 @@ body {
   margin: 0;
   background: var(--white);
   color: var(--text);
-  font: 400 19px/1.6 var(--body);
+  font: 400 1.1875rem/1.6 var(--body);
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--blue); }
@@ -36,9 +36,10 @@ p { margin: 0 0 18px; }
 p:last-child { margin-bottom: 0; }
 :lang(fr) :is(p, li, summary, strong) { text-wrap: pretty; } /* French runs longer: no word alone on a last line */
 h1, h2, h3 { margin: 0; font-family: var(--display); color: var(--blue); text-wrap: balance; }
-h1 { font-weight: 800; font-size: clamp(38px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -0.02em; }
-h2 { font-weight: 800; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.1; letter-spacing: -0.015em; }
-h3 { font-weight: 700; font-size: 28px; line-height: 1.2; }
+/* The vw cap keeps long words whole on narrow screens with a large browser font. */
+h1 { font-weight: 800; font-size: min(clamp(2.375rem, 5.2vw, 4.25rem), 12vw); line-height: 1.04; letter-spacing: -0.02em; }
+h2 { font-weight: 800; font-size: min(clamp(2rem, 3.6vw, 3rem), 10vw); line-height: 1.1; letter-spacing: -0.015em; }
+h3 { font-weight: 700; font-size: 1.75rem; line-height: 1.2; }
 button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--blue-mid); outline-offset: 3px; }
 .section--petition :focus-visible, .site-footer :focus-visible { outline-color: var(--white); }
@@ -65,31 +66,34 @@ button { font: inherit; cursor: pointer; }
   min-height: 58px; padding: 0 30px;
   border: 2px solid var(--blue); border-radius: var(--radius);
   background: var(--blue); color: var(--white);
-  font-weight: 700; font-size: 20px; text-decoration: none;
+  font-weight: 700; font-size: 1.25rem; text-decoration: none;
 }
 .button:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: var(--white); }
 .button--white, .button--outline { background: var(--white); color: var(--blue); }
 .button--white { border-color: var(--white); }
 .button--white:hover, .button--outline:hover { background: var(--sky); color: var(--blue); }
 .button--white:hover { border-color: var(--sky); }
-.button--compact { min-height: 54px; padding: 0 24px; font-size: 18px; }
+.button--compact { min-height: 54px; padding: 0 24px; font-size: 1.125rem; }
 .text-link { font-weight: 700; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
 
 /* 5. Header and hero ------------------------------------------ */
 .site-header { padding-block: 20px; background: var(--sky); }
 .site-header__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; }
+/* Padding cancelled by the margin: a 44px touch target that takes no more room. */
+.logo { margin-block: -4px; padding-block: 4px; }
 .logo img { width: clamp(212px, 20vw, 270px); }
-.main-nav { display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 18px; font-weight: 500; }
+.main-nav { display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 1.125rem; font-weight: 500; }
 .main-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .main-nav a:hover { text-decoration: underline; }
 .main-nav .main-nav__lang { font-weight: 700; text-decoration: underline; }
 
 .hero { padding-top: clamp(28px, 4vw, 56px); background: var(--sky); }
-.hero__content { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px; }
+.hero__content { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px; }
 .hero h1 { flex: 1 1 560px; min-width: 0; max-width: 720px; }
 .hero__intro { flex: 1 1 320px; min-width: 0; max-width: 400px; }
-.hero__intro > p { margin-bottom: 20px; font-size: 21px; line-height: 1.5; }
+.hero__intro .text-link { margin-block: -7px; padding-block: 7px; }
+.hero__intro > p { margin-bottom: 20px; font-size: 1.3125rem; line-height: 1.5; }
 .hero__scene {
   width: 100%; height: clamp(340px, 39vw, 620px);
   margin-top: -20px; margin-bottom: -1px;
@@ -99,18 +103,18 @@ button { font: inherit; cursor: pointer; }
 /* 6. Sections ------------------------------------------------- */
 .figures { position: relative; padding-block: clamp(28px, 4vw, 52px) clamp(48px, 6vw, 80px); background: var(--blue); color: var(--white); }
 .figures__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px 48px; }
-.figures p { margin: 0; font-size: 20px; text-wrap: pretty; }
-.figures strong { display: block; margin-bottom: 6px; font: 800 clamp(44px, 5vw, 64px)/1.1 var(--display); color: var(--sky); text-wrap: balance; }
+.figures p { margin: 0; font-size: 1.25rem; text-wrap: pretty; }
+.figures strong { display: block; margin-bottom: 6px; font: 800 clamp(2.75rem, 5vw, 4rem)/1.1 var(--display); color: var(--sky); text-wrap: balance; }
 
 .sizes { display: flex; align-items: flex-end; gap: 16px; }
 /* flex-grow is set from the area. The padding sits on the children: on the square it would skew the scale. */
 .size { --inset: clamp(14px, 2vw, 28px); display: flex; flex: 1 1 0; flex-direction: column; justify-content: space-between; min-width: 0; aspect-ratio: 1; margin: 0; }
-.size strong { margin: var(--inset) var(--inset) 0; font: 800 clamp(38px, 5.6vw, 80px)/1 var(--display); }
-.size span { margin: 0 var(--inset) var(--inset); font-weight: 700; font-size: clamp(17px, 1.8vw, 24px); line-height: 1.3; }
+.size strong { margin: var(--inset) var(--inset) 0; font: 800 clamp(2.375rem, 5.6vw, 5rem)/1 var(--display); }
+.size span { margin: 0 var(--inset) var(--inset); font-weight: 700; font-size: clamp(1.0625rem, 1.8vw, 1.5rem); line-height: 1.3; }
 .size--large { background: var(--sky); color: var(--blue); }
 .size--small { background: var(--blue-mid); color: var(--white); }
 
-.lead { font-size: 22px; line-height: 1.5; }
+.lead { font-size: 1.375rem; line-height: 1.5; }
 #members h3 { margin: clamp(44px, 5vw, 72px) 0 8px; }
 .reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); column-gap: 80px; margin: 0 0 36px; padding: 0; list-style: none; }
 .reasons li { padding: 20px 0; border-top: 2px solid var(--blue); }
@@ -126,7 +130,7 @@ button { font: inherit; cursor: pointer; }
 .faq summary {
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   min-height: 72px; padding: 12px 0; list-style: none; cursor: pointer;
-  font-weight: 700; font-size: 21px; line-height: 1.35; color: var(--blue);
+  font-weight: 700; font-size: 1.3125rem; line-height: 1.35; color: var(--blue);
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after, .close::before {
@@ -140,7 +144,7 @@ button { font: inherit; cursor: pointer; }
 .faq details > ul { padding-left: 24px; }
 .faq li + li { margin-top: 8px; }
 
-.email { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: clamp(19px, 2vw, 24px); overflow-wrap: anywhere; }
+.email { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: clamp(1.1875rem, 2vw, 1.5rem); overflow-wrap: anywhere; }
 
 /* 7. Form ----------------------------------------------------- */
 .form { display: grid; gap: 20px; }
@@ -159,16 +163,16 @@ button { font: inherit; cursor: pointer; }
 .form__error:empty { flex-basis: 0; } /* takes no line of its own until there is an error */
 
 /* 8. Footer --------------------------------------------------- */
-.site-footer { padding-block: clamp(40px, 5vw, 64px) 32px; background: var(--blue); color: var(--white); font-size: 18px; }
+.site-footer { padding-block: clamp(40px, 5vw, 64px) 32px; background: var(--blue); color: var(--white); font-size: 1.125rem; }
 .site-footer__columns { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px 64px; }
 .site-footer__logo { flex: none; width: 282px; align-self: flex-start; margin-right: auto; }
 .site-footer nav { display: flex; flex-direction: column; align-items: flex-start; }
 .site-footer nav a, .site-footer nav button {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0;
-  border: 0; background: none; color: var(--white); text-decoration: underline;
+  border: 0; background: none; color: var(--white); text-decoration: underline; overflow-wrap: anywhere;
 }
 .site-footer nav a:hover, .site-footer nav button:hover { color: var(--sky); }
-.site-footer__legal { margin-top: 32px; font-size: 16px; }
+.site-footer__legal { margin-top: 32px; font-size: 1rem; }
 
 /* 9. Cookies -------------------------------------------------- */
 /* Room to scroll into view whatever the fixed banner covers, the focused element included. */
@@ -179,12 +183,12 @@ body { padding-bottom: var(--banner-height, 0px); }
   position: fixed; inset: auto 0 0; z-index: 10; max-height: 70vh; overflow-y: auto;
   padding-block: 24px; border-top: 6px solid var(--blue);
   background: var(--white); box-shadow: 0 -6px 24px rgb(27 35 80 / 18%);
-  font-size: 18px; line-height: 1.5;
+  font-size: 1.125rem; line-height: 1.5;
 }
 .cookie-banner__row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 48px; }
 .cookie-banner__text { flex: 1 1 400px; min-width: 0; display: flex; align-items: center; gap: 24px; }
 .cookie-banner__text > img { flex: none; }
-.cookie-banner h2 { margin-bottom: 4px; font-size: 24px; line-height: 1.2; letter-spacing: 0; }
+.cookie-banner h2 { margin-bottom: 4px; font-size: 1.5rem; line-height: 1.2; letter-spacing: 0; }
 .cookie-banner .text-link { display: inline-block; }
 .cookie-banner__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .link-button { min-height: 54px; padding: 0 12px; border: 0; background: none; color: var(--blue); font-weight: 700; text-decoration: underline; }
@@ -192,18 +196,18 @@ body { padding-bottom: var(--banner-height, 0px); }
 .cookie-dialog {
   width: calc(100% - 32px); max-width: 680px; max-height: calc(100vh - 32px); overflow-y: auto;
   padding: clamp(22px, 4vw, 40px); border: 0; border-radius: 12px;
-  background: var(--white); color: var(--text); font-size: 18px; line-height: 1.5;
+  background: var(--white); color: var(--text); font-size: 1.125rem; line-height: 1.5;
 }
 .cookie-dialog::backdrop { background: rgb(31 43 112 / 85%); }
 .cookie-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
-.cookie-dialog h2 { font-size: clamp(28px, 4vw, 36px); line-height: 1.2; }
+.cookie-dialog h2 { min-width: 0; font-size: min(clamp(1.75rem, 4vw, 2.25rem), 9vw); line-height: 1.2; overflow-wrap: break-word; }
 .close { flex: none; display: grid; place-items: center; width: 48px; height: 48px; margin: -4px -10px 0 0; padding: 0; border: 0; background: none; color: var(--blue); }
-.cookie-option { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 20px 0; border-top: 2px solid var(--sky); font-size: 17px; }
-.cookie-option h3, .cookie-option b { display: block; margin-bottom: 4px; font: 700 20px/1.3 var(--body); color: var(--blue); }
+.cookie-option { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 20px 0; border-top: 2px solid var(--sky); font-size: 1.0625rem; }
+.cookie-option h3, .cookie-option b { display: block; margin-bottom: 4px; font: 700 1.25rem/1.3 var(--body); color: var(--blue); }
 .cookie-option label { cursor: pointer; text-wrap: pretty; }
 .cookie-option__fixed { flex: none; padding-top: 2px; color: var(--blue); }
 .cookie-dialog__actions { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 28px; border-top: 2px solid var(--sky); }
-.cookie-dialog__actions .button { flex: 1 1 200px; font-size: 18px; }
+.cookie-dialog__actions .button { flex: 1 1 200px; font-size: 1.125rem; }
 
 .switch { appearance: none; flex: none; position: relative; width: 64px; height: 36px; margin: 0; border-radius: 18px; background: var(--switch-off); cursor: pointer; }
 .switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--white); transition: left .15s; }
@@ -217,13 +221,28 @@ body { padding-bottom: var(--banner-height, 0px); }
   .cookie-banner__actions .button { flex: 1 1 130px; padding: 0 10px; }
   .cookie-banner__actions .link-button { order: 1; flex: 1 1 100%; min-height: 44px; }
 }
-@media (max-width: 360px) {
+/* In em, these two follow the browser's font size: 360px and 288px at the default 16px. */
+@media (max-width: 22.5em) {
   :lang(fr) .cookie-option { gap: 12px; } /* "Personnalisation" beside its switch */
   :lang(fr) .cookie-option:has(> .cookie-option__fixed) { flex-direction: column; gap: 4px; } /* "Toujours actifs" below */
+}
+@media (max-width: 18em) {
+  .cookie-dialog .cookie-option { flex-direction: column; gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .switch::after { transition: none; }
+}
+
+/* Without JavaScript the settings cannot open, and no optional cookie is ever set. */
+@media (scripting: none) {
+  .site-footer nav button { display: none; }
+}
+/* On paper the fixed banner would cover every sheet, and the menu leads nowhere. */
+@media print {
+  body { padding-bottom: 0; }
+  .cookie-banner, .main-nav { display: none; }
+  .prose h2, .prose h3 { break-after: avoid; }
 }
 
 /* 10. Policy pages and 404 ------------------------------------ */
@@ -231,8 +250,8 @@ body { padding-bottom: var(--banner-height, 0px); }
 .title-band h1, .not-found h1 { hyphens: auto; overflow-wrap: break-word; }
 
 .prose { max-width: 47ch; overflow-wrap: break-word; } /* about 70 characters per line */
-.prose h2 { margin: 48px 0 16px; font-size: clamp(28px, 4vw, 36px); line-height: 1.2; }
-.prose h3 { margin: 32px 0 12px; font-size: 22px; line-height: 1.3; }
+.prose h2 { margin: 48px 0 16px; font-size: clamp(1.75rem, 4vw, 2.25rem); line-height: 1.2; }
+.prose h3 { margin: 32px 0 12px; font-size: 1.375rem; line-height: 1.3; }
 .prose > :first-child { margin-top: 0; }
 .prose ul, .prose ol { margin: 0 0 18px; padding-left: 24px; }
 .prose li + li { margin-top: 8px; }
@@ -241,4 +260,4 @@ body { padding-bottom: var(--banner-height, 0px); }
 .not-found { min-height: 60vh; }
 .not-found h1, .not-found p { max-width: 720px; }
 .not-found h1 { margin-bottom: 24px; }
-.not-found p { margin-bottom: 32px; font-size: 22px; line-height: 1.5; }
+.not-found p { margin-bottom: 32px; font-size: 1.375rem; line-height: 1.5; }
