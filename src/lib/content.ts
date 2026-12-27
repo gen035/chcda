@@ -1,7 +1,7 @@
 import { cache } from 'react';
 
 import { routing } from '@/i18n/routing';
-import { contentfulRequest } from './contentful-client';
+import { contentfulRequest } from './contentful';
 
 export type Locale = (typeof routing.locales)[number];
 
