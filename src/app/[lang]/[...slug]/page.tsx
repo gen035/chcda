@@ -8,16 +8,15 @@ import Block from '@/components/Block';
 import NotFound from '@/app/[lang]/not-found';
 
 interface PageProps {
-  params: {
+  params: Promise<{
     lang: string;
-    slug: string;
-  };
+    slug: string[];
+  }>;
 }
 
 export async function generateMetadata({ params }: PageProps) {
   const preview = process.env.NEXT_NODE_ENV === 'development';
-  const slug = params?.slug[0];
-  const locale = params.lang;
+  const { lang: locale, slug: [slug] } = await params;
   
   const pageVariables = {
     preview,
@@ -50,8 +49,7 @@ export async function generateMetadata({ params }: PageProps) {
 
 const Page = async ({ params }: PageProps) => {
   const preview = process.env.NEXT_NODE_ENV === 'development';
-  const slug = params?.slug[0];
-  const locale = params.lang;
+  const { lang: locale, slug: [slug] } = await params;
 
    const pageVariables = {
     preview,

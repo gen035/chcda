@@ -6,15 +6,14 @@ import { mappedMetaData } from '@/api/mapping/metadata';
 import { GET_METADATA } from '@/api/queries/metadata';
 import { GET_PAGE } from '@/api/queries/page';
 interface PageProps {
-  params: {
+  params: Promise<{
     lang: string;
-    slug: string;
-  };
+  }>;
 }
 const preview = process.env.NEXT_NODE_ENV === 'development';
 
 export async function generateMetadata({ params }: PageProps) {
-  const locale = params.lang;
+  const { lang: locale } = await params;
 
   const pageVariables = {
     preview,
@@ -46,7 +45,7 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 const Page = async ({ params }: PageProps) => {
-  const locale = params.lang;
+  const { lang: locale } = await params;
   const pageVariables = {
     preview,
     slug: '/',

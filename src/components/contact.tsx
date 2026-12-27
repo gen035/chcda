@@ -1,7 +1,7 @@
 "use client"
 import React, { FC, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import emailjs from 'emailjs-com';
+import emailjs from '@emailjs/browser';
 
 const ContactForm: FC = () => {
   const t = useTranslations('contact.form');

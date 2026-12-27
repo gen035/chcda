@@ -1,6 +1,6 @@
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, unstable_setRequestLocale } from 'next-intl/server';
-import Cookies from 'js-cookie';
+import { notFound } from 'next/navigation';
+import { hasLocale, NextIntlClientProvider } from 'next-intl';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 
 import { fetchData } from '@/api/fetchContentfulData';
 import { GET_SETTINGS } from '@/api/queries/settings';
@@ -17,11 +17,13 @@ import Footer from '@/components/footer';
 import GoogleAnalyticsWrapper from '@/components/GoogleAnalyticsWrapper';
 import Header from '@/components/header';
 
+import { routing } from '@/i18n/routing';
+
 import '../../../styles/index.scss';
 
 
 export function generateStaticParams() {
-  return ['fr','en'].map((locale) => ({locale}));
+  return routing.locales.map((lang) => ({lang}));
 }
 
 export default async function RootLayout({
@@ -29,9 +31,12 @@ export default async function RootLayout({
   params
 }: {
   children: React.ReactNode
-  params: { lang: string }
+  params: Promise<{ lang: string }>
 }) {
-  unstable_setRequestLocale(params.lang);
+  const { lang } = await params;
+  if (!hasLocale(routing.locales, lang)) notFound();
+
+  setRequestLocale(lang);
   const messages = await getMessages();
   const preview = process.env.NEXT_NODE_ENV === 'development';
   const settingsVariables = {
@@ -42,13 +47,13 @@ export default async function RootLayout({
   const footerVariables = {
     preview,
     id: "1ACHOxB5btutff7Hq34R25",
-    locale: `${params.lang}-CA`
+    locale: `${lang}-CA`
   };
 
   const headerVariables = {
     preview,
     id: "4EbJ1SccXAaI1AQstM6duj",
-    locale: `${params.lang}-CA`
+    locale: `${lang}-CA`
   }
 
   const settings = await fetchData(GET_SETTINGS, settingsVariables);
@@ -56,16 +61,16 @@ export default async function RootLayout({
   const header = await fetchData(GET_HEADER, headerVariables);
 
   return (
-    <html lang={params.lang}>
+    <html lang={lang}>
       <head></head>
       <body>
         <GoogleAnalyticsWrapper />
         <NextIntlClientProvider messages={messages}>
-          <Header data={mappedHeaderData(header)} locale={params.lang} />
+          <Header data={mappedHeaderData(header)} locale={lang} />
             {children}
-            <CookieBanner locale={params.lang} />
+            <CookieBanner locale={lang} />
             <CookieModal />
-          <Footer data={mappedFooterData(footer)} settings={mappedSettingsData(settings)} locale={params.lang} />
+          <Footer data={mappedFooterData(footer)} settings={mappedSettingsData(settings)} locale={lang} />
         </NextIntlClientProvider>
       </body>
     </html>
