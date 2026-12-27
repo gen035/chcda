@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 
 import type { HomePage } from '@/lib/content';
 
-export default function Homes({ entryId, homes }: { entryId: string; homes: HomePage['homes'] }) {
+export default function Homes({ homes }: { homes: HomePage['homes'] }) {
   const t = useTranslations('homes');
   // The Canadian format: the French one groups thousands with U+202F, which the font lacks.
   const numbers = new Intl.NumberFormat(`${useLocale()}-CA`);
@@ -14,7 +14,7 @@ export default function Homes({ entryId, homes }: { entryId: string; homes: Home
   ];
 
   return (
-    <section className="section" id="homes" data-ccid={entryId}>
+    <section className="section" id="homes" data-ccid={homes.id}>
       <div className="container split split--center">
         <div className="split__narrow">
           <h2>{homes.heading}</h2>

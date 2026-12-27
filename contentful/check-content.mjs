@@ -3,19 +3,22 @@ import { readFileSync } from 'node:fs';
 
 const LOCALES = ['en-CA', 'fr-CA'];
 
-// Field ids per content type, from the content model.
+// Field ids per seed file, from the content model.
 const TYPES = {
   homePage: {
-    translated: [
-      'seoTitle', 'seoDescription', 'heroHeading', 'heroIntro',
-      'figure1Value', 'figure1Label', 'figure2Value', 'figure2Label', 'figure3Value', 'figure3Label',
-      'homesHeading', 'homesBody', 'membersHeading', 'membersLead', 'membersBody',
-      'reasonsHeading', 'reasons', 'membersNote',
-      'petitionHeading', 'petitionBody', 'petitionButton', 'petitionUrl',
-      'faqHeading', 'contactHeading', 'contactIntro',
-    ],
-    plain: ['largeHomeName', 'largeHomeArea', 'smallHomeName', 'smallHomeArea', 'showPetition', 'faqItems'],
+    translated: ['seoTitle', 'seoDescription'],
+    plain: ['hero', 'figures', 'homes', 'members', 'petition', 'faq', 'contact'],
   },
+  heroSection: { translated: ['heading', 'intro'], plain: [] },
+  figuresSection: { translated: ['value1', 'label1', 'value2', 'label2', 'value3', 'label3'], plain: [] },
+  homesSection: {
+    translated: ['heading', 'body'],
+    plain: ['largeHomeName', 'largeHomeArea', 'smallHomeName', 'smallHomeArea'],
+  },
+  membersSection: { translated: ['heading', 'lead', 'body', 'reasonsHeading', 'reasons', 'note'], plain: [] },
+  petitionSection: { translated: ['heading', 'body', 'button', 'url'], plain: ['visible'] },
+  faqSection: { translated: ['heading'], plain: ['items'] },
+  contactSection: { translated: ['heading', 'intro'], plain: [] },
   faqItems: { translated: ['question', 'answer'], plain: ['openByDefault'] },
   legalPages: { translated: ['title', 'slug', 'seoDescription', 'body'], plain: ['kind'] },
   siteSettings: { translated: ['applyUrl', 'legalName'], plain: ['email', 'facebookUrl'] },
@@ -52,10 +55,10 @@ for (const [name, { translated, plain }] of Object.entries(TYPES)) {
   }
 }
 
-const faqIds = new Set(content.faqItems.map((item) => item.id));
-for (const page of content.homePage) {
-  for (const id of page.faqItems ?? []) {
-    if (!faqIds.has(id)) errors.push(`homePage.json: faqItems refers to "${id}", which is not in faqItems.json`);
+const ids = new Set(Object.values(content).flatMap((entries) => entries.map((entry) => entry.id)));
+for (const [name, entries] of Object.entries(content)) {
+  for (const { entry: id } of entries.flatMap((entry) => Object.values(entry).flat())) {
+    if (id && !ids.has(id)) errors.push(`${name}.json: links to "${id}", which is in no seed file`);
   }
 }
 

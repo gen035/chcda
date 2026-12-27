@@ -1,6 +1,6 @@
 [
   {
-    "id": "home-page",
+    "id": "dcOCUrxvyAwPFv8ValvSa2",
     "seoTitle": {
       "en-CA": "La cité des ainés | Cooperative housing for people 55 and over",
       "fr-CA": "La cité des ainés | Coopérative d’habitation pour les 55 ans et plus"
@@ -9,121 +9,26 @@
       "en-CA": "Housing cooperative for people aged 55 and over in the Laurentians. Affordable, sustainable and safe homes in a community its residents run together.",
       "fr-CA": "Coopérative d’habitation pour les personnes de 55 ans et plus dans les Laurentides. Des logements abordables, durables et sécuritaires, dans une communauté gérée par ses résidents."
     },
-    "heroHeading": {
-      "en-CA": "Cooperative housing for people 55 and over in the Laurentians",
-      "fr-CA": "Coopérative d’habitation pour les 55 ans et plus dans les Laurentides"
+    "hero": {
+      "entry": "ckIe7KZHQQFJMS0rtQ5zSx"
     },
-    "heroIntro": {
-      "en-CA": "Affordable, sustainable and safe homes in a community its residents run together.",
-      "fr-CA": "Des logements abordables, durables et sécuritaires, dans une communauté gérée par ses résidents."
+    "figures": {
+      "entry": "QUKIvdBAsyjvolsWFByS2h"
     },
-    "figure1Value": {
-      "en-CA": "10 to 25%",
-      "fr-CA": "10 à 25 %"
+    "homes": {
+      "entry": "m2EKoZ1Ac9jYpYiynCCVTp"
     },
-    "figure1Label": {
-      "en-CA": "below market price, at least",
-      "fr-CA": "sous le prix du marché, au minimum"
+    "members": {
+      "entry": "Ki4rnlJ1edppKmmXjKRT72"
     },
-    "figure2Value": {
-      "en-CA": "1,200 sq ft",
-      "fr-CA": "1 200 pi²"
+    "petition": {
+      "entry": "iTplPW7bA2zdrEekebzLfl"
     },
-    "figure2Label": {
-      "en-CA": "for a 4½, approximately",
-      "fr-CA": "pour un 4½, environ"
+    "faq": {
+      "entry": "7YC4nN3axdBJw4azWVEZPX"
     },
-    "figure3Value": {
-      "en-CA": "55 and over",
-      "fr-CA": "55 ans et plus"
-    },
-    "figure3Label": {
-      "en-CA": "retired or not",
-      "fr-CA": "à la retraite ou non"
-    },
-    "homesHeading": {
-      "en-CA": "Larger homes than traditional co-op housing",
-      "fr-CA": "Des logements plus grands que dans les coopératives traditionnelles"
-    },
-    "homesBody": {
-      "en-CA": "Our goal is to offer middle-income members rents well below those of private seniors’ residences (RPAs) or recently built private rentals.\n\nThe homes will be comfortable, energy efficient, innovative and safe.",
-      "fr-CA": "Notre but est d’offrir à nos membres à revenus moyens des loyers bien inférieurs à ceux des résidences privées pour aînés (RPA) ou des logements locatifs privés récents.\n\nLes logements seront confortables, écoénergétiques, innovants et sécuritaires."
-    },
-    "largeHomeName": "4½",
-    "largeHomeArea": 1200,
-    "smallHomeName": "3½",
-    "smallHomeArea": 850,
-    "membersHeading": {
-      "en-CA": "Members wanted",
-      "fr-CA": "Membres recherchés"
-    },
-    "membersLead": {
-      "en-CA": "We are looking for independent, middle-class people aged 55 and over to join a new generation of housing cooperatives.",
-      "fr-CA": "Nous recherchons des personnes autonomes de 55 ans et plus, de la classe moyenne, pour former une nouvelle génération de coopératives d’habitation."
-    },
-    "membersBody": {
-      "en-CA": "You are ready to get involved in community life, in a group that shares your values and your needs, today and in the future.",
-      "fr-CA": "Vous êtes prêts à vous impliquer dans la vie communautaire, au sein d’un groupe qui partage vos valeurs et vos besoins, aujourd’hui et demain."
-    },
-    "reasonsHeading": {
-      "en-CA": "Why people join",
-      "fr-CA": "Pourquoi devenir membre"
-    },
-    "reasons": {
-      "en-CA": [
-        "You plan to sell your house in a few years and buy or rent a quality condo.",
-        "RPAs and rental housing have become too expensive.",
-        "The average RPA rent in St-Jérôme and elsewhere is over **$1,800**.",
-        "Large, affordable housing is rare.",
-        "The housing crisis will continue, and prices will keep rising.",
-        "Mutual aid, solidarity, equity, sharing, respect, belonging and social activities will be at the heart of daily life."
-      ],
-      "fr-CA": [
-        "Vous prévoyez vendre votre maison dans quelques années pour acheter ou louer un condo de qualité.",
-        "Les RPA et les logements locatifs sont devenus trop chers.",
-        "Le loyer moyen en RPA à Saint-Jérôme et ailleurs dépasse **1 800 $**.",
-        "Les grands logements abordables sont rares.",
-        "La crise du logement va se poursuivre et les prix vont continuer d’augmenter.",
-        "L’entraide, la solidarité, l’équité, le partage, le respect, le sentiment d’appartenance et les activités sociales seront au cœur du quotidien."
-      ]
-    },
-    "membersNote": {
-      "en-CA": "The number of homes will be limited.",
-      "fr-CA": "Le nombre de logements sera limité."
-    },
-    "showPetition": true,
-    "petitionHeading": {
-      "en-CA": "Petition for a truly accessible PHAQ",
-      "fr-CA": "Pétition pour un PHAQ réellement accessible"
-    },
-    "petitionBody": {
-      "en-CA": "We are calling for changes to Québec’s Affordable Housing Program (PHAQ) to support small and medium-sized municipalities, and to make it easier for housing cooperatives and non-profits to access more grants.\n\nWe ask for:\n\n- a reduced municipal contribution\n- increased subsidies\n- commitments extended to up to 50 years\n\nThese changes would finally allow a rapid response to the urgent need for social and affordable housing.",
-      "fr-CA": "Nous demandons des modifications au Programme d’habitation abordable Québec (PHAQ) afin de soutenir les petites et moyennes municipalités et de faciliter l’accès des coopératives d’habitation et des OBNL à davantage de subventions.\n\nNous demandons :\n\n- une contribution municipale réduite\n- des subventions augmentées\n- des engagements prolongés jusqu’à 50 ans\n\nCes changements permettraient enfin de répondre rapidement aux besoins urgents en logements sociaux et abordables."
-    },
-    "petitionButton": {
-      "en-CA": "Sign the petition",
-      "fr-CA": "Signer la pétition"
-    },
-    "petitionUrl": {
-      "en-CA": "https://docs.google.com/forms/d/e/1FAIpQLSe2RqZqwvbLYEVtjyhtAj9IXegCwC0TYuWdzvL0FPJ1zfJErw/viewform",
-      "fr-CA": "https://docs.google.com/forms/d/e/1FAIpQLSe2RqZqwvbLYEVtjyhtAj9IXegCwC0TYuWdzvL0FPJ1zfJErw/viewform"
-    },
-    "faqHeading": {
-      "en-CA": "How a seniors’ cooperative works",
-      "fr-CA": "Comment fonctionne une coopérative pour aînés"
-    },
-    "faqItems": [
-      "faq-what-is-a-cooperative",
-      "faq-who-can-join",
-      "faq-why-a-cooperative"
-    ],
-    "contactHeading": {
-      "en-CA": "Contact us",
-      "fr-CA": "Écrivez-nous"
-    },
-    "contactIntro": {
-      "en-CA": "Write to us with the form, or by email:",
-      "fr-CA": "Utilisez le formulaire ou écrivez-nous par courriel :"
+    "contact": {
+      "entry": "2gDSHhMEcBZnzQl9fUhuKi"
     }
   }
 ]

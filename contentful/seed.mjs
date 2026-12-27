@@ -21,28 +21,37 @@ try {
 }
 
 const DEFAULT_LOCALE = 'en-CA';
-// In publishing order: the home page links to the FAQ items.
+// In publishing order: linked entries come before the entries that link to them.
 const FILES = [
   ['faqItem', 'faqItems'],
+  ['heroSection', 'heroSection'],
+  ['figuresSection', 'figuresSection'],
+  ['homesSection', 'homesSection'],
+  ['membersSection', 'membersSection'],
+  ['petitionSection', 'petitionSection'],
+  ['faqSection', 'faqSection'],
+  ['contactSection', 'contactSection'],
   ['legalPage', 'legalPages'],
   ['siteSettings', 'siteSettings'],
   ['homePage', 'homePage'],
 ];
-const TRANSLATED = (value) => typeof value === 'object' && !Array.isArray(value);
 
-const link = (id) => ({ sys: { type: 'Link', linkType: 'Entry', id } });
+const link = ({ entry }) => ({ sys: { type: 'Link', linkType: 'Entry', id: entry } });
+
+/** In the seed files a link is `{ "entry": id }`, and other objects hold one value per locale. */
+const toField = (value) => {
+  if (Array.isArray(value)) return { [DEFAULT_LOCALE]: value.map(link) };
+  if (typeof value !== 'object') return { [DEFAULT_LOCALE]: value };
+  return value.entry ? { [DEFAULT_LOCALE]: link(value) } : value;
+};
+
 const read = (url) => JSON.parse(readFileSync(url, 'utf8'));
 
 const entries = FILES.flatMap(([contentType, file]) =>
   read(new URL(`./content/${file}.json`, import.meta.url)).map(({ id, ...values }) => ({
     id,
     contentType,
-    fields: Object.fromEntries(
-      Object.entries(values).map(([name, value]) => {
-        if (name === 'faqItems') return [name, { [DEFAULT_LOCALE]: value.map(link) }];
-        return [name, TRANSLATED(value) ? value : { [DEFAULT_LOCALE]: value }];
-      }),
-    ),
+    fields: Object.fromEntries(Object.entries(values).map(([name, value]) => [name, toField(value)])),
   })),
 );
 

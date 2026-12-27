@@ -19,6 +19,7 @@ export interface Home {
 }
 
 export interface Petition {
+  id: string;
   heading: string;
   /** Markdown. */
   body: string;
@@ -37,9 +38,10 @@ export interface FaqItem {
 export interface HomePage {
   id: string;
   seo: { title: string; description: string };
-  hero: { heading: string; intro: string };
-  figures: Figure[];
+  hero: { id: string; heading: string; intro: string };
+  figures: { id: string; items: Figure[] };
   homes: {
+    id: string;
     heading: string;
     /** Markdown. */
     body: string;
@@ -47,6 +49,7 @@ export interface HomePage {
     small: Home;
   };
   members: {
+    id: string;
     heading: string;
     lead: string;
     body: string;
@@ -55,10 +58,10 @@ export interface HomePage {
     reasons: string[];
     note: string;
   };
-  /** Null when the section is switched off. */
+  /** Null when the section is switched off or unpublished. */
   petition: Petition | null;
-  faq: { heading: string; items: FaqItem[] };
-  contact: { heading: string; intro: string };
+  faq: { id: string; heading: string; items: FaqItem[] };
+  contact: { id: string; heading: string; intro: string };
 }
 
 export interface LegalPage {
@@ -83,8 +86,10 @@ export interface Settings {
 
 const CONTENTFUL_LOCALES: Record<Locale, string> = { fr: 'fr-CA', en: 'en-CA' };
 
-const HOME_PAGE_ID = 'home-page';
-const SETTINGS_ID = 'site-settings';
+// The entries there is only one of. Their ids are set by contentful/content, so they are the same
+// in every environment.
+const HOME_PAGE_ID = 'dcOCUrxvyAwPFv8ValvSa2';
+const SETTINGS_ID = 'j4NHSDFnIttEuFsoaSYzr3';
 
 /** Contentful returns null for any empty field, whatever the content model requires. */
 type Nullable<T> = { [K in keyof T]: T[K] | null };
@@ -101,87 +106,51 @@ function required<T extends object, K extends keyof T & string>(
   return value;
 }
 
+/** `required` for several fields of one entry. */
+const reader =
+  <T extends object>(type: string, entry: T) =>
+  <K extends keyof T & string>(field: K) =>
+    required(type, entry, field);
+
+type EntryFields<T> = { sys: { id: string } } & Nullable<T>;
+type Texts<K extends string> = Record<K, string>;
+
 type HomePageFields = Nullable<
-  Record<
-    | 'seoTitle'
-    | 'seoDescription'
-    | 'heroHeading'
-    | 'heroIntro'
-    | 'figure1Value'
-    | 'figure1Label'
-    | 'figure2Value'
-    | 'figure2Label'
-    | 'figure3Value'
-    | 'figure3Label'
-    | 'homesHeading'
-    | 'homesBody'
-    | 'largeHomeName'
-    | 'smallHomeName'
-    | 'membersHeading'
-    | 'membersLead'
-    | 'membersBody'
-    | 'reasonsHeading'
-    | 'membersNote'
-    | 'petitionHeading'
-    | 'petitionBody'
-    | 'petitionButton'
-    | 'petitionUrl'
-    | 'faqHeading'
-    | 'contactHeading'
-    | 'contactIntro',
-    string
-  > & {
-    largeHomeArea: number;
-    smallHomeArea: number;
-    reasons: (string | null)[];
-    showPetition: boolean;
-    faqItemsCollection: { items: (FaqItemFields | null)[] };
+  Texts<'seoTitle' | 'seoDescription'> & {
+    hero: EntryFields<Texts<'heading' | 'intro'>>;
+    figures: EntryFields<Texts<`${'value' | 'label'}${1 | 2 | 3}`>>;
+    homes: EntryFields<
+      Texts<'heading' | 'body' | 'largeHomeName' | 'smallHomeName'> & { largeHomeArea: number; smallHomeArea: number }
+    >;
+    members: EntryFields<
+      Texts<'heading' | 'lead' | 'body' | 'reasonsHeading' | 'note'> & { reasons: (string | null)[] }
+    >;
+    petition: EntryFields<Texts<'heading' | 'body' | 'button' | 'url'> & { visible: boolean }>;
+    faq: EntryFields<
+      Texts<'heading'> & { itemsCollection: { items: (EntryFields<Omit<FaqItem, 'id'>> | null)[] } }
+    >;
+    contact: EntryFields<Texts<'heading' | 'intro'>>;
   }
 >;
-
-type FaqItemFields = { sys: { id: string } } & Nullable<Omit<FaqItem, 'id'>>;
 
 const HOME_PAGE_QUERY = `
   query HomePage($id: String!, $locale: String!, $preview: Boolean!) {
     homePage(id: $id, locale: $locale, preview: $preview) {
       seoTitle
       seoDescription
-      heroHeading
-      heroIntro
-      figure1Value
-      figure1Label
-      figure2Value
-      figure2Label
-      figure3Value
-      figure3Label
-      homesHeading
-      homesBody
-      largeHomeName
-      largeHomeArea
-      smallHomeName
-      smallHomeArea
-      membersHeading
-      membersLead
-      membersBody
-      reasonsHeading
-      reasons
-      membersNote
-      showPetition
-      petitionHeading
-      petitionBody
-      petitionButton
-      petitionUrl
-      faqHeading
-      faqItemsCollection(limit: 50) {
-        items {
-          sys { id }
-          question
-          answer
-          openByDefault
+      hero { sys { id } heading intro }
+      figures { sys { id } value1 label1 value2 label2 value3 label3 }
+      homes { sys { id } heading body largeHomeName largeHomeArea smallHomeName smallHomeArea }
+      members { sys { id } heading lead body reasonsHeading reasons note }
+      petition { sys { id } visible heading body button url }
+      faq {
+        sys { id }
+        heading
+        itemsCollection(limit: 50) {
+          items { sys { id } question answer openByDefault }
         }
       }
-      contactHeading
-      contactIntro
+      contact { sys { id } heading intro }
     }
   }
 `;
@@ -193,42 +162,53 @@ export const getHomePage = cache(async (locale: Locale): Promise<HomePage> => {
   });
   if (!homePage) throw new Error(`Contentful entry "${HOME_PAGE_ID}" of type "homePage" was not found.`);
 
-  const get = <K extends keyof HomePageFields>(field: K) => required('homePage', homePage, field);
+  const page = reader('homePage', homePage);
+  const hero = reader('heroSection', page('hero'));
+  const figures = reader('figuresSection', page('figures'));
+  const homes = reader('homesSection', page('homes'));
+  const members = reader('membersSection', page('members'));
+  const petition = homePage.petition && reader('petitionSection', homePage.petition);
+  const faq = reader('faqSection', page('faq'));
+  const contact = reader('contactSection', page('contact'));
   const figure = (number: 1 | 2 | 3): Figure => ({
-    value: get(`figure${number}Value`),
-    label: get(`figure${number}Label`),
+    value: figures(`value${number}`),
+    label: figures(`label${number}`),
   });
 
   return {
     id: HOME_PAGE_ID,
-    seo: { title: get('seoTitle'), description: get('seoDescription') },
-    hero: { heading: get('heroHeading'), intro: get('heroIntro') },
-    figures: [figure(1), figure(2), figure(3)],
+    seo: { title: page('seoTitle'), description: page('seoDescription') },
+    hero: { id: hero('sys').id, heading: hero('heading'), intro: hero('intro') },
+    figures: { id: figures('sys').id, items: [figure(1), figure(2), figure(3)] },
     homes: {
-      heading: get('homesHeading'),
-      body: get('homesBody'),
-      large: { name: get('largeHomeName'), area: get('largeHomeArea') },
-      small: { name: get('smallHomeName'), area: get('smallHomeArea') },
+      id: homes('sys').id,
+      heading: homes('heading'),
+      body: homes('body'),
+      large: { name: homes('largeHomeName'), area: homes('largeHomeArea') },
+      small: { name: homes('smallHomeName'), area: homes('smallHomeArea') },
     },
     members: {
-      heading: get('membersHeading'),
-      lead: get('membersLead'),
-      body: get('membersBody'),
-      reasonsHeading: get('reasonsHeading'),
-      reasons: get('reasons').filter((reason) => reason !== null),
-      note: get('membersNote'),
+      id: members('sys').id,
+      heading: members('heading'),
+      lead: members('lead'),
+      body: members('body'),
+      reasonsHeading: members('reasonsHeading'),
+      reasons: members('reasons').filter((reason) => reason !== null),
+      note: members('note'),
     },
-    petition: get('showPetition')
+    petition: petition?.('visible')
       ? {
-          heading: get('petitionHeading'),
-          body: get('petitionBody'),
-          button: get('petitionButton'),
-          url: get('petitionUrl'),
+          id: petition('sys').id,
+          heading: petition('heading'),
+          body: petition('body'),
+          button: petition('button'),
+          url: petition('url'),
         }
       : null,
     faq: {
-      heading: get('faqHeading'),
-      items: get('faqItemsCollection')
+      id: faq('sys').id,
+      heading: faq('heading'),
+      items: faq('itemsCollection')
         .items.filter((item) => item !== null)
         .map((item) => ({
           id: item.sys.id,
@@ -237,7 +217,7 @@ export const getHomePage = cache(async (locale: Locale): Promise<HomePage> => {
           openByDefault: required('faqItem', item, 'openByDefault'),
         })),
     },
-    contact: { heading: get('contactHeading'), intro: get('contactIntro') },
+    contact: { id: contact('sys').id, heading: contact('heading'), intro: contact('intro') },
   };
 });
 

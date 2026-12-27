@@ -47,14 +47,14 @@ export default async function Page({ params }: PageProps) {
   ]);
 
   return (
-    <>
-      <Hero entryId={id} hero={hero} applyUrl={settings.applyUrl} />
-      <Figures entryId={id} figures={figures} />
-      <Homes entryId={id} homes={homes} />
-      <Members entryId={id} members={members} applyUrl={settings.applyUrl} />
-      {petition && <Petition entryId={id} petition={petition} />}
-      <Faq entryId={id} faq={faq} />
-      <Contact entryId={id} contact={contact} settings={settings} />
-    </>
+    <div data-ccid={id}>
+      <Hero hero={hero} applyUrl={settings.applyUrl} />
+      <Figures figures={figures} />
+      <Homes homes={homes} />
+      <Members members={members} applyUrl={settings.applyUrl} />
+      {petition && <Petition petition={petition} />}
+      <Faq faq={faq} />
+      <Contact contact={contact} settings={settings} />
+    </div>
   );
 }

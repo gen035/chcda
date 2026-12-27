@@ -54,13 +54,13 @@ export default async function Page({ params }: PageProps) {
   const { page } = await findPage(params);
 
   return (
-    <>
-      <div className="title-band" data-ccid={page.id}>
+    <div data-ccid={page.id}>
+      <div className="title-band">
         <div className="container">
           <h1>{page.title}</h1>
         </div>
       </div>
-      <div className="section" data-ccid={page.id}>
+      <div className="section">
         <div className="container">
           <div className="prose">
             {/* The page title is the only h1. */}
@@ -68,6 +68,6 @@ export default async function Page({ params }: PageProps) {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }

@@ -1,0 +1,43 @@
+[
+  {
+    "id": "Ki4rnlJ1edppKmmXjKRT72",
+    "heading": {
+      "en-CA": "Members wanted",
+      "fr-CA": "Membres recherchés"
+    },
+    "lead": {
+      "en-CA": "We are looking for independent, middle-class people aged 55 and over to join a new generation of housing cooperatives.",
+      "fr-CA": "Nous recherchons des personnes autonomes de 55 ans et plus, de la classe moyenne, pour former une nouvelle génération de coopératives d’habitation."
+    },
+    "body": {
+      "en-CA": "You are ready to get involved in community life, in a group that shares your values and your needs, today and in the future.",
+      "fr-CA": "Vous êtes prêts à vous impliquer dans la vie communautaire, au sein d’un groupe qui partage vos valeurs et vos besoins, aujourd’hui et demain."
+    },
+    "reasonsHeading": {
+      "en-CA": "Why people join",
+      "fr-CA": "Pourquoi devenir membre"
+    },
+    "reasons": {
+      "en-CA": [
+        "You plan to sell your house in a few years and buy or rent a quality condo.",
+        "RPAs and rental housing have become too expensive.",
+        "The average RPA rent in St-Jérôme and elsewhere is over **$1,800**.",
+        "Large, affordable housing is rare.",
+        "The housing crisis will continue, and prices will keep rising.",
+        "Mutual aid, solidarity, equity, sharing, respect, belonging and social activities will be at the heart of daily life."
+      ],
+      "fr-CA": [
+        "Vous prévoyez vendre votre maison dans quelques années pour acheter ou louer un condo de qualité.",
+        "Les RPA et les logements locatifs sont devenus trop chers.",
+        "Le loyer moyen en RPA à Saint-Jérôme et ailleurs dépasse **1 800 $**.",
+        "Les grands logements abordables sont rares.",
+        "La crise du logement va se poursuivre et les prix vont continuer d’augmenter.",
+        "L’entraide, la solidarité, l’équité, le partage, le respect, le sentiment d’appartenance et les activités sociales seront au cœur du quotidien."
+      ]
+    },
+    "note": {
+      "en-CA": "The number of homes will be limited.",
+      "fr-CA": "Le nombre de logements sera limité."
+    }
+  }
+]
