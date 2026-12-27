@@ -9,6 +9,7 @@ import CookieModal from '@/components/CookieModal';
 import Footer from '@/components/footer';
 import GoogleAnalyticsWrapper from '@/components/GoogleAnalyticsWrapper';
 import Header from '@/components/header';
+import ThemeScript from '@/components/ThemeScript';
 
 import { routing } from '@/i18n/routing';
 import { getHomePage, getLegalLinks, getSettings } from '@/lib/content';
@@ -61,7 +62,16 @@ export default async function RootLayout({
   const cookiePolicyHref = `/${lang}/${legalLinks.cookies[lang].slug}`;
 
   return (
-    <html lang={lang} className={`${redHatDisplay.variable} ${redHatText.variable}`} data-scroll-behavior="smooth">
+    // The theme script adds `data-theme` before React hydrates.
+    <html
+      lang={lang}
+      className={`${redHatDisplay.variable} ${redHatText.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <ThemeScript />
+      </head>
       <body>
         <GoogleAnalyticsWrapper />
         {/* Only the namespaces that client components read. */}

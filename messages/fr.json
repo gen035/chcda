@@ -11,11 +11,14 @@
     "membership": "Devenir membre",
     "petition": "Pétition",
     "contact": "Contact",
-    "language": "English"
+    "language": "English",
+    "darkMode": "Mode sombre",
+    "lightMode": "Mode clair"
   },
   "hero": {
     "askQuestion": "Poser une question",
     "imageAlt": "Illustration d’une résidence de trois étages à pignons devant des collines bleues, avec des voisins à l’extérieur",
+    "imageAltNight": "Illustration de la résidence la nuit, fenêtres allumées sous la pleine lune",
     "figuresLabel": "Chiffres clés"
   },
   "homes": {
@@ -62,8 +65,13 @@
     "signature": "{name}, {year}"
   },
   "notFoundPage": {
-    "title": "Page introuvable",
-    "body": "Nous n’avons pas trouvé la page que vous cherchiez. Elle a peut-être été déplacée ou supprimée.",
-    "home": "Retour à l’accueil"
+    "metaTitle": "Page introuvable",
+    "title": "Nous ne trouvons pas cette page",
+    "body": "L’adresse contient peut-être une erreur, ou la page a été déplacée.",
+    "home": "Aller à l’accueil",
+    "contact": "Nous écrire",
+    "otherLanguage": "Page not found. <link>Go to the English home page</link>",
+    "sceneAlt": "Illustration d’un corridor avec les portes 402 à 406. La porte du 404 est ouverte sur un salon, et un chat assis sur le paillasson regarde à l’intérieur",
+    "sceneAltNight": "Illustration d’un corridor avec les portes 402 à 406. La porte du 404 est ouverte sur un salon éclairé par une lampe, et un chat assis sur le paillasson regarde à l’intérieur"
   }
 }

@@ -11,11 +11,14 @@
     "membership": "Membership",
     "petition": "Petition",
     "contact": "Contact",
-    "language": "Français"
+    "language": "Français",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode"
   },
   "hero": {
     "askQuestion": "Ask a question",
     "imageAlt": "Illustration of a gabled three-storey residence in front of blue hills, with neighbours outside",
+    "imageAltNight": "Illustration of the residence at night, windows lit under a full moon",
     "figuresLabel": "Key figures"
   },
   "homes": {
@@ -62,8 +65,13 @@
     "signature": "{name}, {year}"
   },
   "notFoundPage": {
-    "title": "Page not found",
-    "body": "We couldn’t find the page you were looking for. It may have been moved or removed.",
-    "home": "Back to the home page"
+    "metaTitle": "Page not found",
+    "title": "We can’t find this page",
+    "body": "The address may be mistyped, or the page may have moved.",
+    "home": "Go to the home page",
+    "contact": "Contact us",
+    "otherLanguage": "Page introuvable. <link>Aller à l’accueil en français</link>",
+    "sceneAlt": "Illustration of a hallway with doors 402 to 406. The door of 404 stands open on a living room, and a cat sits on the mat looking in",
+    "sceneAltNight": "Illustration of a hallway with doors 402 to 406. The door of 404 stands open on a living room lit by a lamp, and a cat sits on the mat looking in"
   }
 }

@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 import type { HomePage } from '@/lib/content';
+import ThemedScene from '../ThemedScene';
 
 interface HeroProps {
   hero: HomePage['hero'];
@@ -23,16 +23,7 @@ export default function Hero({ hero, applyUrl }: HeroProps) {
           </div>
         </div>
       </div>
-      <Image
-        className="hero__scene"
-        src="/images/hero.svg"
-        width={1440}
-        height={560}
-        alt={t('hero.imageAlt')}
-        loading="eager"
-        fetchPriority="high"
-        unoptimized
-      />
+      <ThemedScene name="hero" className="hero__scene" dayAlt={t('hero.imageAlt')} nightAlt={t('hero.imageAltNight')} />
     </section>
   );
 }
