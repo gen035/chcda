@@ -1,16 +1,7 @@
-import { Red_Hat_Display } from 'next/font/google';
+import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
-
-import { fetchData } from '@/api/fetchContentfulData';
-import { GET_SETTINGS } from '@/api/queries/settings';
-import { GET_FOOTER } from '@/api/queries/footer';
-import { GET_HEADER } from '@/api/queries/header';
-
-import { mappedFooterData } from '@/api/mapping/footer';
-import { mappedHeaderData } from '@/api/mapping/header';
-import { mappedSettingsData } from '@/api/mapping/settings';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 
 import CookieBanner from '@/components/CookieBanner';
 import CookieModal from '@/components/CookieModal';
@@ -19,10 +10,23 @@ import GoogleAnalyticsWrapper from '@/components/GoogleAnalyticsWrapper';
 import Header from '@/components/header';
 
 import { routing } from '@/i18n/routing';
+import { getHomePage, getLegalLinks, getSettings } from '@/lib/content';
 
 import '../../../styles/index.css';
 
-const redHatDisplay = Red_Hat_Display({ subsets: ['latin'], style: ['normal', 'italic'] });
+const redHatDisplay = localFont({
+  src: '../../fonts/red-hat-display-latin-wght-normal.woff2',
+  weight: '300 900',
+  display: 'swap',
+  variable: '--font-display',
+});
+
+const redHatText = localFont({
+  src: '../../fonts/red-hat-text-latin-wght-normal.woff2',
+  weight: '300 700',
+  display: 'swap',
+  variable: '--font-text',
+});
 
 export function generateStaticParams() {
   return routing.locales.map((lang) => ({lang}));
@@ -39,40 +43,25 @@ export default async function RootLayout({
   if (!hasLocale(routing.locales, lang)) notFound();
 
   setRequestLocale(lang);
-  const messages = await getMessages();
-  const preview = process.env.NEXT_NODE_ENV === 'development';
-  const settingsVariables = {
-    preview,
-    id: "4EEq37r3UhjLkLhaY2cpta"
-  };
-
-  const footerVariables = {
-    preview,
-    id: "1ACHOxB5btutff7Hq34R25",
-    locale: `${lang}-CA`
-  };
-
-  const headerVariables = {
-    preview,
-    id: "4EbJ1SccXAaI1AQstM6duj",
-    locale: `${lang}-CA`
-  }
-
-  const settings = await fetchData(GET_SETTINGS, settingsVariables);
-  const footer = await fetchData(GET_FOOTER, footerVariables);
-  const header = await fetchData(GET_HEADER, headerVariables);
+  const [messages, t, homePage, legalLinks, settings] = await Promise.all([
+    getMessages(),
+    getTranslations('common'),
+    getHomePage(lang),
+    getLegalLinks(),
+    getSettings(lang),
+  ]);
 
   return (
-    <html lang={lang} className={redHatDisplay.className}>
-      <head></head>
+    <html lang={lang} className={`${redHatDisplay.variable} ${redHatText.variable}`} data-scroll-behavior="smooth">
       <body>
         <GoogleAnalyticsWrapper />
         <NextIntlClientProvider messages={messages}>
-          <Header data={mappedHeaderData(header)} locale={lang} />
-            {children}
-            <CookieBanner locale={lang} />
-            <CookieModal />
-          <Footer data={mappedFooterData(footer)} settings={mappedSettingsData(settings)} locale={lang} />
+          <a className="skip-link" href="#main">{t('skipToContent')}</a>
+          <Header locale={lang} legalLinks={legalLinks} showPetition={homePage.petition !== null} />
+          <main id="main">{children}</main>
+          <Footer locale={lang} legalLinks={legalLinks} settings={settings} />
+          <CookieBanner locale={lang} />
+          <CookieModal />
         </NextIntlClientProvider>
       </body>
     </html>
