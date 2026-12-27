@@ -1,3 +1,7 @@
+import { notFound } from 'next/navigation';
+import { hasLocale } from 'next-intl';
+
+import { routing } from '@/i18n/routing';
 import Block from '@/components/Block';
 import ContactForm from '@/components/contact';
 import { fetchData } from '@/api/fetchContentfulData';
@@ -14,6 +18,7 @@ const preview = process.env.NEXT_NODE_ENV === 'development';
 
 export async function generateMetadata({ params }: PageProps) {
   const { lang: locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
 
   const pageVariables = {
     preview,
@@ -46,6 +51,7 @@ export async function generateMetadata({ params }: PageProps) {
 
 const Page = async ({ params }: PageProps) => {
   const { lang: locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   const pageVariables = {
     preview,
     slug: '/',
