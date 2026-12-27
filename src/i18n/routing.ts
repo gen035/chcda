@@ -8,5 +8,8 @@ export const routing = defineRouting({
   defaultLocale: 'fr',
 
   // Storing the language needs consent: src/proxy.ts handles the cookie
-  localeCookie: false
+  localeCookie: false,
+
+  // Pages carry their own `hreflang` links. The header would assume that both languages share a path.
+  alternateLinks: false
 });

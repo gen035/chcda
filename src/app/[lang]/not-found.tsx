@@ -1,20 +1,27 @@
-import React, { FC } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 
-const NotFound: FC = () => {
-  const t = useTranslations('notFound');
+import { SITE_NAME } from '@/lib/site';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('notFoundPage');
+
+  return { title: `${t('title')} | ${SITE_NAME}`, robots: { index: false, follow: false } };
+}
+
+export default function NotFound() {
+  const t = useTranslations('notFoundPage');
+  const locale = useLocale();
+
   return (
-    <div className="hero h-[110vh] bg-base-200">
-      <div className="hero-content text-center">
-        <div className="max-w-md">
-          <h1 className="text-4xl font-bold">{t('title')}</h1>
-          <p className="py-6">{t('content')}</p>
-          <Link href='/' className="btn btn-primary btn-gradient">{t('button')}</Link>
-        </div>
+    <div className="section section--sky not-found">
+      <div className="container">
+        <h1>{t('title')}</h1>
+        <p>{t('body')}</p>
+        <Link className="button" href={`/${locale}`}>{t('home')}</Link>
       </div>
     </div>
   );
-};
-
-export default NotFound;
+}

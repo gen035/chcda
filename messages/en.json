@@ -42,7 +42,8 @@
   "common": {
     "skipToContent": "Skip to content",
     "apply": "Apply now",
-    "logoAlt": "Coop d’habitation La cité des ainés"
+    "logoAlt": "Coop d’habitation La cité des ainés",
+    "shareImageAlt": "La cité des ainés logo above the illustration of the residence"
   },
   "nav": {
     "label": "Main",

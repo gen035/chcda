@@ -13,10 +13,14 @@ import Petition from '@/components/home/Petition';
 
 import { routing } from '@/i18n/routing';
 import { getHomePage, getSettings } from '@/lib/content';
+import { pageMetadata } from '@/lib/site';
 
 interface PageProps {
   params: Promise<{ lang: string }>;
 }
+
+// Only the two languages exist: any other first segment is an unknown address.
+export const dynamicParams = false;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang } = await params;
@@ -24,16 +28,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const { seo } = await getHomePage(lang);
 
-  return {
+  return pageMetadata({
+    locale: lang,
     title: seo.title,
     description: seo.description,
-    openGraph: {
-      type: 'website',
-      url: `https://lacitedesaines.ca/${lang}`,
-      title: seo.title,
-      description: seo.description,
-    },
-  };
+    paths: { fr: '/fr', en: '/en' },
+  });
 }
 
 export default async function Page({ params }: PageProps) {

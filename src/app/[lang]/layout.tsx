@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
@@ -11,6 +12,7 @@ import Header from '@/components/header';
 
 import { routing } from '@/i18n/routing';
 import { getHomePage, getLegalLinks, getSettings } from '@/lib/content';
+import { IS_STAGING, SITE_URL } from '@/lib/site';
 
 import '../../../styles/index.css';
 
@@ -27,6 +29,11 @@ const redHatText = localFont({
   display: 'swap',
   variable: '--font-text',
 });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  robots: { index: !IS_STAGING, follow: !IS_STAGING },
+};
 
 export function generateStaticParams() {
   return routing.locales.map((lang) => ({lang}));

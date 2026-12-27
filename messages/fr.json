@@ -42,7 +42,8 @@
   "common": {
     "skipToContent": "Aller au contenu",
     "apply": "Demande d’admission",
-    "logoAlt": "Coop d’habitation La cité des ainés"
+    "logoAlt": "Coop d’habitation La cité des ainés",
+    "shareImageAlt": "Logo La cité des ainés au-dessus de l’illustration de la résidence"
   },
   "nav": {
     "label": "Principal",
