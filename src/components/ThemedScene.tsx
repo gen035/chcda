@@ -4,9 +4,30 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { useState, useSyncExternalStore } from 'react';
 
+import heroDay from '@/images/hero-day.svg';
+import heroDayAnimated from '@/images/hero-day-animated.svg';
+import heroNight from '@/images/hero-night.svg';
+import heroNightAnimated from '@/images/hero-night-animated.svg';
+import notFoundDay from '@/images/not-found-day.svg';
+import notFoundDayAnimated from '@/images/not-found-day-animated.svg';
+import notFoundNight from '@/images/not-found-night.svg';
+import notFoundNightAnimated from '@/images/not-found-night-animated.svg';
+
+// Imported, not served from public/: the address then changes with the drawing. The stylesheet
+// depends on its proportions, so a browser must never pair it with an older copy.
+const FILES = {
+  hero: {
+    day: { still: heroDay, animated: heroDayAnimated },
+    night: { still: heroNight, animated: heroNightAnimated },
+  },
+  'not-found': {
+    day: { still: notFoundDay, animated: notFoundDayAnimated },
+    night: { still: notFoundNight, animated: notFoundNightAnimated },
+  },
+};
+
 interface ThemedSceneProps {
-  /** Files in public/images: `<name>-{day,night}.svg` and their `-animated` versions. */
-  name: 'hero' | 'not-found';
+  name: keyof typeof FILES;
   className: string;
   dayAlt: string;
   nightAlt: string;
@@ -26,20 +47,18 @@ export default function ThemedScene({ name, className, dayAlt, nightAlt }: Theme
   // False in the server HTML: without JavaScript there is no button that would do nothing.
   const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
   const scenes = [
-    { time: 'day', theme: 'only-light', alt: dayAlt },
-    { time: 'night', theme: 'only-dark', alt: nightAlt },
+    { files: FILES[name].day, theme: 'only-light', alt: dayAlt },
+    { files: FILES[name].night, theme: 'only-dark', alt: nightAlt },
   ];
 
   return (
     <div className="scene">
-      {scenes.map(({ time, theme, alt }) => (
-        <picture className={theme} key={time}>
-          <source media="(prefers-reduced-motion: reduce)" srcSet={`/images/${name}-${time}.svg`} />
+      {scenes.map(({ files, theme, alt }) => (
+        <picture className={theme} key={theme}>
+          <source media="(prefers-reduced-motion: reduce)" srcSet={files.still.src} />
           <Image
             className={className}
-            src={`/images/${name}-${time}${paused ? '' : '-animated'}.svg`}
-            width={3200}
-            height={560}
+            src={paused ? files.still : files.animated}
             alt={alt}
             loading="eager"
             unoptimized
