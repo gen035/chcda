@@ -15,7 +15,7 @@ export default function Contact({ contact, settings }: ContactProps) {
     <section className="section section--sky" id="contact">
       <div className="container split">
         <div className="split__narrow">
-          <h2>{contact.heading}</h2>
+          <h2 id="contact-heading">{contact.heading}</h2>
           <p>{contact.intro}</p>
           <p><a className="email" href={`mailto:${settings.email}`}>{settings.email}</a></p>
           <p>
@@ -24,7 +24,7 @@ export default function Contact({ contact, settings }: ContactProps) {
             })}
           </p>
         </div>
-        <ContactForm email={settings.email} />
+        <ContactForm email={settings.email} labelledBy="contact-heading" />
       </div>
     </section>
   );

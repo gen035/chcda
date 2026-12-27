@@ -24,7 +24,7 @@
   "contactForm": {
     "name": "Name",
     "email": "Email",
-    "subject": "Subject",
+    "subject": "Subject (optional)",
     "message": "Message",
     "submit": "Send",
     "sending": "Sending…",

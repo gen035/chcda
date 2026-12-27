@@ -6,7 +6,8 @@ import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useSyncExternalStore } from 'react';
 
-import { readConsent, saveConsent, subscribeConsent, syncLocaleCookie } from '@/lib/consent';
+import { type Choice, readConsent, saveConsent, subscribeConsent, syncLocaleCookie } from '@/lib/consent';
+import { focusMain } from './CookieModal';
 import CookieSettingsButton from './CookieSettingsButton';
 
 /** Tells the stylesheet how much of the page the fixed banner covers. */
@@ -33,6 +34,11 @@ export default function CookieBanner({ policyHref }: { policyHref: string }) {
 
   if (!consent || consent.decided) return null;
 
+  const choose = (choice: Choice) => {
+    saveConsent(choice, locale);
+    focusMain();
+  };
+
   return (
     <section className="cookie-banner" aria-label={t('bannerLabel')} ref={reserveSpace}>
       <div className="container cookie-banner__row">
@@ -50,14 +56,14 @@ export default function CookieBanner({ policyHref }: { policyHref: string }) {
           <button
             className="button button--compact"
             type="button"
-            onClick={() => saveConsent({ analytics: false, personalization: false }, locale)}
+            onClick={() => choose({ analytics: false, personalization: false })}
           >
             {t('essentialsOnly')}
           </button>
           <button
             className="button button--compact"
             type="button"
-            onClick={() => saveConsent({ analytics: true, personalization: true }, locale)}
+            onClick={() => choose({ analytics: true, personalization: true })}
           >
             {t('acceptAll')}
           </button>

@@ -6,17 +6,21 @@ import { useTranslations } from 'next-intl';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-/** The contact form. `email` is the address offered when sending is not possible. */
-export default function ContactForm({ email }: { email: string }) {
+/**
+ * The contact form. `email` is the address offered when sending is not possible; `labelledBy` is
+ * the id of the heading that names the form.
+ */
+export default function ContactForm({ email, labelledBy }: { email: string; labelledBy: string }) {
   const t = useTranslations('contactForm');
   const [status, setStatus] = useState<Status>('idle');
   // A second submit can arrive before the next render, so the state cannot guard against it.
   const sending = useRef(false);
-  const success = useRef<HTMLParagraphElement>(null);
+  const container = useRef<HTMLDivElement>(null);
 
-  // The form is gone once sent: move focus to the message that replaced it.
+  // The form is gone once sent: move focus to what is left of it. The focus target is named by the
+  // heading, so that the message is read only once, by the live region.
   useEffect(() => {
-    if (status === 'sent') success.current?.focus();
+    if (status === 'sent') container.current?.focus();
   }, [status]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -52,47 +56,53 @@ export default function ContactForm({ email }: { email: string }) {
     }
   };
 
-  if (status === 'sent') {
-    return (
-      <p ref={success} className="split__wide" role="status" tabIndex={-1}>
-        {t('success')}
-      </p>
-    );
-  }
+  const sent = status === 'sent';
 
-  // Without JavaScript, the action opens the visitor's own email program, as in the reference.
   return (
-    <form className="split__wide form" action={`mailto:${email}`} method="post" encType="text/plain" onSubmit={handleSubmit}>
-      <div className="form__pair">
-        <div className="field">
-          <label htmlFor="name">{t('name')}</label>
-          <input id="name" name="name" type="text" autoComplete="name" required />
-        </div>
-        <div className="field">
-          <label htmlFor="email">{t('email')}</label>
-          <input id="email" name="email" type="email" autoComplete="email" required />
-        </div>
-      </div>
-      <div className="field">
-        <label htmlFor="subject">{t('subject')}</label>
-        <input id="subject" name="subject" type="text" />
-      </div>
-      <div className="field">
-        <label htmlFor="message">{t('message')}</label>
-        <textarea id="message" name="message" rows={5} required />
-      </div>
-      <div hidden>
-        <input type="text" name="honeypot" tabIndex={-1} autoComplete="off" />
-      </div>
-      <div className="actions">
-        {/* aria-disabled, not disabled: a disabled button drops the keyboard focus. */}
-        <button className="button" type="submit" aria-disabled={status === 'sending'}>
-          {status === 'sending' ? t('sending') : t('submit')}
-        </button>
-        <p className="form__error" role="alert">
-          {status === 'error' && t('error', { email })}
-        </p>
-      </div>
-    </form>
+    <div
+      className="split__wide"
+      ref={container}
+      {...(sent && { role: 'group', 'aria-labelledby': labelledBy, tabIndex: -1 })}
+    >
+      {/* Without JavaScript, the action opens the visitor's own email program, as in the reference. */}
+      {!sent && (
+        <form className="form" aria-labelledby={labelledBy} action={`mailto:${email}`} method="post" encType="text/plain" onSubmit={handleSubmit}>
+          <div className="form__pair">
+            <div className="field">
+              <label htmlFor="name">{t('name')}</label>
+              <input id="name" name="name" type="text" autoComplete="name" required />
+            </div>
+            <div className="field">
+              <label htmlFor="email">{t('email')}</label>
+              <input id="email" name="email" type="email" autoComplete="email" required />
+            </div>
+          </div>
+          <div className="field">
+            <label htmlFor="subject">{t('subject')}</label>
+            <input id="subject" name="subject" type="text" />
+          </div>
+          <div className="field">
+            <label htmlFor="message">{t('message')}</label>
+            <textarea id="message" name="message" rows={5} required />
+          </div>
+          <div hidden>
+            <input type="text" name="honeypot" tabIndex={-1} autoComplete="off" />
+          </div>
+          <div className="actions">
+            {/* aria-disabled, not disabled: a disabled button drops the keyboard focus. */}
+            <button className="button" type="submit" aria-disabled={status === 'sending'}>
+              {status === 'sending' ? t('sending') : t('submit')}
+            </button>
+            <p className="form__error" role="alert">
+              {status === 'error' && t('error', { email })}
+            </p>
+          </div>
+        </form>
+      )}
+      {/* Always present: a live region only announces changes made after it appears. */}
+      <p className={sent ? undefined : 'visually-hidden'} role="status">
+        {sent ? t('success') : status === 'sending' && t('sending')}
+      </p>
+    </div>
   );
 }

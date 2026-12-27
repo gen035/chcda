@@ -6,6 +6,11 @@ import { type Choice, readConsent, saveConsent } from '@/lib/consent';
 
 const DIALOG_ID = 'cookie-settings';
 
+/** Where focus goes once the banner is gone, so that it does not fall back to the start of the page. */
+export function focusMain() {
+  document.getElementById('main')!.focus({ preventScroll: true });
+}
+
 /** Opens the settings with the saved choice. Focus goes back to `opener` when they close. */
 export function openCookieSettings(opener: HTMLElement) {
   const dialog = document.getElementById(DIALOG_ID) as HTMLDialogElement;
@@ -18,6 +23,7 @@ export function openCookieSettings(opener: HTMLElement) {
     () => {
       // The banner's own button is gone once a choice is saved.
       if (opener.isConnected) opener.focus();
+      else focusMain();
     },
     { once: true },
   );

@@ -24,7 +24,7 @@
   "contactForm": {
     "name": "Nom",
     "email": "Courriel",
-    "subject": "Sujet",
+    "subject": "Sujet (facultatif)",
     "message": "Message",
     "submit": "Envoyer",
     "sending": "Envoi en cours…",
