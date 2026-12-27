@@ -40,7 +40,7 @@ Page text, questions, policies, links and the contact email are edited in Conten
 
 - A published change appears within about five minutes. The first visit after that delay may still show the old page; reload.
 - On staging, drafts appear within seconds.
-- The home page entry links to one entry per section. Only the petition can be hidden, with "Show this section" or by unpublishing it. Unpublishing another section or the site settings changes nothing on the site, but the next deployment fails. Unpublishing a policy does the same and turns its page into a 404.
+- The home page entry links to one entry per section. Only the petition can be hidden, with "Show this section" or by unpublishing it. Unpublishing another section, the site settings or a policy does not remove it: the site keeps showing the last published version, and the next deployment may fail until it is published again.
 - Changing the web address of a policy page breaks existing links, and the new address only works after a redeploy. Publish the change, wait five minutes, then redeploy; a normal redeploy is enough, with or without the build cache.
 
 ## Contentful scripts
