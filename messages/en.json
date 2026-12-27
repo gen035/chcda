@@ -38,5 +38,71 @@
     "title": "Oops! Page Not Found",
     "content": "We couldn't find the page you were looking for. It might have been removed, had its name changed, or is temporarily unavailable.",
     "button": "Back"
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "apply": "Apply now",
+    "logoAlt": "Coop d’habitation La cité des ainés"
+  },
+  "nav": {
+    "label": "Main",
+    "homes": "The homes",
+    "membership": "Membership",
+    "petition": "Petition",
+    "contact": "Contact",
+    "language": "Français"
+  },
+  "hero": {
+    "askQuestion": "Ask a question",
+    "imageAlt": "Illustration of a gabled three-storey residence in front of blue hills, with neighbours outside",
+    "figuresLabel": "Key figures"
+  },
+  "homes": {
+    "about": "about {area, number} sq ft"
+  },
+  "contactForm": {
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "submit": "Send",
+    "sending": "Sending…",
+    "success": "Thank you! Your message has been sent. We will get back to you shortly.",
+    "error": "Your message could not be sent. Please try again, or write to us at {email}.",
+    "news": "For news, <link>follow us on Facebook</link>."
+  },
+  "consent": {
+    "bannerLabel": "Cookies",
+    "title": "Your choice on cookies",
+    "text": "We use cookies to give you the best experience on our site.",
+    "policyLink": "Read our cookie policy",
+    "settings": "Settings",
+    "essentialsOnly": "Essentials only",
+    "acceptAll": "Accept all",
+    "settingsTitle": "Cookie settings",
+    "settingsIntro": "Choose which cookies we can use.",
+    "close": "Close without saving",
+    "essentials": "Essentials",
+    "essentialsDescription": "Needed for a smooth and secure site. They do not collect personal data or track you for marketing.",
+    "alwaysOn": "Always on",
+    "analytics": "Analytics",
+    "analyticsDescription": "Help us understand how visitors use our website, so we can improve it.",
+    "personalization": "Personalization",
+    "personalizationDescription": "Remembers your language for your next visit.",
+    "save": "Save my choices"
+  },
+  "footer": {
+    "contactLabel": "Contact and social",
+    "legalLabel": "Legal",
+    "facebook": "Follow us on Facebook",
+    "privacyPolicy": "Privacy policy",
+    "cookiePolicy": "Cookie policy",
+    "cookieSettings": "Cookie settings",
+    "signature": "{name}, {year}"
+  },
+  "notFoundPage": {
+    "title": "Page not found",
+    "body": "We couldn’t find the page you were looking for. It may have been moved or removed.",
+    "home": "Back to the home page"
   }
 }

@@ -38,5 +38,71 @@
     "title": "Oups ! Page Non Trouvée",
     "content": "Nous n'avons pas trouvé la page que vous cherchiez. Elle a peut-être été supprimée, son nom a été changé, ou elle est temporairement indisponible.",
     "button": "Retour"
+  },
+  "common": {
+    "skipToContent": "Aller au contenu",
+    "apply": "Demande d’admission",
+    "logoAlt": "Coop d’habitation La cité des ainés"
+  },
+  "nav": {
+    "label": "Principal",
+    "homes": "Les logements",
+    "membership": "Devenir membre",
+    "petition": "Pétition",
+    "contact": "Contact",
+    "language": "English"
+  },
+  "hero": {
+    "askQuestion": "Poser une question",
+    "imageAlt": "Illustration d’une résidence de trois étages à pignons devant des collines bleues, avec des voisins à l’extérieur",
+    "figuresLabel": "Chiffres clés"
+  },
+  "homes": {
+    "about": "environ {area, number} pi²"
+  },
+  "contactForm": {
+    "name": "Nom",
+    "email": "Courriel",
+    "subject": "Sujet",
+    "message": "Message",
+    "submit": "Envoyer",
+    "sending": "Envoi en cours…",
+    "success": "Merci ! Votre message a été envoyé. Nous vous répondrons sous peu.",
+    "error": "Votre message n’a pas pu être envoyé. Veuillez réessayer ou nous écrire à {email}.",
+    "news": "Pour les nouvelles, <link>suivez-nous sur Facebook</link>."
+  },
+  "consent": {
+    "bannerLabel": "Témoins",
+    "title": "Votre choix concernant les témoins",
+    "text": "Nous utilisons des témoins (cookies) pour mesurer la fréquentation du site.",
+    "policyLink": "Consulter la politique de cookies",
+    "settings": "Paramètres",
+    "essentialsOnly": "Essentiels seulement",
+    "acceptAll": "Tout accepter",
+    "settingsTitle": "Paramètres des témoins",
+    "settingsIntro": "Choisissez les témoins que nous pouvons utiliser.",
+    "close": "Fermer sans enregistrer",
+    "essentials": "Essentiels",
+    "essentialsDescription": "Nécessaires au bon fonctionnement et à la sécurité du site. Ils ne recueillent pas de renseignements personnels et ne vous suivent pas à des fins de marketing.",
+    "alwaysOn": "Toujours actifs",
+    "analytics": "Analyse",
+    "analyticsDescription": "Nous aide à comprendre comment le site est utilisé afin de l’améliorer.",
+    "personalization": "Personnalisation",
+    "personalizationDescription": "Mémorise votre langue pour votre prochaine visite.",
+    "save": "Enregistrer mes choix"
+  },
+  "footer": {
+    "contactLabel": "Contact et réseaux sociaux",
+    "legalLabel": "Mentions légales",
+    "facebook": "Suivez-nous sur Facebook",
+    "privacyPolicy": "Politique de confidentialité",
+    "cookiePolicy": "Politique de cookies",
+    "cookieSettings": "Paramètres des témoins",
+    "signature": "{name}, {year}"
+  },
+  "notFoundPage": {
+    "title": "Page introuvable",
+    "body": "Nous n’avons pas trouvé la page que vous cherchiez. Elle a peut-être été déplacée ou supprimée.",
+    "home": "Retour à l’accueil"
   }
 }
