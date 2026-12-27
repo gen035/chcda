@@ -20,7 +20,7 @@ import Header from '@/components/header';
 
 import { routing } from '@/i18n/routing';
 
-import '../../../styles/index.scss';
+import '../../../styles/index.css';
 
 const redHatDisplay = Red_Hat_Display({ subsets: ['latin'], style: ['normal', 'italic'] });
 

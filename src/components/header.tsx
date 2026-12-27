@@ -15,7 +15,7 @@ const Header: FC<HeaderProps> = ({ data, locale }) => {
   return (
     <div className="navbar bg-base-100 bg-transparent relative z-10">
       <div className="flex-1">
-        {data.logo && <Link href={homeLink}><img className="w-[200px]" src={data.logo.url ?? ''} title={data.logo.title ?? ''}/></Link>}
+        {data.logo && <Link href={homeLink} className="inline-block"><img className="w-[200px]" src={data.logo.url ?? ''} title={data.logo.title ?? ''}/></Link>}
       </div>
       <div className="flex-none">
         <Link href={langSwitcher} className="btn btn-primary btn-gradient">{displayLocale}</Link>

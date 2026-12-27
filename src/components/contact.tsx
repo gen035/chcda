@@ -97,24 +97,24 @@ const ContactForm: FC = () => {
   };
     
   return (
-    <section className="max-w-screen-md mx-auto p-4 z-10">
+    <section className="max-w-(--breakpoint-md) mx-auto p-4 z-10">
       <h1 className='text-center text-gradient text-primary mb-4'>Contact</h1>
       {!formSent ? (
         <>
           <form className='flex flex-col'>
-            <label className={`input input-bordered flex items-center gap-2 mb-4 ${errors.name ? 'input-error' : ''}`}>
+            <label className={`input w-full text-base flex items-center gap-2 mb-4 ${errors.name ? 'input-error' : ''}`}>
               {t('name')}
               <input type="text" className="grow" name="name" value={formData.name} onChange={handleChange} />
             </label>
-            <label className={`input input-bordered flex items-center gap-2 mb-4 ${errors.email ? 'input-error' : ''}`}>
+            <label className={`input w-full text-base flex items-center gap-2 mb-4 ${errors.email ? 'input-error' : ''}`}>
               {t('email')}
               <input type="text" className="grow" name="email" placeholder="email@email.com" value={formData.email} onChange={handleChange} />
             </label>
-            <label className={`input input-bordered flex items-center gap-2 mb-4 ${errors.subject ? 'input-error' : ''}`}>
+            <label className={`input w-full text-base flex items-center gap-2 mb-4 ${errors.subject ? 'input-error' : ''}`}>
               {t('subject')}
               <input type="text" className="grow" name="subject" value={formData.subject} onChange={handleChange} />
             </label>
-            <textarea placeholder="Message" className={`textarea textarea-bordered textarea-lg w-full mb-4 ${errors.message ? 'textarea-error' : ''}`} name="message" value={formData.message} onChange={handleChange}></textarea>
+            <textarea placeholder="Message" className={`textarea textarea-lg leading-[2] min-h-[106px] w-full mb-4 ${errors.message ? 'textarea-error' : ''}`} name="message" value={formData.message} onChange={handleChange}></textarea>
             <button className={`btn btn-primary btn-gradient w-fit ${isSubmitting ? 'btn-disabled' : ''}`} onClick={(e) => handleSubmit(e)}>
               {!isSubmitting ? t('submit') : <span className="loading loading-dots loading-xs text-white"></span>}
             </button>

@@ -32,7 +32,7 @@ const CookieBanner: FC<CookieBannerProps> = ({ locale }) => {
   return (
     <>
      {displayBanner ? (
-      <div role="alert" className="alert fixed bottom-0 rounded-none z-10">
+      <div role="alert" className="alert alert-vertical min-[640px]:alert-horizontal fixed bottom-0 w-full rounded-none z-10 text-base">
         <svg width="64px" height="64px" viewBox="0 0 24.00 24.00" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g id="SVGRepo_bgCarrier" strokeWidth="0"/>
           <g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"/>
@@ -43,8 +43,8 @@ const CookieBanner: FC<CookieBannerProps> = ({ locale }) => {
           <Link href={`/${locale}${t('policyLink')}`} className="link link-hover text-sm text-blue">{t('policy')}</Link>
         </span>
         <div>
-          <BannerButton classes="btn btn-sm mr-1" tKey="cookies.settings"/>
-          <button className="btn btn-sm btn-primary" onClick={() => accept()}>{t('accept')}</button>
+          <BannerButton classes="btn btn-sm h-[32px] text-sm mr-1" tKey="cookies.settings"/>
+          <button className="btn btn-sm h-[32px] text-sm btn-primary" onClick={() => accept()}>{t('accept')}</button>
         </div>
       </div>
      ) : null}

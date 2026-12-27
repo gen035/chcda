@@ -22,14 +22,14 @@ const Stats: FC<BlockInterface> = ({ data }) => {
   };
 
   return (
-    <section data-id={data?.id} className="max-w-screen-md mx-auto px-4">
-      <div className="stats stats-vertical shadow w-full md:stats-horizontal">
+    <section data-id={data?.id} className="max-w-(--breakpoint-md) mx-auto px-4">
+      <div className="stats stats-vertical bg-base-100 shadow-sm w-full md:stats-horizontal">
         {data.sections.map((stat: StatInterface, index: number) => (
           <div key={index} data-id={stat.id} className="stat place-items-center">
-            {stat.title && <div className="stat-title">{stat.title}</div>}
-            {stat.subtitle && <div className="stat-value text-primary">{formatValue(stat.subtitle)}</div>}
+            {stat.title && <div className="stat-title text-base">{stat.title}</div>}
+            {stat.subtitle && <div className="stat-value text-4xl text-primary">{formatValue(stat.subtitle)}</div>}
             {stat.description && (
-              <div className="stat-desc">
+              <div className="stat-desc leading-[1rem]">
                 <ReactMarkdown>{stat.description}</ReactMarkdown>
               </div>
             )}

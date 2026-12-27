@@ -7,13 +7,13 @@ const Columns: FC<BlockInterface> = ({ data }) => {
   const getColumnClass = () => {
     switch (data?.sections?.length) {
       case 1:
-        return 'grid-cols-1 max-w-screen-sm';
+        return 'grid-cols-1 max-w-(--breakpoint-sm)';
       case 2:
-        return 'grid-cols-1 max-w-screen-md md:grid-cols-2';
+        return 'grid-cols-1 max-w-(--breakpoint-md) md:grid-cols-2';
       case 3:
-        return 'grid-cols-3 max-w-screen-xl';
+        return 'grid-cols-3 max-w-(--breakpoint-xl)';
       default:
-        return 'grid-cols-1 max-w-screen-sm'; // Default to 1 column if out of bounds
+        return 'grid-cols-1 max-w-(--breakpoint-sm)'; // Default to 1 column if out of bounds
     }
   };
 

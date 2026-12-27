@@ -7,14 +7,14 @@ const Default: FC<BlockInterface> = ({ data }) => {
   const getClasses = () => {
     switch(data?.type) {
       case 'full':
-        return 'w-full max-w-screen-md flex-col-reverse'
+        return 'w-full max-w-(--breakpoint-md) flex-col-reverse'
       default:
         return ''
     }
   };
 
   return (
-    <section data-id={data?.id} className={`flex max-w-screen-md mx-auto my-8 px-4 py-0 ${getClasses()}`}>
+    <section data-id={data?.id} className={`flex max-w-(--breakpoint-md) mx-auto my-8 px-4 py-0 ${getClasses()}`}>
       <div className="content text-center">
         {data?.title && <h2 className="text-center text-primary mt-4 mb-4 text-gradient">{data.title}</h2>}
         {data?.subtitle && <h3 className="text-center text-primary mt-4 mb-4 text-gradient-grey">{data.subtitle}</h3>}

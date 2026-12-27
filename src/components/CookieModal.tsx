@@ -62,29 +62,29 @@ const CookieModal: FC = () => {
       <dialog id="cookie-modal" className="modal">
         <div className="modal-box">
           <h1 className="font-bold text-xl text-center">{t('title')}</h1>
-          <div className="form-control">
-            <label className="label cursor-pointer">
+          <div>
+            <label className="flex cursor-pointer items-center justify-between px-[0.25rem] py-[0.5rem] select-none">
               <div>
                 <h3 className='text-lg font-bold text-indigo'>{t('essential')}</h3>
-                <span className="label-text">{t('essentialDesc')}</span>
+                <span className="text-sm">{t('essentialDesc')}</span>
               </div>
               <input type="checkbox" defaultChecked disabled className="checkbox checkbox-primary" />
             </label>
           </div>
-          <div className="form-control">
-            <label className="label cursor-pointer">
+          <div>
+            <label className="flex cursor-pointer items-center justify-between px-[0.25rem] py-[0.5rem] select-none">
               <div>
                 <h3 className='text-lg font-bold text-indigo'>{t('analytics')}</h3>
-                <span className="label-text">{t('analyticsDesc')}</span>
+                <span className="text-sm">{t('analyticsDesc')}</span>
               </div>
               <input type="checkbox" onChange={() => setAnalytics(prev => !prev)} checked={analytics} className="checkbox checkbox-primary" />
             </label>
           </div>
-          <div className="form-control">
-            <label className="label cursor-pointer">
+          <div>
+            <label className="flex cursor-pointer items-center justify-between px-[0.25rem] py-[0.5rem] select-none">
               <div>
                 <h3 className='text-lg font-bold text-indigo'>{t('perso')}</h3>
-                <span className="label-text">{t('persoDesc')}</span>
+                <span className="text-sm">{t('persoDesc')}</span>
               </div>
               <input type="checkbox" onChange={() => setPerso(prev => !prev)} checked={perso} className="checkbox checkbox-primary" />
             </label>
