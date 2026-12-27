@@ -9,7 +9,6 @@ import { GET_METADATA } from '@/api/queries/metadata';
 import { GET_PAGE } from '@/api/queries/page';
 
 import Block from '@/components/Block';
-import NotFound from '@/app/[lang]/not-found';
 
 interface PageProps {
   params: Promise<{
@@ -66,9 +65,7 @@ const Page = async ({ params }: PageProps) => {
   let page = await fetchData(GET_PAGE, pageVariables);
   page = mappedPageData(page);
 
-  if (!page) {
-    return (<NotFound />);
-  }
+  if (!page) notFound();
 
   const slugify = (string: string) => {
     return string
