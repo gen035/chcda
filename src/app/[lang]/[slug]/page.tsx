@@ -5,7 +5,7 @@ import { setRequestLocale } from 'next-intl/server';
 import ReactMarkdown from 'react-markdown';
 
 import { routing } from '@/i18n/routing';
-import { getLegalLinks, getLegalPage } from '@/lib/content';
+import { getFreshLegalLinks, getLegalLinks, getLegalPage } from '@/lib/content';
 import { pageMetadata, SITE_NAME } from '@/lib/site';
 
 interface PageProps {
@@ -21,7 +21,7 @@ export async function generateStaticParams({ params }: { params: { lang: string 
   const { lang } = params;
   if (!hasLocale(routing.locales, lang)) return [];
 
-  const links = await getLegalLinks();
+  const links = await getFreshLegalLinks();
   return Object.values(links).map((link) => ({ slug: link[lang].slug }));
 }
 

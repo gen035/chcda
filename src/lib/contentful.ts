@@ -22,7 +22,12 @@ function target() {
   };
 }
 
-async function request<T>(name: string, query: string, variables: Record<string, string>): Promise<T> {
+/** `contentfulRequest` without the cache, for what must be current at build time. */
+export async function freshContentfulRequest<T>(
+  name: string,
+  query: string,
+  variables: Record<string, string>,
+): Promise<T> {
   const env = process.env;
   const { preview, space, environment } = target();
   const token = preview ? env.NEXT_CONTENTFUL_PREVIEW_ACCESS_TOKEN : env.NEXT_CONTENTFUL_ACCESS_TOKEN;
@@ -67,5 +72,5 @@ export function contentfulRequest<T>(name: string, query: string, variables: Rec
   const { preview, space, environment } = target();
   // The arguments are part of the key. The target is not an argument, so it is listed here.
   const keyParts = ['contentful', space ?? '', environment, preview ? 'preview' : 'published'];
-  return unstable_cache(request<T>, keyParts, { revalidate: preview ? 1 : 300 })(name, query, variables);
+  return unstable_cache(freshContentfulRequest<T>, keyParts, { revalidate: preview ? 1 : 300 })(name, query, variables);
 }

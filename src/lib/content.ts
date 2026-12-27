@@ -1,7 +1,7 @@
 import { cache } from 'react';
 
 import { routing } from '@/i18n/routing';
-import { contentfulRequest } from './contentful';
+import { contentfulRequest, freshContentfulRequest } from './contentful';
 
 export type Locale = (typeof routing.locales)[number];
 
@@ -234,10 +234,22 @@ export const getHomePage = cache(async (locale: Locale): Promise<HomePage> => {
   };
 });
 
+type Dated = { sys: { id: string; firstPublishedAt: string | null } };
+
+/**
+ * Drafts can duplicate a policy, since uniqueness is only checked on publishing. The entry published
+ * first wins, and one never published comes last.
+ */
+function original<T extends Dated>(items: (T | null)[]): T | undefined {
+  const rank = ({ sys }: Dated) => `${sys.firstPublishedAt ?? 'never'} ${sys.id}`;
+  return items.filter((item) => item !== null).sort((a, b) => (rank(a) < rank(b) ? -1 : 1))[0];
+}
+
 const LEGAL_PAGE_QUERY = `
   query LegalPage($slug: String!, $locale: String!, $preview: Boolean!) {
-    legalPageCollection(where: { slug: $slug }, locale: $locale, preview: $preview, limit: 1) {
+    legalPageCollection(where: { slug: $slug }, locale: $locale, preview: $preview, limit: 10) {
       items {
+        sys { id firstPublishedAt }
         kind
         slug
         title
@@ -255,10 +267,10 @@ const toLegalKind = (kind: string): LegalKind => {
 
 export const getLegalPage = cache(async (locale: Locale, slug: string): Promise<LegalPage | null> => {
   const { legalPageCollection } = await contentfulRequest<{
-    legalPageCollection: { items: (Nullable<Record<keyof LegalPage, string>> | null)[] };
+    legalPageCollection: { items: ((Nullable<Record<keyof LegalPage, string>> & Dated) | null)[] };
   }>('LegalPage', LEGAL_PAGE_QUERY, { slug, locale: CONTENTFUL_LOCALES[locale] });
 
-  const page = legalPageCollection.items[0];
+  const page = original(legalPageCollection.items);
   if (!page) return null;
 
   const get = (field: keyof LegalPage) => required('legalPage', page, field);
@@ -273,33 +285,41 @@ export const getLegalPage = cache(async (locale: Locale, slug: string): Promise<
 
 const LEGAL_LINKS_QUERY = `
   query LegalLinks($fr: String!, $en: String!, $preview: Boolean!) {
-    fr: legalPageCollection(locale: $fr, preview: $preview, limit: 2) {
-      items { kind slug title }
+    fr: legalPageCollection(locale: $fr, preview: $preview, limit: 10) {
+      items { sys { id firstPublishedAt } kind slug title }
     }
-    en: legalPageCollection(locale: $en, preview: $preview, limit: 2) {
-      items { kind slug title }
+    en: legalPageCollection(locale: $en, preview: $preview, limit: 10) {
+      items { sys { id firstPublishedAt } kind slug title }
     }
   }
 `;
 
-type LegalLinkFields = Nullable<Record<'kind' | 'slug' | 'title', string>>;
+type LegalLinkFields = Nullable<Record<'kind' | 'slug' | 'title', string>> & Dated;
 
-export const getLegalLinks = cache(async (): Promise<LegalLinks> => {
-  const data = await contentfulRequest<Record<Locale, { items: (LegalLinkFields | null)[] }>>(
+async function loadLegalLinks(send: typeof contentfulRequest): Promise<LegalLinks> {
+  const data = await send<Record<Locale, { items: (LegalLinkFields | null)[] }>>(
     'LegalLinks',
     LEGAL_LINKS_QUERY,
     CONTENTFUL_LOCALES,
   );
 
   const find = (locale: Locale, kind: LegalKind) => {
-    const page = data[locale].items.find((item) => item?.kind === kind);
+    const page = original(data[locale].items.filter((item) => item?.kind === kind));
     if (!page) throw new Error(`Contentful entry of type "legalPage" with kind "${kind}" was not found.`);
     return { slug: required('legalPage', page, 'slug'), title: required('legalPage', page, 'title') };
   };
   const links = (kind: LegalKind) => ({ fr: find('fr', kind), en: find('en', kind) });
 
   return { privacy: links('privacy'), cookies: links('cookies') };
-});
+}
+
+export const getLegalLinks = cache(() => loadLegalLinks(contentfulRequest));
+
+/**
+ * For `generateStaticParams`, which would otherwise build the addresses from a stale entry of the
+ * cache kept between builds.
+ */
+export const getFreshLegalLinks = () => loadLegalLinks(freshContentfulRequest);
 
 const SETTINGS_QUERY = `
   query Settings($id: String!, $locale: String!, $preview: Boolean!) {

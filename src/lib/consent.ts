@@ -27,6 +27,8 @@ export interface Consent extends Choice {
 
 const listeners = new Set<() => void>();
 let snapshot: Consent | undefined;
+/** Tells the other tabs that the choice has changed. */
+let channel: BroadcastChannel | undefined;
 
 export function subscribeConsent(listener: () => void) {
   listeners.add(listener);
@@ -85,13 +87,9 @@ function removeAnalyticsCookies() {
   }
 }
 
-export function saveConsent({ analytics, personalization }: Choice, locale: string) {
-  store(CHOICE_COOKIE, ACCEPTED);
-  store(ANALYTICS_COOKIE, analytics ? ACCEPTED : null);
-  store(PERSONALIZATION_COOKIE, personalization ? ACCEPTED : null);
-  syncLocaleCookie(locale);
-
-  if (!analytics) {
+/** Brings this tab in line with the cookies, which another tab may have changed. */
+function applyConsent() {
+  if (!readConsent().analytics) {
     // Only the Google Analytics snippet creates the data layer: the script is running.
     const running = 'dataLayer' in window;
     // Google's opt-out switch, so that nothing is sent or written again while the page unloads.
@@ -102,6 +100,27 @@ export function saveConsent({ analytics, personalization }: Choice, locale: stri
       return;
     }
   }
-
   listeners.forEach((listener) => listener());
+}
+
+if (typeof window !== 'undefined') {
+  // The channel also reaches hidden tabs. The events cover a page restored by Back, and browsers
+  // without the channel.
+  if ('BroadcastChannel' in window) {
+    channel = new BroadcastChannel('consent');
+    channel.addEventListener('message', applyConsent);
+  }
+  window.addEventListener('pageshow', applyConsent);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') applyConsent();
+  });
+}
+
+export function saveConsent({ analytics, personalization }: Choice, locale: string) {
+  store(CHOICE_COOKIE, ACCEPTED);
+  store(ANALYTICS_COOKIE, analytics ? ACCEPTED : null);
+  store(PERSONALIZATION_COOKIE, personalization ? ACCEPTED : null);
+  syncLocaleCookie(locale);
+  channel?.postMessage(null);
+  applyConsent();
 }

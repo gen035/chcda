@@ -28,9 +28,10 @@ export default function ContactForm({ email, labelledBy }: { email: string; labe
     if (sending.current) return;
 
     const data = new FormData(event.currentTarget);
-    // Only a robot fills the hidden field: send nothing, and let it believe it succeeded.
+    // The hidden field is for robots, but autofill can fill it too: send nothing, and give a real
+    // visitor the address to write to.
     if (data.get('honeypot')) {
-      setStatus('sent');
+      setStatus('error');
       return;
     }
 
