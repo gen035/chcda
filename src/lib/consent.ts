@@ -9,6 +9,8 @@ export const PERSONALIZATION_COOKIE = 'PERSO';
 export const LOCALE_COOKIE = 'NEXT_LOCALE';
 export const ACCEPTED = 'true';
 export const COOKIE_DAYS = 365;
+/** Class of the 404 page, which must never change the remembered language. */
+export const NOT_FOUND_CLASS = 'not-found';
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA ?? '';
 const GA_COOKIE = /^(_ga$|_ga_|_gid$|_gat|_gac_)/;
@@ -64,9 +66,13 @@ function store(name: string, value: string | null) {
   }
 }
 
-/** Remembers the page's language if personalization is accepted, and forgets it otherwise. */
+/**
+ * Remembers the page's language if personalization is accepted, and forgets it otherwise.
+ * The 404 page only forgets: its language is not one the visitor chose.
+ */
 export function syncLocaleCookie(locale: string) {
-  store(LOCALE_COOKIE, readConsent().personalization ? locale : null);
+  if (!readConsent().personalization) store(LOCALE_COOKIE, null);
+  else if (!document.querySelector(`.${NOT_FOUND_CLASS}`)) store(LOCALE_COOKIE, locale);
 }
 
 /** Google Analytics sets its cookies on the registrable domain, so every parent domain is tried. */

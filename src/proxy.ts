@@ -15,11 +15,14 @@ export default function proxy(request: NextRequest) {
   const personalization = request.cookies.get(PERSONALIZATION_COOKIE)?.value === ACCEPTED;
   const remembered = request.cookies.get(LOCALE_COOKIE)?.value;
 
-  const handle = personalization && hasLocale(routing.locales, remembered) ? readingCookie : ignoringCookie;
-  const response = handle(request);
+  // Only `/` has no language in its address, so only there is the cookie read. Elsewhere next-intl
+  // would also write it, including on a 404 page.
+  const readsCookie = pathname === '/' && personalization && hasLocale(routing.locales, remembered);
+  const response = (readsCookie ? readingCookie : ignoringCookie)(request);
 
-  // The language of the page being visited. `/` has none: it redirects to a page that does.
-  const visited = routing.locales.find((locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`));
+  // The home page being visited. Any other address may be a 404 page, which must not change the
+  // preference, so the browser stores the language of the other pages (see CookieBanner).
+  const visited = routing.locales.find((locale) => pathname === `/${locale}`);
   // Link prefetches must not count as visits, or the language link would change the preference.
   const destination = request.headers.get('sec-fetch-dest');
 

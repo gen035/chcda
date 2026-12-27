@@ -171,7 +171,7 @@ const CONTENT_TYPES = [
         validations: [{ in: ['privacy', 'cookies'] }, { unique: true }],
       }),
       translated('title', 'Title', 'singleLine', 'The title at the top of the page.'),
-      translated('slug', 'Web address ending', 'singleLine', 'The last part of the page address, for example privacy-policy. Changing it breaks existing links.', {
+      translated('slug', 'Web address ending', 'singleLine', 'The last part of the page address, for example privacy-policy. Changing it breaks existing links, and the developer must then redeploy the site.', {
         validations: [{ unique: true }, SLUG],
       }),
       translated('seoDescription', 'SEO: description', 'multipleLine', 'One or two sentences shown in search results.'),

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useSyncExternalStore } from 'react';
 
@@ -24,8 +25,11 @@ export default function CookieBanner({ policyHref }: { policyHref: string }) {
   const locale = useLocale();
   const consent = useSyncExternalStore(subscribeConsent, readConsent, () => null);
 
-  // The proxy sets the language cookie on page loads, but not on client-side language changes.
-  useEffect(() => syncLocaleCookie(locale), [locale]);
+  const pathname = usePathname();
+
+  // The proxy sets the language cookie when a home page loads. This covers the other pages and
+  // client-side navigation. `pathname` covers leaving a 404 page without changing language.
+  useEffect(() => syncLocaleCookie(locale), [locale, pathname]);
 
   if (!consent || consent.decided) return null;
 

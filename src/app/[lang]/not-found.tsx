@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
+import { NOT_FOUND_CLASS } from '@/lib/consent';
 import { SITE_NAME } from '@/lib/site';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -16,7 +17,7 @@ export default function NotFound() {
   const locale = useLocale();
 
   return (
-    <div className="section section--sky not-found">
+    <div className={`section section--sky ${NOT_FOUND_CLASS}`}>
       <div className="container">
         <h1>{t('title')}</h1>
         <p>{t('body')}</p>
