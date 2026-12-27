@@ -21,6 +21,10 @@
     "imageAltNight": "Illustration de la résidence la nuit, fenêtres allumées sous la pleine lune",
     "figuresLabel": "Chiffres clés"
   },
+  "scene": {
+    "pause": "Mettre l’animation en pause",
+    "play": "Relancer l’animation"
+  },
   "homes": {
     "about": "environ {area} pi²"
   },

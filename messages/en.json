@@ -21,6 +21,10 @@
     "imageAltNight": "Illustration of the residence at night, windows lit under a full moon",
     "figuresLabel": "Key figures"
   },
+  "scene": {
+    "pause": "Pause the animation",
+    "play": "Play the animation"
+  },
   "homes": {
     "about": "about {area} sq ft"
   },

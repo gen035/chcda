@@ -75,7 +75,9 @@ export default async function RootLayout({
       <body>
         <GoogleAnalyticsWrapper />
         {/* Only the namespaces that client components read. */}
-        <NextIntlClientProvider messages={{ consent: messages.consent, contactForm: messages.contactForm }}>
+        <NextIntlClientProvider
+          messages={{ consent: messages.consent, contactForm: messages.contactForm, scene: messages.scene }}
+        >
           <a className="skip-link" href="#main">{t('skipToContent')}</a>
           {/* First in the page for keyboard and screen reader users; the stylesheet fixes it to the bottom. */}
           <CookieBanner policyHref={cookiePolicyHref} />

@@ -171,6 +171,18 @@ button { font: inherit; cursor: pointer; }
   object-fit: cover; object-position: 50% 100%;
 }
 
+/* Pause button of the hero and 404 scenes. It straddles the bottom edge: the ground of both scenes
+   is shallower than the button on a phone, and runs on into the dark band below. */
+.scene { position: relative; }
+.scene__toggle {
+  position: absolute; right: 12px; bottom: -22px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 2px solid var(--field-line); border-radius: 50%; background: var(--panel); color: var(--heading);
+}
+.scene__toggle:focus-visible { outline-color: var(--white); }
+@media (prefers-reduced-motion: reduce) {
+  .scene__toggle { display: none; }
+}
+
 /* 6. Sections ------------------------------------------------- */
 .figures { position: relative; padding-block: clamp(28px, 4vw, 52px) clamp(48px, 6vw, 80px); background: var(--band); color: var(--white); }
 .figures__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px 48px; }
@@ -312,7 +324,7 @@ body { padding-bottom: var(--banner-height, 0px); }
 /* On paper the fixed banner would cover every sheet, and the menu leads nowhere. */
 @media print {
   body { padding-bottom: 0; }
-  .cookie-banner, .main-nav { display: none; }
+  .cookie-banner, .main-nav, .scene__toggle { display: none; }
   .prose h2, .prose h3 { break-after: avoid; }
 }
 
