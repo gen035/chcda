@@ -35,6 +35,7 @@ export interface FaqItem {
 }
 
 export interface HomePage {
+  id: string;
   seo: { title: string; description: string };
   hero: { heading: string; intro: string };
   figures: Figure[];
@@ -61,6 +62,7 @@ export interface HomePage {
 }
 
 export interface LegalPage {
+  id: string;
   kind: LegalKind;
   slug: string;
   title: string;
@@ -72,6 +74,7 @@ export interface LegalPage {
 export type LegalLinks = Record<LegalKind, Record<Locale, { slug: string; title: string }>>;
 
 export interface Settings {
+  id: string;
   email: string;
   facebookUrl: string;
   applyUrl: string;
@@ -79,6 +82,9 @@ export interface Settings {
 }
 
 const CONTENTFUL_LOCALES: Record<Locale, string> = { fr: 'fr-CA', en: 'en-CA' };
+
+const HOME_PAGE_ID = 'home-page';
+const SETTINGS_ID = 'site-settings';
 
 /** Contentful returns null for any empty field, whatever the content model requires. */
 type Nullable<T> = { [K in keyof T]: T[K] | null };
@@ -182,10 +188,10 @@ const HOME_PAGE_QUERY = `
 
 export const getHomePage = cache(async (locale: Locale): Promise<HomePage> => {
   const { homePage } = await contentfulRequest<{ homePage: HomePageFields | null }>('HomePage', HOME_PAGE_QUERY, {
-    id: 'home-page',
+    id: HOME_PAGE_ID,
     locale: CONTENTFUL_LOCALES[locale],
   });
-  if (!homePage) throw new Error('Contentful entry "home-page" of type "homePage" was not found.');
+  if (!homePage) throw new Error(`Contentful entry "${HOME_PAGE_ID}" of type "homePage" was not found.`);
 
   const get = <K extends keyof HomePageFields>(field: K) => required('homePage', homePage, field);
   const figure = (number: 1 | 2 | 3): Figure => ({
@@ -194,6 +200,7 @@ export const getHomePage = cache(async (locale: Locale): Promise<HomePage> => {
   });
 
   return {
+    id: HOME_PAGE_ID,
     seo: { title: get('seoTitle'), description: get('seoDescription') },
     hero: { heading: get('heroHeading'), intro: get('heroIntro') },
     figures: [figure(1), figure(2), figure(3)],
@@ -265,16 +272,19 @@ const toLegalKind = (kind: string): LegalKind => {
   throw new Error(`Contentful entry of type "legalPage" has an unknown value in the field "kind": "${kind}".`);
 };
 
+type LegalPageFields = Omit<LegalPage, 'id'>;
+
 export const getLegalPage = cache(async (locale: Locale, slug: string): Promise<LegalPage | null> => {
   const { legalPageCollection } = await contentfulRequest<{
-    legalPageCollection: { items: ((Nullable<Record<keyof LegalPage, string>> & Dated) | null)[] };
+    legalPageCollection: { items: ((Nullable<Record<keyof LegalPageFields, string>> & Dated) | null)[] };
   }>('LegalPage', LEGAL_PAGE_QUERY, { slug, locale: CONTENTFUL_LOCALES[locale] });
 
   const page = original(legalPageCollection.items);
   if (!page) return null;
 
-  const get = (field: keyof LegalPage) => required('legalPage', page, field);
+  const get = (field: keyof LegalPageFields) => required('legalPage', page, field);
   return {
+    id: page.sys.id,
     kind: toLegalKind(get('kind')),
     slug: get('slug'),
     title: get('title'),
@@ -332,16 +342,19 @@ const SETTINGS_QUERY = `
   }
 `;
 
+type SettingsFields = Omit<Settings, 'id'>;
+
 export const getSettings = cache(async (locale: Locale): Promise<Settings> => {
-  const { siteSettings } = await contentfulRequest<{ siteSettings: Nullable<Settings> | null }>(
+  const { siteSettings } = await contentfulRequest<{ siteSettings: Nullable<SettingsFields> | null }>(
     'Settings',
     SETTINGS_QUERY,
-    { id: 'site-settings', locale: CONTENTFUL_LOCALES[locale] },
+    { id: SETTINGS_ID, locale: CONTENTFUL_LOCALES[locale] },
   );
-  if (!siteSettings) throw new Error('Contentful entry "site-settings" of type "siteSettings" was not found.');
+  if (!siteSettings) throw new Error(`Contentful entry "${SETTINGS_ID}" of type "siteSettings" was not found.`);
 
-  const get = (field: keyof Settings) => required('siteSettings', siteSettings, field);
+  const get = (field: keyof SettingsFields) => required('siteSettings', siteSettings, field);
   return {
+    id: SETTINGS_ID,
     email: get('email'),
     facebookUrl: get('facebookUrl'),
     applyUrl: get('applyUrl'),

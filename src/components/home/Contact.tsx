@@ -4,15 +4,16 @@ import ContactForm from '@/components/contact';
 import type { HomePage, Settings } from '@/lib/content';
 
 interface ContactProps {
+  entryId: string;
   contact: HomePage['contact'];
   settings: Settings;
 }
 
-export default function Contact({ contact, settings }: ContactProps) {
+export default function Contact({ entryId, contact, settings }: ContactProps) {
   const t = useTranslations('contactForm');
 
   return (
-    <section className="section section--sky" id="contact">
+    <section className="section section--sky" id="contact" data-ccid={entryId}>
       <div className="container split">
         <div className="split__narrow">
           <h2 id="contact-heading">{contact.heading}</h2>

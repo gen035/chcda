@@ -15,7 +15,7 @@ export default function Footer({ locale, legalLinks, settings }: FooterProps) {
   const t = useTranslations();
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-ccid={settings.id}>
       <div className="container">
         <div className="site-footer__columns">
           <Image className="site-footer__logo" src="/images/logo-white.png" width={1000} height={171} alt={t('common.logoAlt')} unoptimized />

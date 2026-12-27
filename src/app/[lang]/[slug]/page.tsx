@@ -55,12 +55,12 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <>
-      <div className="title-band">
+      <div className="title-band" data-ccid={page.id}>
         <div className="container">
           <h1>{page.title}</h1>
         </div>
       </div>
-      <div className="section">
+      <div className="section" data-ccid={page.id}>
         <div className="container">
           <div className="prose">
             {/* The page title is the only h1. */}

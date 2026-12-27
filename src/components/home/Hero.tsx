@@ -4,15 +4,16 @@ import type { HomePage } from '@/lib/content';
 import ThemedScene from '../ThemedScene';
 
 interface HeroProps {
+  entryId: string;
   hero: HomePage['hero'];
   applyUrl: string;
 }
 
-export default function Hero({ hero, applyUrl }: HeroProps) {
+export default function Hero({ entryId, hero, applyUrl }: HeroProps) {
   const t = useTranslations();
 
   return (
-    <section className="hero">
+    <section className="hero" data-ccid={entryId}>
       <div className="container hero__content">
         <h1>{hero.heading}</h1>
         <div className="hero__intro">

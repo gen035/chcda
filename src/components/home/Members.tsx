@@ -4,15 +4,16 @@ import ReactMarkdown from 'react-markdown';
 import type { HomePage } from '@/lib/content';
 
 interface MembersProps {
+  entryId: string;
   members: HomePage['members'];
   applyUrl: string;
 }
 
-export default function Members({ members, applyUrl }: MembersProps) {
+export default function Members({ entryId, members, applyUrl }: MembersProps) {
   const t = useTranslations('common');
 
   return (
-    <section className="section section--pale" id="members">
+    <section className="section section--pale" id="members" data-ccid={entryId}>
       <div className="container">
         <div className="split">
           <h2 className="split__narrow">{members.heading}</h2>
