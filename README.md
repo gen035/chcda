@@ -40,7 +40,7 @@ Page text, questions, policies, links and the contact email are edited in Conten
 
 - A published change appears within about five minutes. The first visit after that delay may still show the old page; reload.
 - On staging, drafts appear within seconds.
-- Changing the web address of a policy page breaks existing links, and the new address only works after a redeploy. A normal redeploy is enough, with or without the build cache.
+- Changing the web address of a policy page breaks existing links, and the new address only works after a redeploy. Publish the change, wait five minutes, then redeploy; a normal redeploy is enough, with or without the build cache.
 
 ## Contentful scripts
 

@@ -87,11 +87,19 @@ function removeAnalyticsCookies() {
   }
 }
 
-/** Brings this tab in line with the cookies, which another tab may have changed. */
-function applyConsent() {
-  if (!readConsent().analytics) {
-    // Only the Google Analytics snippet creates the data layer: the script is running.
-    const running = 'dataLayer' in window;
+function notify() {
+  listeners.forEach((listener) => listener());
+}
+
+/**
+ * Brings this tab in line with a choice that another tab may have changed. `analytics` comes from
+ * that tab when it says so, since its cookies can arrive after its message (WebKit).
+ */
+function applyConsent(analytics = readConsent().analytics) {
+  if (!analytics) {
+    // The id of the inline script in `GoogleAnalytics` from @next/third-parties: ours is running.
+    // A data layer proves nothing, as browser extensions define one too.
+    const running = document.getElementById('_next-ga-init') !== null;
     // Google's opt-out switch, so that nothing is sent or written again while the page unloads.
     if (running) Object.assign(window, { [`ga-disable-${GA_ID}`]: true });
     removeAnalyticsCookies();
@@ -100,7 +108,7 @@ function applyConsent() {
       return;
     }
   }
-  listeners.forEach((listener) => listener());
+  notify();
 }
 
 if (typeof window !== 'undefined') {
@@ -108,9 +116,13 @@ if (typeof window !== 'undefined') {
   // without the channel.
   if ('BroadcastChannel' in window) {
     channel = new BroadcastChannel('consent');
-    channel.addEventListener('message', applyConsent);
+    channel.addEventListener('message', ({ data }: MessageEvent<boolean>) => {
+      applyConsent(data);
+      // Read the cookies again once they have surely arrived, so that the banner goes away.
+      setTimeout(notify, 500);
+    });
   }
-  window.addEventListener('pageshow', applyConsent);
+  window.addEventListener('pageshow', () => applyConsent());
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') applyConsent();
   });
@@ -121,6 +133,6 @@ export function saveConsent({ analytics, personalization }: Choice, locale: stri
   store(ANALYTICS_COOKIE, analytics ? ACCEPTED : null);
   store(PERSONALIZATION_COOKIE, personalization ? ACCEPTED : null);
   syncLocaleCookie(locale);
-  channel?.postMessage(null);
+  channel?.postMessage(analytics);
   applyConsent();
 }
