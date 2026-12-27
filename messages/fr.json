@@ -7,6 +7,8 @@
   },
   "nav": {
     "label": "Principal",
+    "menu": "Menu",
+    "close": "Fermer",
     "homes": "Les logements",
     "membership": "Devenir membre",
     "petition": "Pétition",

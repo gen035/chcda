@@ -4,15 +4,17 @@ import { useTranslations } from 'next-intl';
 
 import { routing } from '@/i18n/routing';
 import type { LegalLinks, Locale } from '@/lib/content';
+import HeaderMenu from './HeaderMenu';
 import LanguageLink from './LanguageLink';
 
 interface HeaderProps {
   locale: Locale;
   legalLinks: LegalLinks;
   showPetition: boolean;
+  applyUrl: string;
 }
 
-export default function Header({ locale, legalLinks, showPetition }: HeaderProps) {
+export default function Header({ locale, legalLinks, showPetition, applyUrl }: HeaderProps) {
   const t = useTranslations();
   const otherLocale = routing.locales.find((other) => other !== locale)!;
   const translatedPaths = Object.fromEntries(
@@ -30,11 +32,13 @@ export default function Header({ locale, legalLinks, showPetition }: HeaderProps
           <Image className="only-light" src="/images/logo-blue.png" width={1000} height={171} alt={t('common.logoAlt')} loading="eager" unoptimized />
           <Image className="only-dark" src="/images/logo-white.png" width={1000} height={171} alt={t('common.logoAlt')} loading="eager" unoptimized />
         </Link>
-        <nav className="main-nav" aria-label={t('nav.label')}>
+        <HeaderMenu label={t('nav.label')} openText={t('nav.menu')} closeText={t('nav.close')}>
           <a href={`/${locale}#homes`}>{t('nav.homes')}</a>
           <a href={`/${locale}#members`}>{t('nav.membership')}</a>
           {showPetition && <a href={`/${locale}#petition`}>{t('nav.petition')}</a>}
           <a href={`/${locale}#contact`}>{t('nav.contact')}</a>
+          {/* In the small-screen panel only. */}
+          <a className="button main-nav__apply" href={applyUrl}>{t('common.apply')}</a>
           <LanguageLink className="main-nav__lang" locale={otherLocale} paths={translatedPaths}>
             {t('nav.language')}
           </LanguageLink>
@@ -50,7 +54,7 @@ export default function Header({ locale, legalLinks, showPetition }: HeaderProps
             <span className="only-light">{t('nav.darkMode')}</span>
             <span className="only-dark">{t('nav.lightMode')}</span>
           </button>
-        </nav>
+        </HeaderMenu>
       </div>
     </header>
   );

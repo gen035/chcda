@@ -156,8 +156,42 @@ button { font: inherit; cursor: pointer; }
   border: 2px solid var(--field-line); border-radius: var(--radius); background: none; color: var(--heading); font-weight: 700;
 }
 .theme-button:hover { background: var(--page); }
-/* No script, no theme to change. */
-:root:not([data-theme]) .theme-button { display: none; }
+/* No script, no theme to change and no menu to open. */
+:root:not([data-theme]) :is(.theme-button, .menu-button) { display: none; }
+
+.menu-button, .main-nav .main-nav__apply { display: none; }
+
+/* Small screens: the navigation is a panel under the header. In em, so that a larger browser font
+   gets the panel sooner. Below 72em the French navigation no longer fits beside the logo.
+   Without a script (no data-theme), the navigation stays open and wraps under the logo. */
+@media screen and (max-width: 72em) {
+  :root[data-theme] .site-header { position: relative; padding-block: 12px; }
+  :root[data-theme] .site-header__row { gap: 12px 16px; }
+  :root[data-theme] .logo { flex: 1 1 130px; max-width: clamp(212px, 20vw, 270px); }
+  :root[data-theme] .logo img { width: 100%; }
+  .menu-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 7.25rem; min-height: 48px; padding: 0 16px;
+    border: 0; border-radius: var(--radius); background: var(--button); color: var(--button-text); font-weight: 700; font-size: 1.125rem;
+  }
+  .menu-button:hover { background: var(--button-hover); }
+  :root[data-theme] .menu-button[aria-expanded="false"] + .main-nav { display: none; }
+
+  .menu-button[aria-expanded="true"] + .main-nav {
+    position: absolute; inset: 100% 0 auto; display: flex; flex-wrap: wrap; gap: 0 12px;
+    padding: 4px var(--gutter) 24px; background: var(--panel); font-size: 1.375rem;
+  }
+  .menu-button[aria-expanded="true"] + .main-nav > a { flex: 1 1 100%; min-height: 62px; border-bottom: 2px solid var(--soft-line); }
+  .menu-button[aria-expanded="true"] + .main-nav > .main-nav__apply { display: flex; min-height: 58px; margin-top: 20px; border: 2px solid var(--button); font-size: 1.25rem; }
+  .menu-button[aria-expanded="true"] + .main-nav > :is(.main-nav__lang, .theme-button) {
+    flex: 1 1 8rem; justify-content: center; min-height: 54px; margin-top: 12px; padding: 0 8px; white-space: nowrap;
+    border: 2px solid var(--field-line); border-radius: var(--radius); font-size: 1.125rem; text-decoration: none;
+  }
+
+  /* The page behind the open menu, cookie banner included. The pointer makes iOS send the click that closes it. */
+  body:has(.menu-button[aria-expanded="true"]) { cursor: pointer; }
+  body:has(.menu-button[aria-expanded="true"])::after { content: ""; position: fixed; inset: 0; z-index: 11; background: var(--backdrop); }
+  .site-header:has(.menu-button[aria-expanded="true"]) { z-index: 12; }
+}
 
 .hero { padding-top: clamp(28px, 4vw, 56px); background: var(--hero); }
 .hero__content { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px; }
@@ -324,7 +358,7 @@ body { padding-bottom: var(--banner-height, 0px); }
 /* On paper the fixed banner would cover every sheet, and the menu leads nowhere. */
 @media print {
   body { padding-bottom: 0; }
-  .cookie-banner, .main-nav, .scene__toggle { display: none; }
+  .cookie-banner, .main-nav, .menu-button, .scene__toggle { display: none; }
   .prose h2, .prose h3 { break-after: avoid; }
 }
 

@@ -81,7 +81,12 @@ export default async function RootLayout({
           <a className="skip-link" href="#main">{t('skipToContent')}</a>
           {/* First in the page for keyboard and screen reader users; the stylesheet fixes it to the bottom. */}
           <CookieBanner policyHref={cookiePolicyHref} />
-          <Header locale={lang} legalLinks={legalLinks} showPetition={homePage.petition !== null} />
+          <Header
+            locale={lang}
+            legalLinks={legalLinks}
+            showPetition={homePage.petition !== null}
+            applyUrl={settings.applyUrl}
+          />
           <main id="main" tabIndex={-1}>{children}</main>
           <Footer locale={lang} legalLinks={legalLinks} settings={settings} />
           <CookieModal policyHref={cookiePolicyHref} />
