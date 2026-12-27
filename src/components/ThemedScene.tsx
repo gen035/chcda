@@ -38,7 +38,7 @@ export default function ThemedScene({ name, className, dayAlt, nightAlt }: Theme
           <Image
             className={className}
             src={`/images/${name}-${time}${paused ? '' : '-animated'}.svg`}
-            width={1440}
+            width={3200}
             height={560}
             alt={alt}
             loading="eager"

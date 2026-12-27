@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 560" width="1440" height="560">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-880 0 3200 560" width="3200" height="560">
 <defs>
 <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3bdec"></stop><stop offset="1" stop-color="#b8cef3"></stop></linearGradient>
 <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7898dc"></stop><stop offset="1" stop-color="#8dabe5"></stop></linearGradient>
@@ -7,14 +7,23 @@
 <g id="maple"><path d="M-5 60 H5 L8 142 H-8 Z" fill="#5a2c28"></path><path d="M-52 48 C-70 12 -44 -22 -16 -24 C0 -52 44 -40 46 -10 C76 2 72 48 44 58 C24 84 -30 82 -52 48 Z" fill="#ee6c4d"></path><path d="M46 -10 C76 2 72 48 44 58 C24 84 -30 82 -52 48 C-10 62 40 44 46 -10 Z" fill="#c9482f"></path></g>
 </defs>
 <circle cx="1180" cy="190" r="92" fill="#fff1b0"></circle>
-<path d="M0 300 C120 210 230 200 340 262 C450 170 590 130 740 220 C880 150 1010 170 1120 250 C1230 200 1340 200 1440 250 V560 H0 Z" fill="url(#far)"></path>
-<path d="M0 380 C140 290 270 280 400 350 C520 300 640 290 760 340 C920 270 1080 270 1200 340 C1300 300 1380 300 1440 320 V560 H0 Z" fill="url(#mid)"></path>
-<path d="M0 440 C160 370 320 370 470 420 C700 390 980 380 1150 420 C1270 380 1370 380 1440 400 V560 H0 Z" fill="#5475c8"></path>
+<path d="M-880 270 C-760 200 -620 190 -500 255 C-380 170 -200 165 0 300 C120 210 230 200 340 262 C450 170 590 130 740 220 C880 150 1010 170 1120 250 C1230 200 1340 200 1440 250 C1560 180 1690 175 1800 240 C1920 180 2060 170 2170 235 C2230 215 2280 215 2320 230 V560 H-880 Z" fill="url(#far)"></path>
+<path d="M-880 350 C-780 300 -660 290 -540 345 C-380 280 -180 290 0 380 C140 290 270 280 400 350 C520 300 640 290 760 340 C920 270 1080 270 1200 340 C1300 300 1380 300 1440 320 C1520 345 1560 350 1620 352 C1740 280 1900 270 2020 340 C2120 290 2230 290 2320 330 V560 H-880 Z" fill="url(#mid)"></path>
+<path d="M-880 420 C-740 375 -560 370 -420 425 C-280 385 -130 390 0 440 C160 370 320 370 470 420 C700 390 980 380 1150 420 C1270 380 1370 380 1440 400 C1540 432 1580 436 1640 430 C1800 380 1960 375 2080 425 C2170 390 2260 390 2320 405 V560 H-880 Z" fill="#5475c8"></path>
 <use href="#fir" x="0" y="0" transform="translate(120 318)"></use>
 <use href="#fir" transform="translate(196 342) scale(.85)"></use>
 <use href="#fir" transform="translate(1330 322)"></use>
 <use href="#fir" transform="translate(1262 350) scale(.8)"></use>
-<path d="M0 474 C300 450 1100 450 1440 470 V560 H0 Z" fill="#2b3a90"></path>
+<g transform="translate(-110 320)"><use href="#fir"></use></g>
+<g transform="translate(-188 344) scale(0.85)"><use href="#fir"></use></g>
+<g transform="translate(-520 334) scale(0.9)"><use href="#fir"></use></g>
+<g transform="translate(-600 320)"><use href="#fir"></use></g>
+<g transform="translate(-664 350) scale(0.8)"><use href="#fir"></use></g>
+<g transform="translate(1700 322)"><use href="#fir"></use></g>
+<g transform="translate(1776 346) scale(0.85)"><use href="#fir"></use></g>
+<g transform="translate(2082 352) scale(0.8)"><use href="#fir"></use></g>
+<g transform="translate(2152 322)"><use href="#fir"></use></g>
+<path d="M-880 468 C-600 455 -250 494 0 474 C300 450 1100 450 1440 470 C1640 482 2000 462 2320 468 V560 H-880 Z" fill="#2b3a90"></path>
 <path d="M520 480 H1110 L1180 498 H470 Z" fill="#1f2b70"></path>
 <path d="M530 486 V268 L620 190 L710 268 V486 Z" fill="#ffffff"></path>
 <path d="M710 486 V248 L800 170 L890 248 V486 Z" fill="#f3f6fd"></path>
@@ -36,6 +45,11 @@
 <use href="#maple" transform="translate(456 356)"></use>
 <use href="#maple" transform="translate(1140 346) scale(1.08)"></use>
 <use href="#maple" transform="translate(330 392) scale(.75)"></use>
+<g transform="translate(-330 370) scale(0.9)"><use href="#maple"></use></g>
+<g transform="translate(-800 392) scale(0.75)"><use href="#maple"></use></g>
+<g transform="translate(1566 386) scale(0.8)"><use href="#maple"></use></g>
+<g transform="translate(1922 356)"><use href="#maple"></use></g>
+<g transform="translate(2256 392) scale(0.75)"><use href="#maple"></use></g>
 <g transform="translate(-426 0)"><path d="M900 520 V486 C900 474 924 474 924 486 V520 Z" fill="#ee6c4d"></path><circle cx="912" cy="466" r="9" fill="#f0c3a0"></circle><path d="M903 465 C902 452 922 452 921 465 C916 459 908 459 903 465 Z" fill="#ffffff"></path><path d="M904 520 H910 V542 H904 Z M914 520 H920 V542 H914 Z" fill="#111943"></path></g>
 <g transform="translate(-426 0)"><path d="M934 520 V482 C934 469 960 469 960 482 V520 Z" fill="#cfe0fa"></path><circle cx="947" cy="461" r="10" fill="#8a5a3c"></circle><path d="M937 459 C937 446 957 446 957 459 Z" fill="#e8e6e0"></path><path d="M938 520 H945 V544 H938 Z M949 520 H956 V544 H949 Z" fill="#111943"></path></g>
 </svg>
