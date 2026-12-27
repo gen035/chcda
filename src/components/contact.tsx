@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import emailjs from '@emailjs/browser';
 import { useTranslations } from 'next-intl';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
@@ -38,6 +37,9 @@ export default function ContactForm({ email, labelledBy }: { email: string; labe
     sending.current = true;
     setStatus('sending');
     try {
+      // Loaded on demand: the library reads localStorage as it loads, which throws where storage
+      // is blocked and would take the whole page down.
+      const { default: emailjs } = await import('@emailjs/browser');
       await emailjs.send(
         process.env.NEXT_PUBLIC_EMAIL_SERVICE!,
         process.env.NEXT_PUBLIC_EMAIL_TEMPLATE!,
