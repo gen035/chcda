@@ -194,13 +194,13 @@ button { font: inherit; cursor: pointer; }
 }
 
 .hero { padding-top: clamp(28px, 4vw, 56px); background: var(--hero); }
-.hero__content { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px; }
+.hero__content { position: relative; z-index: 1; display: flex; /* above the scene, which overlaps it by 20px */ flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 56px; }
 .hero h1 { flex: 1 1 560px; min-width: 0; max-width: 720px; }
 .hero__intro { flex: 1 1 320px; min-width: 0; max-width: 400px; }
 .hero__intro .text-link { margin-block: -7px; padding-block: 7px; }
 .hero__intro > p { margin-bottom: 20px; font-size: 1.3125rem; line-height: 1.5; }
 .hero__scene {
-  width: 100%; height: clamp(340px, 39vw, 620px);
+  width: 100%; height: max(340px, 39vw); /* no upper limit: it would crop the sky on wide screens */
   margin-top: -20px; margin-bottom: -1px;
   object-fit: cover; object-position: 50% 100%;
 }
@@ -382,7 +382,7 @@ body { padding-bottom: var(--banner-height, 0px); }
 .not-found p { margin-bottom: 8px; }
 .not-found .lead { font-size: 1.3125rem; }
 .not-found__scene {
-  width: 100%; height: clamp(340px, 39vw, 620px);
+  width: 100%; height: max(340px, 39vw); /* no upper limit: it would crop the door numbers on wide screens */
   margin-top: 28px; margin-bottom: -1px;
   object-fit: cover; object-position: 50% 100%;
 }
