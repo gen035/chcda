@@ -1,17 +1,25 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 
 import { NOT_FOUND_CLASS } from '@/lib/consent';
 import ThemedScene from '@/components/ThemedScene';
 import { routing } from '@/i18n/routing';
-import { SITE_NAME } from '@/lib/site';
+import type { Locale } from '@/lib/content';
+import { shareImages, SITE_NAME } from '@/lib/site';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations('notFoundPage');
+  const [t, locale] = await Promise.all([getTranslations('notFoundPage'), getLocale()]);
+  const title = `${t('metaTitle')} | ${SITE_NAME}`;
+  const images = await shareImages(locale as Locale);
 
-  return { title: `${t('metaTitle')} | ${SITE_NAME}`, robots: { index: false, follow: false } };
+  return {
+    title,
+    robots: { index: false, follow: false },
+    openGraph: { siteName: SITE_NAME, title, images },
+    twitter: { card: 'summary_large_image', title, images },
+  };
 }
 
 export default function NotFound() {

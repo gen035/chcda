@@ -15,6 +15,16 @@ export function languageAlternates(paths: Record<Locale, string>) {
   return { 'fr-CA': paths.fr, 'en-CA': paths.en, 'x-default': paths[routing.defaultLocale] };
 }
 
+/**
+ * The picture shown when a page is shared, one per language because it contains text. The address
+ * is absolute since the 404 page for unknown addresses has no `metadataBase`.
+ */
+export async function shareImages(locale: Locale) {
+  const t = await getTranslations({ locale, namespace: 'common' });
+
+  return [{ url: `${SITE_URL}/images/og-${locale}.png`, type: 'image/png', width: 1200, height: 630, alt: t('shareImageAlt') }];
+}
+
 interface PageMetadata {
   locale: Locale;
   title: string;
@@ -25,8 +35,7 @@ interface PageMetadata {
 
 /** Relative addresses are resolved against `metadataBase`, set by the layout. */
 export async function pageMetadata({ locale, title, description, paths }: PageMetadata): Promise<Metadata> {
-  const t = await getTranslations({ locale, namespace: 'common' });
-  const images = [{ url: '/images/og.png', width: 1200, height: 630, alt: t('shareImageAlt') }];
+  const images = await shareImages(locale);
 
   return {
     title,
