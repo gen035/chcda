@@ -58,7 +58,7 @@
     "figuresLabel": "Chiffres clés"
   },
   "homes": {
-    "about": "environ {area, number} pi²"
+    "about": "environ {area} pi²"
   },
   "contactForm": {
     "name": "Nom",

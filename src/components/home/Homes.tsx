@@ -1,10 +1,12 @@
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import ReactMarkdown from 'react-markdown';
 
 import type { HomePage } from '@/lib/content';
 
 export default function Homes({ homes }: { homes: HomePage['homes'] }) {
   const t = useTranslations('homes');
+  // The Canadian format: the French one groups thousands with U+202F, which the font lacks.
+  const numbers = new Intl.NumberFormat(`${useLocale()}-CA`);
   // Each side follows the square root of the area, so the squares are drawn to scale.
   const squares = [
     { ...homes.large, className: 'size size--large' },
@@ -21,7 +23,7 @@ export default function Homes({ homes }: { homes: HomePage['homes'] }) {
         <div className="split__wide sizes">
           {squares.map(({ name, area, className }) => (
             <p key={className} className={className} style={{ flexGrow: Math.sqrt(area) }}>
-              <strong>{name}</strong> <span>{t('about', { area })}</span>
+              <strong>{name}</strong> <span>{t('about', { area: numbers.format(area) })}</span>
             </p>
           ))}
         </div>

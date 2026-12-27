@@ -58,7 +58,7 @@
     "figuresLabel": "Key figures"
   },
   "homes": {
-    "about": "about {area, number} sq ft"
+    "about": "about {area} sq ft"
   },
   "contactForm": {
     "name": "Name",
