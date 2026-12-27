@@ -20,6 +20,12 @@ export default function HeaderMenu({ label, openText, closeText, children }: Hea
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
 
+  // Takes over from ThemeScript, which may already have opened the menu.
+  useEffect(() => {
+    button.current!.dataset.ready = '';
+    if (button.current!.getAttribute('aria-expanded') === 'true') setOpen(true);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const header = button.current!.closest('header')!;
@@ -56,6 +62,7 @@ export default function HeaderMenu({ label, openText, closeText, children }: Hea
         type="button"
         aria-expanded={open}
         aria-controls={NAV_ID}
+        suppressHydrationWarning
         ref={button}
         onClick={() => setOpen(!open)}
       >
