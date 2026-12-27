@@ -1,3 +1,4 @@
+import { Red_Hat_Display } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -21,6 +22,7 @@ import { routing } from '@/i18n/routing';
 
 import '../../../styles/index.scss';
 
+const redHatDisplay = Red_Hat_Display({ subsets: ['latin'], style: ['normal', 'italic'] });
 
 export function generateStaticParams() {
   return routing.locales.map((lang) => ({lang}));
@@ -61,7 +63,7 @@ export default async function RootLayout({
   const header = await fetchData(GET_HEADER, headerVariables);
 
   return (
-    <html lang={lang}>
+    <html lang={lang} className={redHatDisplay.className}>
       <head></head>
       <body>
         <GoogleAnalyticsWrapper />
