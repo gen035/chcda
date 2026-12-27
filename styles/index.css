@@ -153,6 +153,9 @@ button { font: inherit; cursor: pointer; }
 }
 .field textarea { resize: vertical; }
 .form .button { justify-self: start; }
+.form .button[aria-disabled='true'] { cursor: progress; }
+.form__error { flex: 1 1 240px; min-width: 0; margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.form__error:empty { flex-basis: 0; } /* takes no line of its own until there is an error */
 
 /* 8. Footer --------------------------------------------------- */
 .site-footer { padding-block: clamp(40px, 5vw, 64px) 32px; background: var(--blue); color: var(--white); font-size: 18px; }

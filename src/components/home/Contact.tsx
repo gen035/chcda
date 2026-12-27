@@ -1,0 +1,31 @@
+import { useTranslations } from 'next-intl';
+
+import ContactForm from '@/components/contact';
+import type { HomePage, Settings } from '@/lib/content';
+
+interface ContactProps {
+  contact: HomePage['contact'];
+  settings: Settings;
+}
+
+export default function Contact({ contact, settings }: ContactProps) {
+  const t = useTranslations('contactForm');
+
+  return (
+    <section className="section section--sky" id="contact">
+      <div className="container split">
+        <div className="split__narrow">
+          <h2>{contact.heading}</h2>
+          <p>{contact.intro}</p>
+          <p><a className="email" href={`mailto:${settings.email}`}>{settings.email}</a></p>
+          <p>
+            {t.rich('news', {
+              link: (chunks) => <a className="text-link" href={settings.facebookUrl}>{chunks}</a>,
+            })}
+          </p>
+        </div>
+        <ContactForm email={settings.email} />
+      </div>
+    </section>
+  );
+}

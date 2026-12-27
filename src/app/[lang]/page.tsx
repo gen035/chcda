@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 
-import ContactForm from '@/components/contact';
+import Contact from '@/components/home/Contact';
 import Faq from '@/components/home/Faq';
 import Figures from '@/components/home/Figures';
 import Hero from '@/components/home/Hero';
@@ -41,20 +41,20 @@ export default async function Page({ params }: PageProps) {
   if (!hasLocale(routing.locales, lang)) notFound();
 
   setRequestLocale(lang);
-  const [{ hero, figures, homes, members, petition, faq }, { applyUrl }] = await Promise.all([
+  const [{ hero, figures, homes, members, petition, faq, contact }, settings] = await Promise.all([
     getHomePage(lang),
     getSettings(lang),
   ]);
 
   return (
     <>
-      <Hero hero={hero} applyUrl={applyUrl} />
+      <Hero hero={hero} applyUrl={settings.applyUrl} />
       <Figures figures={figures} />
       <Homes homes={homes} />
-      <Members members={members} applyUrl={applyUrl} />
+      <Members members={members} applyUrl={settings.applyUrl} />
       {petition && <Petition petition={petition} />}
       <Faq faq={faq} />
-      <ContactForm />
+      <Contact contact={contact} settings={settings} />
     </>
   );
 }
