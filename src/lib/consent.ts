@@ -119,7 +119,7 @@ if (typeof window !== 'undefined') {
     channel.addEventListener('message', ({ data }: MessageEvent<boolean>) => {
       applyConsent(data);
       // Read the cookies again once they have surely arrived, so that the banner goes away.
-      setTimeout(notify, 500);
+      setTimeout(() => applyConsent(), 500);
     });
   }
   window.addEventListener('pageshow', () => applyConsent());
