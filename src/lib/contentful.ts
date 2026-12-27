@@ -62,15 +62,26 @@ export async function freshContentfulRequest<T>(
 }
 
 /**
- * Sends one query to the Contentful GraphQL API. `T` describes `data`.
+ * Sends one query to the Contentful GraphQL API and returns what `parse` makes of its `data`.
  * Every query receives a `$preview: Boolean!` variable matching the token in use.
  *
- * Only validated data is cached: Contentful sends errors with HTTP 200, so caching the response
- * would keep them. Pages stay static and revalidate with the same delay.
+ * Only data that `parse` accepts is cached: when it throws, for example on an unpublished section,
+ * the last good data stays in use. The cache holds the raw data, since it outlives deployments and
+ * `parse` may change between them. Pages stay static and revalidate with the same delay.
  */
-export function contentfulRequest<T>(name: string, query: string, variables: Record<string, string>): Promise<T> {
+export async function contentfulRequest<T, R>(
+  name: string,
+  query: string,
+  variables: Record<string, string>,
+  parse: (data: T) => R,
+): Promise<R> {
   const { preview, space, environment } = target();
   // The arguments are part of the key. The target is not an argument, so it is listed here.
   const keyParts = ['contentful', space ?? '', environment, preview ? 'preview' : 'published'];
-  return unstable_cache(freshContentfulRequest<T>, keyParts, { revalidate: preview ? 1 : 300 })(name, query, variables);
+  const load = async (...request: [string, string, Record<string, string>]) => {
+    const data = await freshContentfulRequest<T>(...request);
+    parse(data);
+    return data;
+  };
+  return parse(await unstable_cache(load, keyParts, { revalidate: preview ? 1 : 300 })(name, query, variables));
 }

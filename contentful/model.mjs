@@ -73,8 +73,10 @@ const home = (size, label) => [
   }),
 ];
 
-const section = (id, name) =>
-  field(id, name, 'entryCardEditor', 'Click the card to edit this section.', {
+const KEEP_PUBLISHED = 'Click the card to edit this section. Do not unpublish it: the site needs it.';
+
+const section = (id, name, help = KEEP_PUBLISHED) =>
+  field(id, name, 'entryCardEditor', help, {
     linkType: 'Entry',
     validations: [{ linkContentType: [`${id}Section`] }],
   });
@@ -143,6 +145,20 @@ const CONTENT_TYPES = [
       }),
     ],
   },
+  // Before the section that links to it.
+  {
+    id: 'faqItem',
+    name: 'FAQ question',
+    description: 'One question and its answer. Add it to the questions section to show it.',
+    displayField: 'question',
+    fields: [
+      translated('question', 'Question', 'singleLine', 'The question visitors click on.'),
+      translated('answer', 'Answer', 'markdown', 'Leave an empty line between paragraphs. Start a line with "- " to make a list.'),
+      field('openByDefault', 'Open when the page loads', 'boolean', 'Choose Yes to show the answer without a click.', {
+        defaultValue: { 'en-CA': false },
+      }),
+    ],
+  },
   {
     id: 'faqSection',
     name: 'Home: questions',
@@ -167,19 +183,6 @@ const CONTENT_TYPES = [
     ],
   },
   {
-    id: 'faqItem',
-    name: 'FAQ question',
-    description: 'One question and its answer. Add it to the questions section to show it.',
-    displayField: 'question',
-    fields: [
-      translated('question', 'Question', 'singleLine', 'The question visitors click on.'),
-      translated('answer', 'Answer', 'markdown', 'Leave an empty line between paragraphs. Start a line with "- " to make a list.'),
-      field('openByDefault', 'Open when the page loads', 'boolean', 'Choose Yes to show the answer without a click.', {
-        defaultValue: { 'en-CA': false },
-      }),
-    ],
-  },
-  {
     id: 'homePage',
     name: 'Home page',
     description: 'The home page and its sections, in a fixed order. There should be only one.',
@@ -191,7 +194,7 @@ const CONTENT_TYPES = [
       section('figures', 'Figures'),
       section('homes', 'Homes'),
       section('members', 'Members'),
-      section('petition', 'Petition'),
+      section('petition', 'Petition', 'Click the card to edit this section, or to hide it.'),
       section('faq', 'Questions'),
       section('contact', 'Contact'),
     ],

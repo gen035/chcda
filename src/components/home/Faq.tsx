@@ -3,6 +3,9 @@ import ReactMarkdown from 'react-markdown';
 import type { HomePage } from '@/lib/content';
 
 export default function Faq({ faq }: { faq: HomePage['faq'] }) {
+  // Every question can be unpublished.
+  if (!faq.items.length) return null;
+
   return (
     <section className="section" id="faq" data-ccid={faq.id}>
       <div className="container split">

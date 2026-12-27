@@ -155,11 +155,7 @@ const HOME_PAGE_QUERY = `
   }
 `;
 
-export const getHomePage = cache(async (locale: Locale): Promise<HomePage> => {
-  const { homePage } = await contentfulRequest<{ homePage: HomePageFields | null }>('HomePage', HOME_PAGE_QUERY, {
-    id: HOME_PAGE_ID,
-    locale: CONTENTFUL_LOCALES[locale],
-  });
+function toHomePage({ homePage }: { homePage: HomePageFields | null }): HomePage {
   if (!homePage) throw new Error(`Contentful entry "${HOME_PAGE_ID}" of type "homePage" was not found.`);
 
   const page = reader('homePage', homePage);
@@ -219,7 +215,11 @@ export const getHomePage = cache(async (locale: Locale): Promise<HomePage> => {
     },
     contact: { id: contact('sys').id, heading: contact('heading'), intro: contact('intro') },
   };
-});
+}
+
+export const getHomePage = cache((locale: Locale) =>
+  contentfulRequest('HomePage', HOME_PAGE_QUERY, { id: HOME_PAGE_ID, locale: CONTENTFUL_LOCALES[locale] }, toHomePage),
+);
 
 type Dated = { sys: { id: string; firstPublishedAt: string | null } };
 
@@ -254,11 +254,11 @@ const toLegalKind = (kind: string): LegalKind => {
 
 type LegalPageFields = Omit<LegalPage, 'id'>;
 
-export const getLegalPage = cache(async (locale: Locale, slug: string): Promise<LegalPage | null> => {
-  const { legalPageCollection } = await contentfulRequest<{
-    legalPageCollection: { items: ((Nullable<Record<keyof LegalPageFields, string>> & Dated) | null)[] };
-  }>('LegalPage', LEGAL_PAGE_QUERY, { slug, locale: CONTENTFUL_LOCALES[locale] });
-
+function toLegalPage({
+  legalPageCollection,
+}: {
+  legalPageCollection: { items: ((Nullable<Record<keyof LegalPageFields, string>> & Dated) | null)[] };
+}): LegalPage | null {
   const page = original(legalPageCollection.items);
   if (!page) return null;
 
@@ -271,7 +271,11 @@ export const getLegalPage = cache(async (locale: Locale, slug: string): Promise<
     seoDescription: get('seoDescription'),
     body: get('body'),
   };
-});
+}
+
+export const getLegalPage = cache((locale: Locale, slug: string) =>
+  contentfulRequest('LegalPage', LEGAL_PAGE_QUERY, { slug, locale: CONTENTFUL_LOCALES[locale] }, toLegalPage),
+);
 
 const LEGAL_LINKS_QUERY = `
   query LegalLinks($fr: String!, $en: String!, $preview: Boolean!) {
@@ -286,13 +290,9 @@ const LEGAL_LINKS_QUERY = `
 
 type LegalLinkFields = Nullable<Record<'kind' | 'slug' | 'title', string>> & Dated;
 
-async function loadLegalLinks(send: typeof contentfulRequest): Promise<LegalLinks> {
-  const data = await send<Record<Locale, { items: (LegalLinkFields | null)[] }>>(
-    'LegalLinks',
-    LEGAL_LINKS_QUERY,
-    CONTENTFUL_LOCALES,
-  );
+type LegalLinksData = Record<Locale, { items: (LegalLinkFields | null)[] }>;
 
+function toLegalLinks(data: LegalLinksData): LegalLinks {
   const find = (locale: Locale, kind: LegalKind) => {
     const page = original(data[locale].items.filter((item) => item?.kind === kind));
     if (!page) throw new Error(`Contentful entry of type "legalPage" with kind "${kind}" was not found.`);
@@ -303,13 +303,16 @@ async function loadLegalLinks(send: typeof contentfulRequest): Promise<LegalLink
   return { privacy: links('privacy'), cookies: links('cookies') };
 }
 
-export const getLegalLinks = cache(() => loadLegalLinks(contentfulRequest));
+export const getLegalLinks = cache(() =>
+  contentfulRequest('LegalLinks', LEGAL_LINKS_QUERY, CONTENTFUL_LOCALES, toLegalLinks),
+);
 
 /**
  * For `generateStaticParams`, which would otherwise build the addresses from a stale entry of the
  * cache kept between builds.
  */
-export const getFreshLegalLinks = () => loadLegalLinks(freshContentfulRequest);
+export const getFreshLegalLinks = async () =>
+  toLegalLinks(await freshContentfulRequest<LegalLinksData>('LegalLinks', LEGAL_LINKS_QUERY, CONTENTFUL_LOCALES));
 
 const SETTINGS_QUERY = `
   query Settings($id: String!, $locale: String!, $preview: Boolean!) {
@@ -324,12 +327,7 @@ const SETTINGS_QUERY = `
 
 type SettingsFields = Omit<Settings, 'id'>;
 
-export const getSettings = cache(async (locale: Locale): Promise<Settings> => {
-  const { siteSettings } = await contentfulRequest<{ siteSettings: Nullable<SettingsFields> | null }>(
-    'Settings',
-    SETTINGS_QUERY,
-    { id: SETTINGS_ID, locale: CONTENTFUL_LOCALES[locale] },
-  );
+function toSettings({ siteSettings }: { siteSettings: Nullable<SettingsFields> | null }): Settings {
   if (!siteSettings) throw new Error(`Contentful entry "${SETTINGS_ID}" of type "siteSettings" was not found.`);
 
   const get = (field: keyof SettingsFields) => required('siteSettings', siteSettings, field);
@@ -340,4 +338,8 @@ export const getSettings = cache(async (locale: Locale): Promise<Settings> => {
     applyUrl: get('applyUrl'),
     legalName: get('legalName'),
   };
-});
+}
+
+export const getSettings = cache((locale: Locale) =>
+  contentfulRequest('Settings', SETTINGS_QUERY, { id: SETTINGS_ID, locale: CONTENTFUL_LOCALES[locale] }, toSettings),
+);
