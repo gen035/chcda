@@ -170,8 +170,12 @@ button { font: inherit; cursor: pointer; }
 .site-footer__legal { margin-top: 32px; font-size: 16px; }
 
 /* 9. Cookies -------------------------------------------------- */
+/* Room to scroll into view whatever the fixed banner covers, the focused element included. */
+html { scroll-padding-bottom: var(--banner-height, 0px); }
+body { padding-bottom: var(--banner-height, 0px); }
+
 .cookie-banner {
-  position: fixed; inset: auto 0 0; z-index: 10; max-height: 100vh; overflow-y: auto;
+  position: fixed; inset: auto 0 0; z-index: 10; max-height: 70vh; overflow-y: auto;
   padding-block: 24px; border-top: 6px solid var(--blue);
   background: var(--white); box-shadow: 0 -6px 24px rgb(27 35 80 / 18%);
   font-size: 18px; line-height: 1.5;
@@ -211,6 +215,10 @@ button { font: inherit; cursor: pointer; }
   .cookie-banner__actions { width: 100%; gap: 8px 12px; }
   .cookie-banner__actions .button { flex: 1 1 130px; padding: 0 10px; }
   .cookie-banner__actions .link-button { order: 1; flex: 1 1 100%; min-height: 44px; }
+}
+@media (max-width: 360px) {
+  :lang(fr) .cookie-option { gap: 12px; } /* "Personnalisation" beside its switch */
+  :lang(fr) .cookie-option:has(> .cookie-option__fixed) { flex-direction: column; gap: 4px; } /* "Toujours actifs" below */
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

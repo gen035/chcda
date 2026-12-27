@@ -1,0 +1,101 @@
+// The visitor's cookie choice. The proxy imports the names; everything that reads or writes
+// cookies here runs in the browser only.
+import Cookies from 'js-cookie';
+
+// The cookie policy describes these names. A refusal is the absence of the cookie.
+export const CHOICE_COOKIE = 'BANNER_SEEN';
+export const ANALYTICS_COOKIE = 'ANALYTICS';
+export const PERSONALIZATION_COOKIE = 'PERSO';
+export const LOCALE_COOKIE = 'NEXT_LOCALE';
+export const ACCEPTED = 'true';
+export const COOKIE_DAYS = 365;
+
+export const GA_ID = process.env.NEXT_PUBLIC_GA ?? '';
+const GA_COOKIE = /^(_ga$|_ga_|_gid$|_gat|_gac_)/;
+
+export interface Choice {
+  analytics: boolean;
+  personalization: boolean;
+}
+
+export interface Consent extends Choice {
+  /** The visitor has made a choice. */
+  decided: boolean;
+}
+
+const listeners = new Set<() => void>();
+let snapshot: Consent | undefined;
+
+export function subscribeConsent(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+/**
+ * Returns the same object until a value changes, as `useSyncExternalStore` requires. Pass `null` as
+ * the server snapshot: the cookies are not known on the server or during hydration.
+ */
+export function readConsent(): Consent {
+  const decided = Cookies.get(CHOICE_COOKIE) === ACCEPTED;
+  const analytics = Cookies.get(ANALYTICS_COOKIE) === ACCEPTED;
+  const personalization = Cookies.get(PERSONALIZATION_COOKIE) === ACCEPTED;
+  if (
+    snapshot?.decided !== decided ||
+    snapshot.analytics !== analytics ||
+    snapshot.personalization !== personalization
+  ) {
+    snapshot = { decided, analytics, personalization };
+  }
+  return snapshot;
+}
+
+function store(name: string, value: string | null) {
+  if (value === null) {
+    Cookies.remove(name, { path: '/' });
+  } else {
+    Cookies.set(name, value, {
+      expires: COOKIE_DAYS,
+      path: '/',
+      sameSite: 'lax',
+      secure: window.location.protocol === 'https:',
+    });
+  }
+}
+
+/** Remembers the page's language if personalization is accepted, and forgets it otherwise. */
+export function syncLocaleCookie(locale: string) {
+  store(LOCALE_COOKIE, readConsent().personalization ? locale : null);
+}
+
+/** Google Analytics sets its cookies on the registrable domain, so every parent domain is tried. */
+function removeAnalyticsCookies() {
+  const labels = window.location.hostname.split('.');
+  // `undefined` is the host-only cookie. The browser ignores a domain it does not allow.
+  const domains = [undefined, ...labels.slice(0, -1).map((_, i) => labels.slice(i).join('.'))];
+  for (const name of Object.keys(Cookies.get()).filter((name) => GA_COOKIE.test(name))) {
+    for (const domain of domains) Cookies.remove(name, { path: '/', domain });
+  }
+}
+
+export function saveConsent({ analytics, personalization }: Choice, locale: string) {
+  store(CHOICE_COOKIE, ACCEPTED);
+  store(ANALYTICS_COOKIE, analytics ? ACCEPTED : null);
+  store(PERSONALIZATION_COOKIE, personalization ? ACCEPTED : null);
+  syncLocaleCookie(locale);
+
+  if (!analytics) {
+    // Only the Google Analytics snippet creates the data layer: the script is running.
+    const running = 'dataLayer' in window;
+    // Google's opt-out switch, so that nothing is sent or written again while the page unloads.
+    if (running) Object.assign(window, { [`ga-disable-${GA_ID}`]: true });
+    removeAnalyticsCookies();
+    if (running) {
+      window.location.reload();
+      return;
+    }
+  }
+
+  listeners.forEach((listener) => listener());
+}

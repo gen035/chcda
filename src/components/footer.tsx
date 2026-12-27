@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
 import type { LegalLinks, Locale, Settings } from '@/lib/content';
-import BannerButton from './BannerButton';
+import CookieSettingsButton from './CookieSettingsButton';
 
 interface FooterProps {
   locale: Locale;
@@ -26,7 +26,7 @@ export default function Footer({ locale, legalLinks, settings }: FooterProps) {
           <nav aria-label={t('footer.legalLabel')}>
             <Link href={`/${locale}/${legalLinks.privacy[locale].slug}`}>{t('footer.privacyPolicy')}</Link>
             <Link href={`/${locale}/${legalLinks.cookies[locale].slug}`}>{t('footer.cookiePolicy')}</Link>
-            <BannerButton classes="" tKey="footer.cookieSettings" />
+            <CookieSettingsButton>{t('footer.cookieSettings')}</CookieSettingsButton>
           </nav>
         </div>
         <p className="site-footer__legal">

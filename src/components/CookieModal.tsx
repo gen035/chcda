@@ -1,103 +1,94 @@
-"use client";
-import React, { FC, use, useEffect, useState } from 'react';
-import { useTranslations } from 'next-intl';
-import Cookies from 'js-cookie';
+'use client';
 
-const CookieModal: FC = () => {
-  const t = useTranslations('cookies.modal');
-  const [analytics, setAnalytics] = useState(false);
-  const [perso, setPerso] = useState(false);
+import { useLocale, useTranslations } from 'next-intl';
 
-  useEffect(() => {
-    setAnalytics(Cookies.get('ANALYTICS') === 'true');
-    setPerso(Cookies.get('PERSO') === 'true');
-  }, []);
+import { type Choice, readConsent, saveConsent } from '@/lib/consent';
 
-  const removeGACookies = () => {
-    const gaCookies: (string | RegExp)[] = [
-      '_ga',
-      '_gid',
-      '_gat',
-      /^_gac_/, // Regex to match _gac_* cookies
-      '_utma',
-      '_utmb',
-      '_utmc',
-      '_utmz',
-      '_utmv'
-    ];
+const DIALOG_ID = 'cookie-settings';
 
-    gaCookies.forEach(cookie => {
-      if (typeof cookie === 'string') {
-        Cookies.remove(cookie);
-      } else if (cookie instanceof RegExp) {
-        // Remove cookies matching regex pattern
-        Object.keys(Cookies.get()).forEach(cookieName => {
-          if (cookie.test(cookieName)) {
-            Cookies.remove(cookieName, {path: ''});
-          }
-        });
-      }
-    });
-  };
+/** Opens the settings with the saved choice. Focus goes back to `opener` when they close. */
+export function openCookieSettings(opener: HTMLElement) {
+  const dialog = document.getElementById(DIALOG_ID) as HTMLDialogElement;
+  const form = dialog.querySelector('form')!;
+  const { analytics, personalization } = readConsent();
+  (form.elements.namedItem('analytics') as HTMLInputElement).checked = analytics;
+  (form.elements.namedItem('personalization') as HTMLInputElement).checked = personalization;
+  dialog.addEventListener(
+    'close',
+    () => {
+      // The banner's own button is gone once a choice is saved.
+      if (opener.isConnected) opener.focus();
+    },
+    { once: true },
+  );
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
 
-  const save = () => {
-    if(!perso) {
-      Cookies.remove('PERSO', {path: ''});
-    } else {
-      Cookies.set('PERSO', 'true', { expires: 365 });
-    }
+export default function CookieModal({ policyHref }: { policyHref: string }) {
+  const t = useTranslations('consent');
+  const locale = useLocale();
 
-    if(!analytics) {
-      Cookies.remove('ANALYTICS', { path: '' }) // removed!
-      removeGACookies();
-    } else {
-      Cookies.set('ANALYTICS', 'true', { expires: 365 });
-    }
-
-    window.location.reload();
+  const save = (button: HTMLButtonElement, choice: Choice) => {
+    button.closest('dialog')!.close();
+    saveConsent(choice, locale);
   };
 
   return (
-    <>
-      <dialog id="cookie-modal" className="modal">
-        <div className="modal-box">
-          <h1 className="font-bold text-xl text-center">{t('title')}</h1>
+    <dialog className="cookie-dialog" id={DIALOG_ID} aria-labelledby="cookie-settings-title">
+      <div className="cookie-dialog__head">
+        <h2 id="cookie-settings-title">{t('settingsTitle')}</h2>
+        <button
+          className="close"
+          type="button"
+          aria-label={t('close')}
+          onClick={(event) => event.currentTarget.closest('dialog')!.close()}
+        />
+      </div>
+      {/* A full page load on purpose: it leaves the dialog behind. */}
+      <p>
+        {t('settingsIntro')} <a className="text-link" href={policyHref}>{t('policyLink')}</a>
+      </p>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          const { elements } = event.currentTarget;
+          save(event.nativeEvent.submitter as HTMLButtonElement, {
+            analytics: (elements.namedItem('analytics') as HTMLInputElement).checked,
+            personalization: (elements.namedItem('personalization') as HTMLInputElement).checked,
+          });
+        }}
+      >
+        <div className="cookie-option">
           <div>
-            <label className="flex cursor-pointer items-center justify-between px-[0.25rem] py-[0.5rem] select-none">
-              <div>
-                <h3 className='text-lg font-bold text-indigo'>{t('essential')}</h3>
-                <span className="text-sm">{t('essentialDesc')}</span>
-              </div>
-              <input type="checkbox" defaultChecked disabled className="checkbox checkbox-primary" />
-            </label>
+            <h3>{t('essentials')}</h3>
+            <p>{t('essentialsDescription')}</p>
           </div>
-          <div>
-            <label className="flex cursor-pointer items-center justify-between px-[0.25rem] py-[0.5rem] select-none">
-              <div>
-                <h3 className='text-lg font-bold text-indigo'>{t('analytics')}</h3>
-                <span className="text-sm">{t('analyticsDesc')}</span>
-              </div>
-              <input type="checkbox" onChange={() => setAnalytics(prev => !prev)} checked={analytics} className="checkbox checkbox-primary" />
-            </label>
-          </div>
-          <div>
-            <label className="flex cursor-pointer items-center justify-between px-[0.25rem] py-[0.5rem] select-none">
-              <div>
-                <h3 className='text-lg font-bold text-indigo'>{t('perso')}</h3>
-                <span className="text-sm">{t('persoDesc')}</span>
-              </div>
-              <input type="checkbox" onChange={() => setPerso(prev => !prev)} checked={perso} className="checkbox checkbox-primary" />
-            </label>
-          </div>
-          <div className="modal-action">
-            <form method="dialog">
-              <button onClick={() => save()} className="btn btn-primary">{t('save')}</button>
-            </form>
-          </div>
+          <strong className="cookie-option__fixed">{t('alwaysOn')}</strong>
         </div>
-      </dialog>
-    </>
+        <div className="cookie-option">
+          <label htmlFor="cookies-analytics">
+            <b>{t('analytics')}</b> {t('analyticsDescription')}
+          </label>
+          <input className="switch" id="cookies-analytics" name="analytics" type="checkbox" role="switch" />
+        </div>
+        <div className="cookie-option">
+          <label htmlFor="cookies-personalization">
+            <b>{t('personalization')}</b> {t('personalizationDescription')}
+          </label>
+          <input className="switch" id="cookies-personalization" name="personalization" type="checkbox" role="switch" />
+        </div>
+        <div className="cookie-dialog__actions">
+          <button className="button" type="submit">{t('save')}</button>
+          <button
+            className="button button--outline"
+            type="button"
+            onClick={(event) => save(event.currentTarget, { analytics: true, personalization: true })}
+          >
+            {t('acceptAll')}
+          </button>
+        </div>
+      </form>
+    </dialog>
   );
-};
-
-export default CookieModal;
+}

@@ -51,6 +51,8 @@ export default async function RootLayout({
     getSettings(lang),
   ]);
 
+  const cookiePolicyHref = `/${lang}/${legalLinks.cookies[lang].slug}`;
+
   return (
     <html lang={lang} className={`${redHatDisplay.variable} ${redHatText.variable}`} data-scroll-behavior="smooth">
       <body>
@@ -60,8 +62,8 @@ export default async function RootLayout({
           <Header locale={lang} legalLinks={legalLinks} showPetition={homePage.petition !== null} />
           <main id="main">{children}</main>
           <Footer locale={lang} legalLinks={legalLinks} settings={settings} />
-          <CookieBanner locale={lang} />
-          <CookieModal />
+          <CookieBanner policyHref={cookiePolicyHref} />
+          <CookieModal policyHref={cookiePolicyHref} />
         </NextIntlClientProvider>
       </body>
     </html>
