@@ -1,7 +1,8 @@
 // Creates and publishes the seed entries: node contentful/seed.mjs <env>
 //
 // seed-state.<env>.json records the version of each entry as the script left it. An entry whose
-// version has moved since then was changed in Contentful and is only overwritten with --force.
+// version has moved since then, or that is gone, was changed in Contentful. It is only overwritten
+// or recreated when named in --force=<id>[,<id>].
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -9,8 +10,8 @@ import { isDeepStrictEqual } from 'node:util';
 import { createClient, fail, isPublished, parseArguments, requireEnvironment } from './management.mjs';
 
 const { environment, options } = parseArguments(
-  'node contentful/seed.mjs <environment> [--force] [--allow-master]',
-  ['--force'],
+  'node contentful/seed.mjs <environment> [--force=<id>[,<id>]] [--allow-master]',
+  ['--force='],
 );
 
 try {
@@ -45,6 +46,10 @@ const entries = FILES.flatMap(([contentType, file]) =>
   })),
 );
 
+const forced = new Set(options.get('--force')?.split(','));
+const unknown = [...forced].filter((id) => !entries.some((entry) => entry.id === id));
+if (unknown.length) fail(`--force names entries that are not in the seed files: ${unknown.join(', ')}`);
+
 const stateFile = new URL(`./seed-state.${environment}.json`, import.meta.url);
 let state = {};
 try {
@@ -75,18 +80,26 @@ for (const entry of entries) {
     record(current);
     continue;
   }
-  if (current && current.sys.version !== state[entry.id]) conflicts.push(entry.id);
-  changes.push({ ...entry, current, same });
+  // Equal to the seed and never recorded: an earlier run wrote it but did not get to publish it.
+  const unfinished = same && state[entry.id] === undefined;
+  const deleted = !current && state[entry.id] !== undefined;
+  const edited = current && !unfinished && current.sys.version !== state[entry.id];
+  if ((deleted || edited) && !forced.has(entry.id)) {
+    conflicts.push(`${entry.id}: ${deleted ? 'deleted in Contentful' : 'changed in Contentful'}`);
+  }
+  changes.push({ ...entry, current, same, unfinished });
 }
 
-if (conflicts.length && !options.has('--force')) {
+if (conflicts.length) {
   fail(
-    `These entries differ from the seed files and were changed in Contentful since the last seed:\n- ${conflicts.join('\n- ')}\n` +
-      'Nothing was written. Copy the changes into contentful/content, or run again with --force to overwrite them.',
+    `These entries were changed or deleted in Contentful since the last seed:\n- ${conflicts.join('\n- ')}\n` +
+      'Nothing was written. Copy the changes into contentful/content, or run again with --force=<id>[,<id>] ' +
+      'to overwrite or recreate the entries you name.',
   );
 }
 
-for (const { id, contentType, fields, current, same } of changes) {
+for (const { id, contentType, fields, current, same, unfinished } of changes) {
+  if (unfinished) console.log(`${id}: identical but unpublished`);
   const path = `${base}/${id}`;
   let saved = current;
   if (!same) {
@@ -99,7 +112,7 @@ for (const { id, contentType, fields, current, same } of changes) {
     record(saved);
   }
   record(await client.request('PUT', `${path}/published`, { headers: { 'X-Contentful-Version': String(saved.sys.version) } }));
-  console.log(`${id}: ${current ? 'updated' : 'created'} and published`);
+  console.log(`${id}: ${same ? 'published' : `${current ? 'updated' : 'created'} and published`}`);
 }
 
 console.log(`Seed is up to date in "${environment}". Writes: ${client.writes}`);

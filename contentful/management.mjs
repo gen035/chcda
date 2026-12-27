@@ -9,14 +9,24 @@ export const fail = (message) => {
 
 /**
  * Reads `<environment> [flags]` from the command line. `master` needs --allow-master.
+ * A flag declared as `--name=` takes a value. `options` maps each given flag to its value.
  * Exits before any network call when the arguments are not acceptable.
  */
 export function parseArguments(usage, flags = []) {
   const args = process.argv.slice(2);
   const known = ['--allow-master', ...flags];
-  const options = new Set(args.filter((arg) => arg.startsWith('--')));
+  const options = new Map();
+  for (const arg of args.filter((arg) => arg.startsWith('--'))) {
+    const [name, value] = arg.split(/=(.*)/s);
+    if (known.includes(`${name}=`)) {
+      if (!value) fail(`${name} needs a value: ${name}=<id>[,<id>]\nUsage: ${usage}`);
+    } else if (value !== undefined || !known.includes(name)) {
+      fail(`Usage: ${usage}`);
+    }
+    options.set(name, value);
+  }
   const names = args.filter((arg) => !arg.startsWith('--'));
-  if (names.length !== 1 || [...options].some((option) => !known.includes(option))) fail(`Usage: ${usage}`);
+  if (names.length !== 1) fail(`Usage: ${usage}`);
   const [environment] = names;
   if (!ENVIRONMENT_ID.test(environment)) fail(`Invalid environment name: "${environment}"`);
   if (environment === 'master' && !options.has('--allow-master')) {
