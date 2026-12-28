@@ -12,12 +12,12 @@ export default function Contact({ contact, settings }: ContactProps) {
   const t = useTranslations('contactForm');
 
   return (
-    <section className="section section--sky" id="contact" data-ccid={contact.id}>
+    <section className="section contact" id="contact" data-ccid={contact.id}>
       <div className="container split">
         <div className="split__narrow">
-          <h2 id="contact-heading">{contact.heading}</h2>
+          <h2 className="section__title" id="contact-heading">{contact.heading}</h2>
           <p>{contact.intro}</p>
-          <p><a className="email" href={`mailto:${settings.email}`}>{settings.email}</a></p>
+          <p><a className="contact__email" href={`mailto:${settings.email}`}>{settings.email}</a></p>
           <p>
             {t.rich('news', {
               link: (chunks) => <a className="text-link" href={settings.facebookUrl}>{chunks}</a>,

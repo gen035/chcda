@@ -15,7 +15,7 @@ import { routing } from '@/i18n/routing';
 import { getHomePage, getLegalLinks, getSettings } from '@/lib/content';
 import { IS_STAGING, SITE_URL } from '@/lib/site';
 
-import '../../../styles/index.css';
+import '../../../styles/main.scss';
 
 const redHatDisplay = localFont({
   src: '../../fonts/red-hat-display-latin-wght-normal.woff2',
@@ -87,7 +87,7 @@ export default async function RootLayout({
             showPetition={homePage.petition !== null}
             applyUrl={settings.applyUrl}
           />
-          <main id="main" tabIndex={-1}>{children}</main>
+          <main className="main-content" id="main" tabIndex={-1}>{children}</main>
           <Footer locale={lang} legalLinks={legalLinks} settings={settings} />
           <CookieModal policyHref={cookiePolicyHref} />
         </NextIntlClientProvider>

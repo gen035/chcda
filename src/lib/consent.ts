@@ -9,7 +9,7 @@ export const PERSONALIZATION_COOKIE = 'PERSO';
 export const LOCALE_COOKIE = 'NEXT_LOCALE';
 export const ACCEPTED = 'true';
 export const COOKIE_DAYS = 365;
-/** Class of the 404 page, which must never change the remembered language. */
+/** Class of the 404 page (styles/blocks/_not-found.scss), which must never change the remembered language. */
 export const NOT_FOUND_CLASS = 'not-found';
 
 export const GA_ID = process.env.NEXT_PUBLIC_GA ?? '';

@@ -1,0 +1,15 @@
+@use '../tools' as *;
+
+// The contact section. Its form is `.contact-form`.
+.contact {
+  background: var(--contact);
+
+  &__email {
+    display: inline-flex;
+    align-items: center;
+    min-height: $touch-target;
+    font-size: clamp(1.1875rem, 2vw, 1.5rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+}

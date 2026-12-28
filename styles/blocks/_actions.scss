@@ -1,0 +1,7 @@
+// A row of buttons, links or short texts.
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+}

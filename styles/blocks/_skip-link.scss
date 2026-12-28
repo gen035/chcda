@@ -1,0 +1,18 @@
+@use '../tools' as *;
+
+// "Skip to content": above the page until the keyboard reaches it.
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  z-index: $z-skip-link;
+  padding: 12px 20px;
+  background: var(--page);
+  font-weight: 700;
+  transform: translateY(-100%);
+
+  &:focus {
+    top: 16px;
+    transform: none;
+  }
+}

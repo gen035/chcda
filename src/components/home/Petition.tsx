@@ -4,13 +4,13 @@ import type { Petition as PetitionData } from '@/lib/content';
 
 export default function Petition({ petition }: { petition: PetitionData }) {
   return (
-    <section className="section section--petition" id="petition" data-ccid={petition.id}>
+    <section className="section petition" id="petition" data-ccid={petition.id}>
       <div className="container split">
         <div className="split__narrow">
-          <h2>{petition.heading}</h2>
+          <h2 className="petition__title">{petition.heading}</h2>
           <a className="button button--white" href={petition.url}>{petition.button}</a>
         </div>
-        <div className="split__wide">
+        <div className="split__wide petition__text">
           <ReactMarkdown>{petition.body}</ReactMarkdown>
         </div>
       </div>

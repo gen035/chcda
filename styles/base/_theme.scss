@@ -1,0 +1,98 @@
+// Colours, fonts and measures, as CSS variables: `color: var(--heading)`.
+// A colour that changes with the theme must be in both lists below.
+
+:root {
+  color-scheme: light;
+
+  // Page
+  --page: #ffffff;
+  --text: #1b2350;
+  --heading: #2b3a90; // headings and links
+  --link-hover: #3d5bbd;
+  --line: #2b3a90; // dividing lines
+  --soft-line: #cfe0fa;
+  --focus: #3d5bbd; // keyboard focus ring
+
+  // Backgrounds
+  --hero: #cfe0fa; // header, hero, title band and 404 sky
+  --band: #2b3a90; // key figures and footer
+  --alt: #eef4fe; // members section, and code in the policies
+  --petition: #3d5bbd;
+  --contact: #cfe0fa;
+
+  // Home page
+  --figure: #cfe0fa; // the large numbers
+  --size-a: #cfe0fa; // large home (4½)
+  --size-a-text: #2b3a90;
+  --size-b: #3d5bbd; // small home (3½)
+
+  // Buttons and form fields
+  --button: #2b3a90;
+  --button-text: #ffffff;
+  --button-hover: #1f2b70;
+  --field: #ffffff;
+  --field-line: #2b3a90;
+
+  // Menu panel, cookie banner and cookie settings
+  --panel: #ffffff;
+  --backdrop: rgb(31 43 112 / 85%);
+  --switch-off: #66709a;
+  --switch-on: #2b3a90;
+  --switch-knob-on: #ffffff;
+
+  // The same in both themes
+  --white: #ffffff;
+  --navy: #2b3a90;
+  --sky: #cfe0fa;
+
+  // Fonts: loaded in src/app/[lang]/layout.tsx
+  --display: var(--font-display), system-ui, sans-serif; // headings
+  --body: var(--font-text), system-ui, sans-serif;
+
+  // Measures
+  --gutter: max(5vw, 20px); // space at the sides of the page
+  --radius: 8px;
+}
+
+// Screens only, so that paper is always light.
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
+    // Page
+    --page: #0d1333;
+    --text: #e3e9fb;
+    --heading: #cfe0fa;
+    --link-hover: #ffffff;
+    --line: #5f78c9;
+    --soft-line: #34438c;
+    --focus: #ffd06b;
+
+    // Backgrounds
+    --hero: #121a4a;
+    --band: #0b1029;
+    --alt: #161f52;
+    --petition: #2b3a90;
+    --contact: #161f52;
+
+    // Home page
+    --figure: #ffd06b;
+    --size-a: #8dabe5;
+    --size-a-text: #10183f;
+    --size-b: #3d5bbd;
+
+    // Buttons and form fields
+    --button: #cfe0fa;
+    --button-text: #10183f;
+    --button-hover: #ffffff;
+    --field: #0d1333;
+    --field-line: #8dabe5;
+
+    // Menu panel, cookie banner and cookie settings
+    --panel: #161f52;
+    --backdrop: rgb(7 11 32 / 85%);
+    --switch-off: #66709a;
+    --switch-on: #8dabe5;
+    --switch-knob-on: #10183f;
+  }
+}

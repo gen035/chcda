@@ -29,21 +29,21 @@ export default function Header({ locale, legalLinks, showPetition, applyUrl }: H
     <header className="site-header">
       <div className="container site-header__row">
         <Link className="logo" href={`/${locale}`}>
-          <Image className="only-light" src="/images/logo-blue.png" width={1000} height={171} alt={t('common.logoAlt')} loading="eager" unoptimized />
-          <Image className="only-dark" src="/images/logo-white.png" width={1000} height={171} alt={t('common.logoAlt')} loading="eager" unoptimized />
+          <Image className="logo__image only-light" src="/images/logo-blue.png" width={1000} height={171} alt={t('common.logoAlt')} loading="eager" unoptimized />
+          <Image className="logo__image only-dark" src="/images/logo-white.png" width={1000} height={171} alt={t('common.logoAlt')} loading="eager" unoptimized />
         </Link>
         <HeaderMenu label={t('nav.label')} openText={t('nav.menu')} closeText={t('nav.close')}>
-          <a href={`/${locale}#homes`}>{t('nav.homes')}</a>
-          <a href={`/${locale}#members`}>{t('nav.membership')}</a>
-          {showPetition && <a href={`/${locale}#petition`}>{t('nav.petition')}</a>}
-          <a href={`/${locale}#contact`}>{t('nav.contact')}</a>
+          <a className="main-nav__link" href={`/${locale}#homes`}>{t('nav.homes')}</a>
+          <a className="main-nav__link" href={`/${locale}#members`}>{t('nav.membership')}</a>
+          {showPetition && <a className="main-nav__link" href={`/${locale}#petition`}>{t('nav.petition')}</a>}
+          <a className="main-nav__link" href={`/${locale}#contact`}>{t('nav.contact')}</a>
           {/* In the small-screen panel only. */}
           <a className="button main-nav__apply" href={applyUrl}>{t('common.apply')}</a>
-          <LanguageLink className="main-nav__lang" locale={otherLocale} paths={translatedPaths}>
+          <LanguageLink className="main-nav__language" locale={otherLocale} paths={translatedPaths}>
             {t('nav.language')}
           </LanguageLink>
           {/* ThemeScript handles the click. */}
-          <button className="theme-button" type="button">
+          <button className="theme-button main-nav__theme" type="button">
             <svg className="only-light" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
               <path d="M17 13.5 A8 8 0 1 1 9.5 3 A6.5 6.5 0 0 0 17 13.5 Z" fill="currentColor" />
             </svg>

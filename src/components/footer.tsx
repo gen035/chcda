@@ -19,14 +19,20 @@ export default function Footer({ locale, legalLinks, settings }: FooterProps) {
       <div className="container">
         <div className="site-footer__columns">
           <Image className="site-footer__logo" src="/images/logo-white.png" width={1000} height={171} alt={t('common.logoAlt')} unoptimized />
-          <nav aria-label={t('footer.contactLabel')}>
-            <a href={`mailto:${settings.email}`}>{settings.email}</a>
-            <a href={settings.facebookUrl}>{t('footer.facebook')}</a>
+          <nav className="site-footer__nav" aria-label={t('footer.contactLabel')}>
+            <a className="site-footer__link" href={`mailto:${settings.email}`}>{settings.email}</a>
+            <a className="site-footer__link" href={settings.facebookUrl}>{t('footer.facebook')}</a>
           </nav>
-          <nav aria-label={t('footer.legalLabel')}>
-            <Link href={`/${locale}/${legalLinks.privacy[locale].slug}`}>{t('footer.privacyPolicy')}</Link>
-            <Link href={`/${locale}/${legalLinks.cookies[locale].slug}`}>{t('footer.cookiePolicy')}</Link>
-            <CookieSettingsButton>{t('footer.cookieSettings')}</CookieSettingsButton>
+          <nav className="site-footer__nav" aria-label={t('footer.legalLabel')}>
+            <Link className="site-footer__link" href={`/${locale}/${legalLinks.privacy[locale].slug}`}>
+              {t('footer.privacyPolicy')}
+            </Link>
+            <Link className="site-footer__link" href={`/${locale}/${legalLinks.cookies[locale].slug}`}>
+              {t('footer.cookiePolicy')}
+            </Link>
+            <CookieSettingsButton className="site-footer__link site-footer__settings">
+              {t('footer.cookieSettings')}
+            </CookieSettingsButton>
           </nav>
         </div>
         <p className="site-footer__legal">

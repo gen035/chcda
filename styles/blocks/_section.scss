@@ -1,0 +1,8 @@
+// The vertical space of a page section. Its colours come from its own block, such as `.petition`.
+.section {
+  padding-block: clamp(56px, 8vw, 112px);
+
+  &__title {
+    margin-bottom: 20px;
+  }
+}

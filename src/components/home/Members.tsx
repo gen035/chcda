@@ -12,19 +12,19 @@ export default function Members({ members, applyUrl }: MembersProps) {
   const t = useTranslations('common');
 
   return (
-    <section className="section section--pale" id="members" data-ccid={members.id}>
+    <section className="section members" id="members" data-ccid={members.id}>
       <div className="container">
         <div className="split">
           <h2 className="split__narrow">{members.heading}</h2>
           <div className="split__wide">
-            <p className="lead">{members.lead}</p>
+            <p className="members__lead">{members.lead}</p>
             <p>{members.body}</p>
           </div>
         </div>
-        <h3>{members.reasonsHeading}</h3>
-        <ul className="reasons">
+        <h3 className="members__subtitle">{members.reasonsHeading}</h3>
+        <ul className="members__reasons">
           {members.reasons.map((reason, index) => (
-            <li key={index}>
+            <li className="members__reason" key={index}>
               <ReactMarkdown disallowedElements={['p']} unwrapDisallowed>{reason}</ReactMarkdown>
             </li>
           ))}

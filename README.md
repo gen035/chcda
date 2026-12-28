@@ -43,6 +43,22 @@ Page text, questions, policies, links and the contact email are edited in Conten
 - The home page entry links to one entry per section. Only the petition can be hidden, with "Show this section" or by unpublishing it. Unpublishing another section, the site settings or a policy does not remove it: the site keeps showing the last published version, and the next deployment may fail until it is published again.
 - Changing the web address of a policy page breaks existing links, and the new address only works after a redeploy. Publish the change, wait five minutes, then redeploy; a normal redeploy is enough, with or without the build cache.
 
+## Styles
+
+SCSS in `styles/`, with [BEM](https://getbem.com/naming/) class names. `main.scss` lists every file, in order.
+
+| Folder | Content |
+| --- | --- |
+| `styles/base/` | Colours of both themes (`_theme.scss`), plain HTML elements, single-purpose classes |
+| `styles/blocks/` | One file per block, named after it: `.cookie-banner__title` is in `_cookie-banner.scss` |
+| `styles/tools/` | Variables (menu breakpoint, stacking order) and mixins |
+
+- **Block** `.button`, **element** `.hero__title`, **modifier** `.button--white`. An element can have classes from two blocks: `button main-nav__apply`.
+- To change a colour, edit `_theme.scss`, in both the light and the dark list.
+- To add a block, create its file in `styles/blocks/` and add it to `main.scss`.
+- Style classes, not tags. The exceptions are texts written in Contentful, whose elements have no classes: `.prose`, `.petition__text` and the answers in `.faq`.
+- Scripts find these classes, so renaming them means changing the code too: `.menu-button`, `.theme-button`, `.not-found`.
+
 ## Contentful scripts
 
 They write through the management API and read `.env.local` only.

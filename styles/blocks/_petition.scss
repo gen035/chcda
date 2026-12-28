@@ -1,0 +1,31 @@
+.petition {
+  background: var(--petition);
+  color: var(--white);
+
+  :focus-visible {
+    outline-color: var(--white);
+  }
+
+  &__title {
+    margin-bottom: 28px;
+    color: var(--white);
+  }
+
+  // Written in Contentful, so its elements have no classes.
+  &__text {
+    ul {
+      margin: 0 0 18px;
+      padding-left: 24px;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    // The line that introduces a list.
+    p:has(+ ul) {
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+  }
+}

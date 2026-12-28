@@ -28,7 +28,6 @@ const FILES = {
 
 interface ThemedSceneProps {
   name: keyof typeof FILES;
-  className: string;
   dayAlt: string;
   nightAlt: string;
 }
@@ -41,7 +40,7 @@ const subscribeNever = () => () => {};
  * less motion only get the still one. Both themes load eagerly so that a page printed from dark
  * mode has the light one.
  */
-export default function ThemedScene({ name, className, dayAlt, nightAlt }: ThemedSceneProps) {
+export default function ThemedScene({ name, dayAlt, nightAlt }: ThemedSceneProps) {
   const t = useTranslations('scene');
   const [paused, setPaused] = useState(false);
   // False in the server HTML: without JavaScript there is no button that would do nothing.
@@ -52,12 +51,12 @@ export default function ThemedScene({ name, className, dayAlt, nightAlt }: Theme
   ];
 
   return (
-    <div className="scene">
+    <div className={`scene scene--${name}`}>
       {scenes.map(({ files, theme, alt }) => (
         <picture className={theme} key={theme}>
           <source media="(prefers-reduced-motion: reduce)" srcSet={files.still.src} />
           <Image
-            className={className}
+            className="scene__image"
             src={paused ? files.still : files.animated}
             alt={alt}
             loading="eager"

@@ -1,0 +1,55 @@
+@use '../tools' as *;
+
+// Questions that open to show their answer.
+.faq {
+  border-bottom: $border solid var(--line);
+
+  &__item {
+    border-top: $border solid var(--line);
+  }
+
+  &__question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 72px;
+    padding: 12px 0;
+    color: var(--heading);
+    font-size: 1.3125rem;
+    font-weight: 700;
+    line-height: 1.35;
+    list-style: none;
+    cursor: pointer;
+
+    // Hides Safari's own arrow.
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      @include plus-icon;
+    }
+  }
+
+  &__item[open] &__question::after {
+    transform: rotate(45deg);
+  }
+
+  // The answers are written in Contentful, so their elements have no classes.
+  &__item {
+    > p,
+    > ul {
+      margin: 0;
+      padding: 0 44px 24px 0;
+    }
+
+    > ul {
+      padding-left: 24px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+  }
+}

@@ -42,26 +42,26 @@ export default function CookieBanner({ policyHref }: { policyHref: string }) {
   return (
     <section className="cookie-banner" aria-label={t('bannerLabel')} ref={reserveSpace}>
       <div className="container cookie-banner__row">
-        <div className="cookie-banner__text">
-          <Image src="/images/cookie.svg" width={72} height={72} alt="" unoptimized />
+        <div className="cookie-banner__message">
+          <Image className="cookie-banner__icon" src="/images/cookie.svg" width={72} height={72} alt="" unoptimized />
           <div>
-            <h2>{t('title')}</h2>
+            <h2 className="cookie-banner__title">{t('title')}</h2>
             <p>
-              {t('text')} <Link className="text-link" href={policyHref}>{t('policyLink')}</Link>
+              {t('text')} <Link className="text-link cookie-banner__policy" href={policyHref}>{t('policyLink')}</Link>
             </p>
           </div>
         </div>
         <div className="cookie-banner__actions">
-          <CookieSettingsButton className="link-button">{t('settings')}</CookieSettingsButton>
+          <CookieSettingsButton className="cookie-banner__settings">{t('settings')}</CookieSettingsButton>
           <button
-            className="button button--compact"
+            className="button button--compact cookie-banner__button"
             type="button"
             onClick={() => choose({ analytics: false, personalization: false })}
           >
             {t('essentialsOnly')}
           </button>
           <button
-            className="button button--compact"
+            className="button button--compact cookie-banner__button"
             type="button"
             onClick={() => choose({ analytics: true, personalization: true })}
           >

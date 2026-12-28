@@ -1,0 +1,21 @@
+// Two columns, one above the other when they no longer fit.
+.split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px 80px;
+
+  &--center {
+    align-items: center;
+  }
+
+  &__narrow {
+    flex: 1 1 380px;
+    min-width: 0;
+  }
+
+  &__wide {
+    flex: 1 1 480px;
+    min-width: 0;
+  }
+}

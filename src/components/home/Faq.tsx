@@ -12,8 +12,8 @@ export default function Faq({ faq }: { faq: HomePage['faq'] }) {
         <h2 className="split__narrow">{faq.heading}</h2>
         <div className="split__wide faq">
           {faq.items.map((item) => (
-            <details key={item.id} open={item.openByDefault} data-ccid={item.id}>
-              <summary>{item.question}</summary>
+            <details className="faq__item" key={item.id} open={item.openByDefault} data-ccid={item.id}>
+              <summary className="faq__question">{item.question}</summary>
               <ReactMarkdown>{item.answer}</ReactMarkdown>
             </details>
           ))}

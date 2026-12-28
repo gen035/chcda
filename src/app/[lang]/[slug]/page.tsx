@@ -57,7 +57,7 @@ export default async function Page({ params }: PageProps) {
     <div data-ccid={page.id}>
       <div className="title-band">
         <div className="container">
-          <h1>{page.title}</h1>
+          <h1 className="title-band__title">{page.title}</h1>
         </div>
       </div>
       <div className="section">

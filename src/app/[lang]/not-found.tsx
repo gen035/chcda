@@ -30,11 +30,11 @@ export default function NotFound() {
   return (
     <div className={NOT_FOUND_CLASS}>
       <div className="container not-found__content">
-        <div className="not-found__text">
-          <h1>{t('title')}</h1>
-          <p className="lead">{t('body')}</p>
+        <div className="not-found__message">
+          <h1 className="not-found__title">{t('title')}</h1>
+          <p className="not-found__text not-found__text--lead">{t('body')}</p>
           {/* Written in the other language, for a visitor who landed in the wrong one. */}
-          <p lang={otherLocale}>
+          <p className="not-found__text" lang={otherLocale}>
             {t.rich('otherLanguage', {
               link: (chunks) => (
                 <Link className="text-link" href={`/${otherLocale}`} hrefLang={otherLocale}>{chunks}</Link>
@@ -47,7 +47,7 @@ export default function NotFound() {
           <a className="text-link" href={`/${locale}#contact`}>{t('contact')}</a>
         </div>
       </div>
-      <ThemedScene name="not-found" className="not-found__scene" dayAlt={t('sceneAlt')} nightAlt={t('sceneAltNight')} />
+      <ThemedScene name="not-found" dayAlt={t('sceneAlt')} nightAlt={t('sceneAltNight')} />
     </div>
   );
 }

@@ -7,10 +7,10 @@ export default function Figures({ figures }: { figures: HomePage['figures'] }) {
 
   return (
     <section className="figures" aria-label={t('figuresLabel')} data-ccid={figures.id}>
-      <div className="container figures__grid">
+      <div className="container figures__list">
         {figures.items.map((figure, index) => (
-          <p key={index}>
-            <strong>{figure.value}</strong> {figure.label}
+          <p className="figures__item" key={index}>
+            <strong className="figures__value">{figure.value}</strong> {figure.label}
           </p>
         ))}
       </div>

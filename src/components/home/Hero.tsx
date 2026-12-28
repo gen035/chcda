@@ -14,16 +14,16 @@ export default function Hero({ hero, applyUrl }: HeroProps) {
   return (
     <section className="hero" data-ccid={hero.id}>
       <div className="container hero__content">
-        <h1>{hero.heading}</h1>
+        <h1 className="hero__title">{hero.heading}</h1>
         <div className="hero__intro">
-          <p>{hero.intro}</p>
+          <p className="hero__text">{hero.intro}</p>
           <div className="actions">
             <a className="button" href={applyUrl}>{t('common.apply')}</a>
-            <a className="text-link" href="#contact">{t('hero.askQuestion')}</a>
+            <a className="text-link hero__question" href="#contact">{t('hero.askQuestion')}</a>
           </div>
         </div>
       </div>
-      <ThemedScene name="hero" className="hero__scene" dayAlt={t('hero.imageAlt')} nightAlt={t('hero.imageAltNight')} />
+      <ThemedScene name="hero" dayAlt={t('hero.imageAlt')} nightAlt={t('hero.imageAltNight')} />
     </section>
   );
 }

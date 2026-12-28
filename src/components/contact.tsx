@@ -69,34 +69,40 @@ export default function ContactForm({ email, labelledBy }: { email: string; labe
     >
       {/* Without JavaScript, the action opens the visitor's own email program, as in the reference. */}
       {!sent && (
-        <form className="form" aria-labelledby={labelledBy} action={`mailto:${email}`} method="post" encType="text/plain" onSubmit={handleSubmit}>
-          <div className="form__pair">
-            <div className="field">
-              <label htmlFor="name">{t('name')}</label>
-              <input id="name" name="name" type="text" autoComplete="name" required />
+        <form className="contact-form" aria-labelledby={labelledBy} action={`mailto:${email}`} method="post" encType="text/plain" onSubmit={handleSubmit}>
+          <div className="contact-form__pair">
+            <div className="contact-form__field">
+              <label className="contact-form__label" htmlFor="name">{t('name')}</label>
+              <input className="contact-form__input" id="name" name="name" type="text" autoComplete="name" required />
             </div>
-            <div className="field">
-              <label htmlFor="email">{t('email')}</label>
-              <input id="email" name="email" type="email" autoComplete="email" required />
+            <div className="contact-form__field">
+              <label className="contact-form__label" htmlFor="email">{t('email')}</label>
+              <input className="contact-form__input" id="email" name="email" type="email" autoComplete="email" required />
             </div>
           </div>
-          <div className="field">
-            <label htmlFor="subject">{t('subject')}</label>
-            <input id="subject" name="subject" type="text" />
+          <div className="contact-form__field">
+            <label className="contact-form__label" htmlFor="subject">{t('subject')}</label>
+            <input className="contact-form__input" id="subject" name="subject" type="text" />
           </div>
-          <div className="field">
-            <label htmlFor="message">{t('message')}</label>
-            <textarea id="message" name="message" rows={5} required />
+          <div className="contact-form__field">
+            <label className="contact-form__label" htmlFor="message">{t('message')}</label>
+            <textarea
+              className="contact-form__input contact-form__input--multiline"
+              id="message"
+              name="message"
+              rows={5}
+              required
+            />
           </div>
           <div hidden>
             <input type="text" name="honeypot" tabIndex={-1} autoComplete="off" />
           </div>
           <div className="actions">
             {/* aria-disabled, not disabled: a disabled button drops the keyboard focus. */}
-            <button className="button" type="submit" aria-disabled={status === 'sending'}>
+            <button className="button contact-form__submit" type="submit" aria-disabled={status === 'sending'}>
               {status === 'sending' ? t('sending') : t('submit')}
             </button>
-            <p className="form__error" role="alert">
+            <p className="contact-form__error" role="alert">
               {status === 'error' && t('error', { email })}
             </p>
           </div>
