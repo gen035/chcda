@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import { routing } from '@/i18n/routing';
 import type { LegalLinks, Locale } from '@/lib/content';
+import FormLink from './FormLink';
 import HeaderMenu from './HeaderMenu';
 import LanguageLink from './LanguageLink';
 
@@ -38,7 +39,7 @@ export default function Header({ locale, legalLinks, showPetition, applyUrl }: H
           {showPetition && <a className="main-nav__link" href={`/${locale}#petition`}>{t('nav.petition')}</a>}
           <a className="main-nav__link" href={`/${locale}#contact`}>{t('nav.contact')}</a>
           {/* In the small-screen panel only. */}
-          <a className="button main-nav__apply" href={applyUrl}>{t('common.apply')}</a>
+          <FormLink className="button main-nav__apply" href={applyUrl}>{t('common.apply')}</FormLink>
           <LanguageLink className="main-nav__language" locale={otherLocale} paths={translatedPaths}>
             {t('nav.language')}
           </LanguageLink>

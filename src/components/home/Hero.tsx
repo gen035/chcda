@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 
 import type { HomePage } from '@/lib/content';
+import FormLink from '../FormLink';
 import ThemedScene from '../ThemedScene';
 
 interface HeroProps {
@@ -18,7 +19,7 @@ export default function Hero({ hero, applyUrl }: HeroProps) {
         <div className="hero__intro">
           <p className="hero__text">{hero.intro}</p>
           <div className="actions">
-            <a className="button" href={applyUrl}>{t('common.apply')}</a>
+            <FormLink className="button" href={applyUrl}>{t('common.apply')}</FormLink>
             <a className="text-link hero__question" href="#contact">{t('hero.askQuestion')}</a>
           </div>
         </div>

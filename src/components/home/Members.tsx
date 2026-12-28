@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import ReactMarkdown from 'react-markdown';
 
 import type { HomePage } from '@/lib/content';
+import FormLink from '../FormLink';
 
 interface MembersProps {
   members: HomePage['members'];
@@ -30,7 +31,7 @@ export default function Members({ members, applyUrl }: MembersProps) {
           ))}
         </ul>
         <div className="actions">
-          <a className="button" href={applyUrl}>{t('apply')}</a>
+          <FormLink className="button" href={applyUrl}>{t('apply')}</FormLink>
           <strong>{members.note}</strong>
         </div>
       </div>

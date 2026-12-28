@@ -1,6 +1,7 @@
 import ReactMarkdown from 'react-markdown';
 
 import type { Petition as PetitionData } from '@/lib/content';
+import FormLink from '../FormLink';
 
 export default function Petition({ petition }: { petition: PetitionData }) {
   return (
@@ -8,7 +9,7 @@ export default function Petition({ petition }: { petition: PetitionData }) {
       <div className="container split">
         <div className="split__narrow">
           <h2 className="petition__title">{petition.heading}</h2>
-          <a className="button button--white" href={petition.url}>{petition.button}</a>
+          <FormLink className="button button--white" href={petition.url}>{petition.button}</FormLink>
         </div>
         <div className="split__wide petition__text">
           <ReactMarkdown>{petition.body}</ReactMarkdown>
