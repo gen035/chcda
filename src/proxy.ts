@@ -7,8 +7,9 @@ import { ACCEPTED, COOKIE_DAYS, LOCALE_COOKIE, PERSONALIZATION_COOKIE } from './
 
 // next-intl would write the language cookie without consent, so this file writes it instead.
 const ignoringCookie = createMiddleware(routing);
-// With the cookie enabled, next-intl also reads it to choose the language of `/`.
-const readingCookie = createMiddleware({ ...routing, localeCookie: true });
+// Sends `/` to the remembered language. Only used with a valid cookie, which next-intl reads before
+// the browser's language, so the latter never decides.
+const readingCookie = createMiddleware({ ...routing, localeDetection: true, localeCookie: true });
 
 export default function proxy(request: NextRequest) {
   const { pathname, protocol } = request.nextUrl;
