@@ -1,12 +1,13 @@
 // Creates the redesign content types: node contentful/model.mjs <env>
 // A type that exists and differs, possibly edited in the web app, is only overwritten with --update.
-// --update also deletes the fields that are no longer listed here, with what entries hold in them.
+// Fields that are no longer listed here are only deleted, with what entries hold in them, with
+// --delete-fields as well.
 import { isDeepStrictEqual } from 'node:util';
 import { createClient, fail, isPublished, parseArguments, requireEnvironment } from './management.mjs';
 
 const { environment, options } = parseArguments(
-  'node contentful/model.mjs <environment> [--update] [--allow-master]',
-  ['--update'],
+  'node contentful/model.mjs <environment> [--update [--delete-fields]] [--allow-master]',
+  ['--update', '--delete-fields'],
 );
 
 const EMAIL = { regexp: { pattern: '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$' }, message: 'Enter an email address.' };
@@ -125,7 +126,7 @@ const CONTENT_TYPES = [
     fields: [
       translated('heading', 'Heading', 'singleLine', 'The large title at the top of the home page.'),
       translated('intro', 'Introduction', 'multipleLine', 'The sentence under the large title.'),
-      buttons('The first one is shown as a button, the others as links. Drag to reorder.'),
+      buttons('The first visible one is shown as a button, the others as links. Drag to reorder.'),
     ],
   },
   {
@@ -162,7 +163,7 @@ const CONTENT_TYPES = [
         validations: [{ size: { min: 1 }, message: 'Add at least one reason.' }],
       }),
       translated('note', 'Closing note', 'singleLine', 'The highlighted line after the reasons.'),
-      buttons('Shown before the closing note: the first one as a button, the others as links. Drag to reorder.'),
+      buttons('Shown before the closing note: the first visible one as a button, the others as links. Drag to reorder.'),
     ],
   },
   {
@@ -258,7 +259,7 @@ const CONTENT_TYPES = [
     fields: [
       field('email', 'Contact email', 'singleLine', 'Shown to visitors.', { validations: [EMAIL] }),
       linkButton('menuButton', 'Menu button', 'The button in the menu on phones and tablets.'),
-      linkButton('facebookLink', 'Facebook link', 'At the bottom of every page, and in the sentence about news in the contact section.'),
+      linkButton('facebookLink', 'Facebook link', 'At the bottom of every page. The sentence about news in the contact section uses its link, but keeps its own words.'),
       translated('legalName', 'Legal name', 'singleLine', 'The full legal name of the cooperative.'),
     ],
   },
@@ -280,34 +281,42 @@ const types = CONTENT_TYPES.map(({ id, fields, ...type }) => ({
 }));
 const typeDiffers = (current, wanted) => !isDeepStrictEqual(pick(current, TYPE_KEYS), pick(wanted, TYPE_KEYS));
 const editorDiffers = (editor, controls) => !isDeepStrictEqual(editor.controls, controls);
+const isRemoved = (field, wanted) => !wanted.fields.some(({ id }) => id === field.id);
 
 // Compare everything before writing anything, so a refusal leaves Contentful untouched.
-if (!options.has('--update')) {
-  const differing = [];
-  for (const { id, path, wanted, controls } of types) {
-    const current = await client.request('GET', path);
-    if (!current) continue;
-    // A type that was never published may have no editor settings yet, so there is nothing to overwrite.
-    const editor = await client.request('GET', `${path}/editor_interface`);
-    if (typeDiffers(current, wanted) || (editor && editorDiffers(editor, controls))) differing.push(id);
-  }
-  if (differing.length) {
-    fail(
-      `These content types exist in "${environment}" and differ from this script:\n- ${differing.join('\n- ')}\n` +
-        'Nothing was written. Run again with --update to overwrite them.',
-    );
-  }
+const differing = [];
+const removed = [];
+for (const { id, path, wanted, controls } of types) {
+  const current = await client.request('GET', path);
+  if (!current) continue;
+  // A type that was never published may have no editor settings yet, so there is nothing to overwrite.
+  const editor = await client.request('GET', `${path}/editor_interface`);
+  if (typeDiffers(current, wanted) || (editor && editorDiffers(editor, controls))) differing.push(id);
+  removed.push(...current.fields.filter((field) => isRemoved(field, wanted)).map((field) => `${id}.${field.id}`));
+}
+if (differing.length && !options.has('--update')) {
+  fail(
+    `These content types exist in "${environment}" and differ from this script:\n- ${differing.join('\n- ')}\n` +
+      'Nothing was written. Run again with --update to overwrite them.',
+  );
+}
+if (removed.length && !options.has('--delete-fields')) {
+  fail(
+    `These fields exist in "${environment}" and are not in this script:\n- ${removed.join('\n- ')}\n` +
+      'Nothing was written. Run again with --update --delete-fields to delete them and their content.',
+  );
 }
 
 for (const { id, path, wanted, controls } of types) {
   let current = await client.request('GET', path);
-  const isRemoved = (field) => !wanted.fields.some(({ id }) => id === field.id);
-  if (current?.fields.some(isRemoved)) {
+  if (current?.fields.some((field) => isRemoved(field, wanted))) {
     // Contentful only deletes a field that the published type already omits.
-    const fields = current.fields.map((field) => (isRemoved(field) ? { ...field, required: false, omitted: true } : field));
+    const fields = current.fields.map((field) =>
+      isRemoved(field, wanted) ? { ...field, required: false, omitted: true } : field,
+    );
     current = await client.request('PUT', path, { body: { ...pick(current, TYPE_KEYS), fields }, headers: version(current) });
     current = await client.request('PUT', `${path}/published`, { headers: version(current) });
-    console.log(`${id}: fields to delete: ${fields.filter(isRemoved).map((field) => field.id).join(', ')}`);
+    console.log(`${id}: removed fields omitted`);
   }
   if (!current || typeDiffers(current, wanted)) {
     current = await client.request('PUT', path, { body: wanted, headers: current ? version(current) : {} });

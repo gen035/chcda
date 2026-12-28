@@ -132,14 +132,19 @@ const LINK_BUTTON_FRAGMENT = `
   fragment Button on LinkButton { sys { id } label url newTab }
 `;
 
-function toLinkButton(entry: LinkButtonFields): LinkButton {
-  const get = reader('linkButton', entry);
-  return { id: entry.sys.id, label: get('label'), url: get('url'), newTab: get('newTab') };
+/** Null when unpublished, or a draft that is not complete yet: buttons are optional everywhere. */
+function toLinkButton(entry: LinkButtonFields | null): LinkButton | null {
+  if (!entry) return null;
+  const { sys, label, url, newTab } = entry;
+  return label && url && newTab !== null ? { id: sys.id, label, url, newTab } : null;
 }
 
-/** Leaves out the unpublished ones. */
+/** Each entry once, even if the list repeats it. */
 const toLinkButtons = ({ items }: WithButtons['buttonsCollection']) =>
-  items.filter((item) => item !== null).map(toLinkButton);
+  items
+    .map(toLinkButton)
+    .filter((button) => button !== null)
+    .filter(({ id }, index, all) => all.findIndex((button) => button.id === id) === index);
 
 type HomePageFields = Nullable<
   Texts<'seoTitle' | 'seoDescription'> & {
@@ -373,13 +378,12 @@ function toSettings({ siteSettings }: { siteSettings: Nullable<SettingsFields> |
   if (!siteSettings) throw new Error(`Contentful entry "${SETTINGS_ID}" of type "siteSettings" was not found.`);
 
   const get = reader('siteSettings', siteSettings);
-  const { menuButton, facebookLink } = siteSettings;
   return {
     id: SETTINGS_ID,
     email: get('email'),
     legalName: get('legalName'),
-    menuButton: menuButton && toLinkButton(menuButton),
-    facebookLink: facebookLink && toLinkButton(facebookLink),
+    menuButton: toLinkButton(siteSettings.menuButton),
+    facebookLink: toLinkButton(siteSettings.facebookLink),
   };
 }
 

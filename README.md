@@ -41,7 +41,7 @@ Page text, questions, policies, buttons, links and the contact email are edited 
 - A published change appears within about five minutes. The first visit after that delay may still show the old page; reload.
 - On staging, drafts appear within seconds.
 - The home page entry links to one entry per section. Only the petition can be hidden, with "Show this section" or by unpublishing it. Unpublishing another section, the site settings or a policy does not remove it: the site keeps showing the last published version, and the next deployment may fail until it is published again.
-- A "Button or link" entry holds its text, its link and whether it opens in a new tab. The hero, members and petition sections and the site settings link to these entries, and one entry can serve several places. Remove it from a list to hide it there; unpublish it to hide it everywhere.
+- A "Button or link" entry holds its text, its link and whether it opens in a new tab. The hero, members and petition sections and the site settings link to these entries, and one entry can serve several places. Remove it from a list to hide it there; unpublish it to hide it everywhere (staging keeps showing it, as it shows drafts).
 - Changing the web address of a policy page breaks existing links, and the new address only works after a redeploy. Publish the change, wait five minutes, then redeploy; a normal redeploy is enough, with or without the build cache.
 
 ## Styles
@@ -72,7 +72,7 @@ node contentful/seed.mjs <environment>                 # entries from contentful
 
 - Work in a separate environment. Writing to `master` is refused without `--allow-master`.
 - `seed.mjs` writes nothing if an entry was changed or deleted in Contentful since the last run. Copy those changes into `contentful/content` first; `--force=<id>[,<id>]` overwrites the named entries.
-- `model.mjs` writes nothing if an existing type differs; `--update` overwrites it, and deletes the fields that are no longer in the script. Run `seed.mjs` right after.
+- `model.mjs` writes nothing if an existing type differs; `--update` overwrites it. Fields that are no longer in the script are listed, and only deleted with `--update --delete-fields`; run `seed.mjs` right after.
 - Commit `contentful/seed-state.<environment>.json` after a run: it is how edits are detected.
 
 ## Fonts

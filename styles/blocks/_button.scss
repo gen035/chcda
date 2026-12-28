@@ -4,6 +4,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  max-width: 100%;
   min-height: 58px;
   padding: 0 30px;
   border: $border solid var(--button);
@@ -12,7 +13,9 @@
   color: var(--button-text);
   font-size: 1.25rem;
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
+  overflow-wrap: anywhere;
 
   &:hover {
     border-color: var(--button-hover);
