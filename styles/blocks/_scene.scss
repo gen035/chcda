@@ -15,7 +15,8 @@
     object-position: 50% 100%;
   }
 
-  // Slides under the text above it.
+  // ThemedScene adds one of these two modifiers, from its `name`: scene--hero, scene--not-found.
+  // On the home page, the drawing slides under the text above it.
   &--hero &__image {
     margin-top: -20px;
   }

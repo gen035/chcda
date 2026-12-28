@@ -54,9 +54,9 @@ SCSS in `styles/`, with [BEM](https://getbem.com/naming/) class names. `main.scs
 | `styles/tools/` | Variables (menu breakpoint, stacking order) and mixins |
 
 - **Block** `.button`, **element** `.hero__title`, **modifier** `.button--white`. An element can have classes from two blocks: `button main-nav__apply`.
-- To change a colour, edit `_theme.scss`, in both the light and the dark list.
+- To change a colour, edit `_theme.scss`, in both the light and the dark list. The few marked "the same in both themes" are only in the first.
 - To add a block, create its file in `styles/blocks/` and add it to `main.scss`.
-- Style classes, not tags. The exceptions are texts written in Contentful, whose elements have no classes: `.prose`, `.petition__text` and the answers in `.faq`.
+- Style classes, not tags. The exceptions are `base/_elements.scss`; texts written in Contentful, whose elements have no classes (`.prose`, `.petition__text` and the answers in `.faq`); and the few `html` and `body` rules in `_cookie-banner.scss`, `_main-nav.scss` and `_not-found.scss`, for what these blocks change on the whole page.
 - Scripts find these classes, so renaming them means changing the code too: `.menu-button`, `.theme-button`, `.not-found`.
 
 ## Contentful scripts

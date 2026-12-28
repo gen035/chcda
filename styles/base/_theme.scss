@@ -1,5 +1,5 @@
 // Colours, fonts and measures, as CSS variables: `color: var(--heading)`.
-// A colour that changes with the theme must be in both lists below.
+// A colour that changes with the theme must be in both lists below: light first, then dark.
 
 :root {
   color-scheme: light;

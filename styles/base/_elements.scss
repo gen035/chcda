@@ -1,4 +1,6 @@
-// Plain HTML elements, before any class. `:where()` keeps these rules weaker than any class.
+// Plain HTML elements. A class overrides these rules, with one exception: a class that sets the
+// colour of a link must set its `:hover` colour too, because `a:hover` is as strong as a class.
+// `:where()` makes a selector weaker, so that any class can override it.
 
 *,
 *::before,

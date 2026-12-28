@@ -9,8 +9,8 @@ export default function Homes({ homes }: { homes: HomePage['homes'] }) {
   const numbers = new Intl.NumberFormat(`${useLocale()}-CA`);
   // Each side follows the square root of the area, so the squares are drawn to scale.
   const squares = [
-    { ...homes.large, size: 'large' },
-    { ...homes.small, size: 'small' },
+    { ...homes.large, modifier: 'home-sizes__square--large' },
+    { ...homes.small, modifier: 'home-sizes__square--small' },
   ];
 
   return (
@@ -21,10 +21,10 @@ export default function Homes({ homes }: { homes: HomePage['homes'] }) {
           <ReactMarkdown>{homes.body}</ReactMarkdown>
         </div>
         <div className="split__wide home-sizes">
-          {squares.map(({ name, area, size }) => (
+          {squares.map(({ name, area, modifier }) => (
             <p
-              className={`home-sizes__square home-sizes__square--${size}`}
-              key={size}
+              className={`home-sizes__square ${modifier}`}
+              key={modifier}
               style={{ flexGrow: Math.sqrt(area) }}
             >
               <strong className="home-sizes__name">{name}</strong>{' '}
