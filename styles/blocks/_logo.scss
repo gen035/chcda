@@ -1,0 +1,25 @@
+@use '../tools' as *;
+
+.logo {
+  // The margin cancels the padding: a larger touch target that takes no more room.
+  margin-block: -4px;
+  padding-block: 4px;
+
+  &__image {
+    width: clamp(212px, 20vw, 270px);
+  }
+
+  // Shrinks to leave room for the menu button.
+  @include small-screen {
+    @include with-script {
+      flex: 1 1 130px;
+      max-width: clamp(212px, 20vw, 270px);
+    }
+
+    &__image {
+      @include with-script {
+        width: 100%;
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+// The 404 page. The illustration is `.scene`. src/lib/consent.ts finds the page by this class.
+.not-found {
+  padding-top: clamp(24px, 3vw, 44px);
+  background: var(--hero);
+
+  &__content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 56px;
+  }
+
+  &__message {
+    min-width: 0;
+    max-width: 720px;
+  }
+
+  &__title {
+    margin-bottom: 14px;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  &__text {
+    margin-bottom: 8px;
+
+    &--lead {
+      font-size: 1.3125rem;
+      line-height: 1.5;
+    }
+  }
+}
+
+// No white strip under the footer on tall screens.
+@media screen {
+  body:has(.not-found) {
+    background: var(--band);
+  }
+}

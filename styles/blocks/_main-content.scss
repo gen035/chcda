@@ -1,0 +1,7 @@
+.main-content {
+  // Focused by script so that the next Tab starts in the content. An outline round the whole page
+  // would say nothing.
+  &:focus {
+    outline: none;
+  }
+}

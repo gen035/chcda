@@ -1,42 +1,81 @@
 {
-  "contact": {
-    "form": {
-      "name": "Nom:",
-      "email": "Courriel:",
-      "subject": "Sujet:",
-      "message": "Message",
-      "submit": "Envoyer",
-      "success": "Merci ! Votre message a été envoyé avec succès. Nous vous répondrons sous peu.",
-      "error": "Une erreure est survenue."
-    }
+  "common": {
+    "skipToContent": "Aller au contenu",
+    "newTab": "(s’ouvre dans un nouvel onglet)",
+    "logoAlt": "Coop d’habitation La cité des ainés",
+    "shareImageAlt": "Illustration d’une résidence de trois étages devant des collines bleues, avec les mots : Coopérative d’habitation pour aînés de 55 ans et plus dans les Laurentides"
   },
-  "cookies": {
-    "text": "Ce site Web utilise des cookies pour vous garantir la meilleure expérience sur notre site.",
-    "policy": "Consulter la politique de cookies",
-    "policyLink": "/politique-de-cookie",
-    "accept": "Accepter",
+  "nav": {
+    "label": "Principal",
+    "menu": "Menu",
+    "close": "Fermer",
+    "homes": "Les logements",
+    "membership": "Devenir membre",
+    "petition": "Pétition",
+    "contact": "Contact",
+    "language": "English",
+    "darkMode": "Mode sombre",
+    "lightMode": "Mode clair"
+  },
+  "hero": {
+    "imageAlt": "Illustration d’une résidence de trois étages à pignons devant des collines bleues, avec des voisins à l’extérieur",
+    "imageAltNight": "Illustration de la résidence la nuit, fenêtres allumées sous la pleine lune",
+    "figuresLabel": "Chiffres clés"
+  },
+  "scene": {
+    "pause": "Mettre l’animation en pause",
+    "play": "Relancer l’animation"
+  },
+  "homes": {
+    "about": "environ {area} pi²"
+  },
+  "contactForm": {
+    "name": "Nom",
+    "email": "Courriel",
+    "subject": "Sujet (facultatif)",
+    "message": "Message",
+    "submit": "Envoyer",
+    "sending": "Envoi en cours…",
+    "success": "Merci ! Votre message a été envoyé. Nous vous répondrons sous peu.",
+    "error": "Votre message n’a pas pu être envoyé. Veuillez réessayer ou nous écrire à {email}.",
+    "news": "Pour les nouvelles, <link>suivez-nous sur Facebook</link>."
+  },
+  "consent": {
+    "bannerLabel": "Témoins",
+    "title": "Votre choix concernant les témoins",
+    "text": "Nous utilisons des témoins (cookies) pour mesurer la fréquentation du site et mémoriser votre langue.",
+    "policyLink": "Consulter la politique sur les témoins",
     "settings": "Paramètres",
-    "modal": {
-      "title": "Paramètres",
-      "save": "Sauvergarder",
-      "essential": "Essentiels",
-      "essentialDesc": "Les cookies essentiels ne collectent pas de données personnelles et ne suivent pas le comportement des utilisateurs à des fins de marketing et sont fondamentaux pour offrir une expérience utilisateur transparente et sécurisée sur les sites Web.",
-      "analytics": "Analyse",
-      "analyticsDesc": "Les cookies d'analyse nous aident à comprendre comment les visiteurs interagissent avec notre site web, ce qui nous permet d'améliorer l'expérience utilisateur.",
-      "perso": "Personnalisation",
-      "persoDesc": "Les cookies de personnalisation nous permettent d'adapter le contenu et les publicités à vos intérêts, améliorant ainsi votre expérience de navigation."
-    }
+    "essentialsOnly": "Essentiels seulement",
+    "acceptAll": "Tout accepter",
+    "settingsTitle": "Paramètres des témoins",
+    "settingsIntro": "Choisissez les témoins que nous pouvons utiliser.",
+    "close": "Fermer sans enregistrer",
+    "essentials": "Essentiels",
+    "essentialsDescription": "Nécessaires au bon fonctionnement et à la sécurité du site. Ils ne recueillent pas de renseignements personnels et ne vous suivent pas à des fins de marketing.",
+    "alwaysOn": "Toujours actifs",
+    "analytics": "Analyse",
+    "analyticsDescription": "Nous aide à comprendre comment le site est utilisé afin de l’améliorer.",
+    "personalization": "Personnalisation",
+    "personalizationDescription": "Mémorise votre langue pour votre prochaine visite.",
+    "save": "Enregistrer mes choix"
   },
-  "footerText": {
-    "application": "Demande d'admission",
-    "formLink": "https://docs.google.com/forms/d/e/1FAIpQLSfnim4wklV3mZZIix4RILDkyWw0dbArvibAVJvHQy7SHnyw3A/viewform?usp=sf_link",
-    "informations": "Informations",
-    "legal": "Légal",
-    "settings": "Paramètres de cookies"
+  "footer": {
+    "contactLabel": "Contact et réseaux sociaux",
+    "legalLabel": "Mentions légales",
+    "privacyPolicy": "Politique de confidentialité",
+    "cookiePolicy": "Politique sur les témoins",
+    "cookieSettings": "Paramètres des témoins",
+    "signature": "{name}, {year}"
   },
-  "notFound": {
-    "title": "Oups ! Page Non Trouvée",
-    "content": "Nous n'avons pas trouvé la page que vous cherchiez. Elle a peut-être été supprimée, son nom a été changé, ou elle est temporairement indisponible.",
-    "button": "Retour"
+  "notFoundPage": {
+    "metaTitle": "Page introuvable",
+    "title": "Nous ne trouvons pas cette page",
+    "body": "L’adresse contient peut-être une erreur, ou la page a été déplacée.",
+    "home": "Aller à l’accueil",
+    "contact": "Nous écrire",
+    "otherLanguage": "Page not found. <link>Go to the English home page</link>",
+    "sceneAlt": "Illustration d’un corridor aux portes numérotées. La porte du 404 est ouverte sur un salon, et un chat assis sur le paillasson regarde à l’intérieur",
+    "sceneAltNight": "Illustration d’un corridor aux portes numérotées. La porte du 404 est ouverte sur un salon éclairé par une lampe, et un chat assis sur le paillasson regarde à l’intérieur"
   }
 }

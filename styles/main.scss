@@ -1,0 +1,50 @@
+// The stylesheet of the site, imported once by src/app/[lang]/layout.tsx.
+//
+// One file per block, named after it: the styles of `.cookie-banner__title` are in
+// blocks/_cookie-banner.scss. The README explains the conventions.
+//
+// The order matters when an element has classes from two blocks: `.main-nav__button` adjusts
+// `.button`, so the shared blocks come before the others.
+
+@use 'base/theme';
+@use 'base/elements';
+
+// Shared blocks
+@use 'blocks/container';
+@use 'blocks/section';
+@use 'blocks/split';
+@use 'blocks/button';
+@use 'blocks/text-link';
+@use 'blocks/actions';
+@use 'blocks/scene';
+
+// Every page
+@use 'blocks/skip-link';
+@use 'blocks/main-content';
+@use 'blocks/site-header';
+@use 'blocks/logo';
+@use 'blocks/theme-button';
+@use 'blocks/menu-button';
+@use 'blocks/main-nav';
+@use 'blocks/site-footer';
+@use 'blocks/cookie-banner';
+@use 'blocks/cookie-dialog';
+@use 'blocks/cookie-option';
+@use 'blocks/switch';
+
+// Home page, from top to bottom
+@use 'blocks/hero';
+@use 'blocks/figures';
+@use 'blocks/home-sizes';
+@use 'blocks/members';
+@use 'blocks/petition';
+@use 'blocks/faq';
+@use 'blocks/contact';
+@use 'blocks/contact-form';
+
+// Policy pages and 404
+@use 'blocks/title-band';
+@use 'blocks/prose';
+@use 'blocks/not-found';
+
+@use 'base/utilities';

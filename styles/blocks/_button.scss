@@ -1,0 +1,55 @@
+@use '../tools' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 58px;
+  padding: 0 30px;
+  border: $border solid var(--button);
+  border-radius: var(--radius);
+  background: var(--button);
+  color: var(--button-text);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: break-word;
+
+  &:hover {
+    border-color: var(--button-hover);
+    background: var(--button-hover);
+    color: var(--button-text);
+  }
+
+  // For the petition, whose background is blue in both themes.
+  &--white {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--navy);
+
+    &:hover {
+      border-color: var(--sky);
+      background: var(--sky);
+      color: var(--navy);
+    }
+  }
+
+  &--outline {
+    border-color: var(--field-line);
+    background: transparent;
+    color: var(--heading);
+
+    &:hover {
+      background: var(--soft-line);
+      color: var(--heading);
+    }
+  }
+
+  &--compact {
+    min-height: 54px;
+    padding: 0 24px;
+    font-size: 1.125rem;
+  }
+}

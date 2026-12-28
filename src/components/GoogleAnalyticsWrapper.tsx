@@ -1,22 +1,14 @@
-"use client";
-import React, { FC, useEffect, useState } from 'react';
-import { GoogleAnalytics } from '@next/third-parties/google'
-import Cookies from 'js-cookie';
+'use client';
 
-const GoogleAnalyticsWrapper: FC = () => {
-    const [loadGa, setLoadGa] = useState(false);
+import { GoogleAnalytics } from '@next/third-parties/google';
+import { useSyncExternalStore } from 'react';
 
-    useEffect(() => {
-       const isProd = process.env.NODE_ENV === 'production';
-        const analyticsCookie = Cookies.get('ANALYTICS') ? true : false;
-        setLoadGa(isProd && analyticsCookie);
-    }, []);
+import { GA_ID, readConsent, subscribeConsent } from '@/lib/consent';
 
-  return (
-    <>
-      {loadGa && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA || ""} />}
-    </>
-  );
-};
+export default function GoogleAnalyticsWrapper() {
+  const consent = useSyncExternalStore(subscribeConsent, readConsent, () => null);
 
-export default GoogleAnalyticsWrapper;
+  if (process.env.NODE_ENV !== 'production' || !GA_ID || !consent?.analytics) return null;
+
+  return <GoogleAnalytics gaId={GA_ID} />;
+}

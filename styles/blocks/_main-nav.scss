@@ -1,0 +1,101 @@
+@use '../tools' as *;
+
+// The navigation: a row beside the logo on large screens, a panel under the header on small ones.
+// Without a script it stays open, and wraps under the logo.
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  font-size: 1.125rem;
+  font-weight: 500;
+
+  &__link,
+  &__language {
+    display: inline-flex;
+    align-items: center;
+    min-height: $touch-target;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__language {
+    font-weight: 700;
+    text-decoration: underline;
+  }
+
+  // In the panel only.
+  &__button {
+    display: none;
+  }
+
+  // On paper it leads nowhere.
+  @media print {
+    display: none;
+  }
+}
+
+// The panel
+@include small-screen {
+  :root[data-theme] .menu-button[aria-expanded='false'] + .main-nav {
+    display: none;
+  }
+
+  .menu-button[aria-expanded='true'] + .main-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    gap: 0 12px;
+    padding: 4px var(--gutter) 24px;
+    background: var(--panel);
+    font-size: 1.375rem;
+
+    .main-nav__link {
+      flex: 1 1 100%;
+      min-height: 62px;
+      border-bottom: $border solid var(--soft-line);
+    }
+
+    .main-nav__button {
+      display: flex;
+      flex: 1 1 100%;
+      min-width: 0;
+      margin-top: 20px;
+      padding: 0 8px;
+      text-align: center;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    // Two buttons side by side, or one above the other on the narrowest phones.
+    .main-nav__language,
+    .main-nav__theme {
+      flex: 1 1 8rem;
+      justify-content: center;
+      min-height: 54px;
+      margin-top: 12px;
+      padding: 0 8px;
+      border: $border solid var(--field-line);
+      border-radius: var(--radius);
+      font-size: 1.125rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+  }
+
+  // Dims the page behind the open panel, cookie banner included.
+  body:has(.menu-button[aria-expanded='true']) {
+    cursor: pointer; // makes iOS send the click that closes the menu
+
+    &::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: $z-menu-backdrop;
+      background: var(--backdrop);
+    }
+  }
+}

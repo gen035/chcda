@@ -1,0 +1,23 @@
+@use '../tools' as *;
+
+// Switches between light and dark mode. ThemeScript handles the click and finds it by this class.
+.theme-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: $touch-target;
+  padding: 0 14px;
+  border: $border solid var(--field-line);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--heading);
+  font-weight: 700;
+
+  &:hover {
+    background: var(--page);
+  }
+
+  @include without-script {
+    display: none;
+  }
+}

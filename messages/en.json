@@ -1,42 +1,81 @@
 {
-  "contact": {
-    "form": {
-      "name": "Name:",
-      "email": "Email:",
-      "subject": "Subject:",
-      "message": "Message",
-      "submit": "Send",
-      "success": "Thank you! Your message has been sent successfully. We will get back to you shortly.",
-      "error": "An error has occured."
-    }
+  "common": {
+    "skipToContent": "Skip to content",
+    "newTab": "(opens in a new tab)",
+    "logoAlt": "Coop d’habitation La cité des ainés",
+    "shareImageAlt": "Illustration of a three-storey residence in front of blue hills, with the words: Cooperative housing for people 55 and over in the Laurentians"
   },
-  "cookies": {
-    "text": "This website uses cookies to ensure you get the best experience on our site.",
-    "policy": "Read our cookie policy",
-    "policyLink": "/cookie-policy",
-    "accept": "Accept",
+  "nav": {
+    "label": "Main",
+    "menu": "Menu",
+    "close": "Close",
+    "homes": "The homes",
+    "membership": "Membership",
+    "petition": "Petition",
+    "contact": "Contact",
+    "language": "Français",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode"
+  },
+  "hero": {
+    "imageAlt": "Illustration of a gabled three-storey residence in front of blue hills, with neighbours outside",
+    "imageAltNight": "Illustration of the residence at night, windows lit under a full moon",
+    "figuresLabel": "Key figures"
+  },
+  "scene": {
+    "pause": "Pause the animation",
+    "play": "Play the animation"
+  },
+  "homes": {
+    "about": "about {area} sq ft"
+  },
+  "contactForm": {
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject (optional)",
+    "message": "Message",
+    "submit": "Send",
+    "sending": "Sending…",
+    "success": "Thank you! Your message has been sent. We will get back to you shortly.",
+    "error": "Your message could not be sent. Please try again, or write to us at {email}.",
+    "news": "For news, <link>follow us on Facebook</link>."
+  },
+  "consent": {
+    "bannerLabel": "Cookies",
+    "title": "Your choice on cookies",
+    "text": "We use cookies to measure visits to our site and remember your language.",
+    "policyLink": "Read our cookie policy",
     "settings": "Settings",
-    "modal": {
-      "title": "Settings",
-      "save": "Save",
-      "essential": "Essentials",
-      "essentialDesc": "Essential cookies do not collect personal data or track user behavior for marketing purposes and are fundamental to providing a seamless and secure user experience on websites.",
-      "analytics": "Analytics",
-      "analyticsDesc": "Analytics cookies help us understand how visitors interact with our website, allowing us to improve user experience.",
-      "perso": "Personnalisation",
-      "persoDesc": "Personalization cookies allow us to tailor content and ads to your interests, enhancing your browsing experience."
-    }
+    "essentialsOnly": "Essentials only",
+    "acceptAll": "Accept all",
+    "settingsTitle": "Cookie settings",
+    "settingsIntro": "Choose which cookies we can use.",
+    "close": "Close without saving",
+    "essentials": "Essentials",
+    "essentialsDescription": "Needed for a smooth and secure site. They do not collect personal data or track you for marketing.",
+    "alwaysOn": "Always on",
+    "analytics": "Analytics",
+    "analyticsDescription": "Help us understand how visitors use our website, so we can improve it.",
+    "personalization": "Personalization",
+    "personalizationDescription": "Remembers your language for your next visit.",
+    "save": "Save my choices"
   },
-  "footerText": {
-    "application": "Apply now!",
-    "formLink": "https://docs.google.com/forms/d/e/1FAIpQLSeiQkFQA9iprNqEnsGwFXSvx0CuhSJkqztjq4qEXTzcV7B32g/viewform?usp=sf_link",
-    "informations": "Informations",
-    "legal": "Legal",
-    "settings": "Cookie Settings"
+  "footer": {
+    "contactLabel": "Contact and social",
+    "legalLabel": "Legal",
+    "privacyPolicy": "Privacy policy",
+    "cookiePolicy": "Cookie policy",
+    "cookieSettings": "Cookie settings",
+    "signature": "{name}, {year}"
   },
-  "notFound": {
-    "title": "Oops! Page Not Found",
-    "content": "We couldn't find the page you were looking for. It might have been removed, had its name changed, or is temporarily unavailable.",
-    "button": "Back"
+  "notFoundPage": {
+    "metaTitle": "Page not found",
+    "title": "We can’t find this page",
+    "body": "The address may be mistyped, or the page may have moved.",
+    "home": "Go to the home page",
+    "contact": "Contact us",
+    "otherLanguage": "Page introuvable. <link>Aller à l’accueil en français</link>",
+    "sceneAlt": "Illustration of a hallway of numbered doors. The door of 404 stands open on a living room, and a cat sits on the mat looking in",
+    "sceneAltNight": "Illustration of a hallway of numbered doors. The door of 404 stands open on a living room lit by a lamp, and a cat sits on the mat looking in"
   }
 }

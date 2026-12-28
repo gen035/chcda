@@ -1,78 +1,60 @@
-import Block from '@/components/Block';
-import ContactForm from '@/components/contact';
-import { fetchData } from '@/api/fetchContentfulData';
-import { mappedPageData } from '@/api/mapping/page';
-import { mappedMetaData } from '@/api/mapping/metadata';
-import { GET_METADATA } from '@/api/queries/metadata';
-import { GET_PAGE } from '@/api/queries/page';
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { hasLocale } from 'next-intl';
+import { setRequestLocale } from 'next-intl/server';
+
+import Contact from '@/components/home/Contact';
+import Faq from '@/components/home/Faq';
+import Figures from '@/components/home/Figures';
+import Hero from '@/components/home/Hero';
+import Homes from '@/components/home/Homes';
+import Members from '@/components/home/Members';
+import Petition from '@/components/home/Petition';
+
+import { routing } from '@/i18n/routing';
+import { getHomePage, getSettings } from '@/lib/content';
+import { pageMetadata } from '@/lib/site';
+
 interface PageProps {
-  params: {
-    lang: string;
-    slug: string;
-  };
-}
-const preview = process.env.NEXT_NODE_ENV === 'development';
-
-export async function generateMetadata({ params }: PageProps) {
-  const locale = params.lang;
-
-  const pageVariables = {
-    preview,
-    slug: '/',
-    locale: `${locale}-CA`
-  }
-
-  let data = await fetchData(GET_METADATA, pageVariables);
-  data = mappedMetaData(data);
-
-  return {
-    title: data.title,
-    description: data.description,
-    openGraph: {
-      type: 'article',
-      url: `https://lacitedesaines.ca`,
-      title: data.title,
-      description: data.description,
-      images: [
-        {
-          url: data.image?.url,
-          width: 800,
-          height: 600,
-          alt: data.title,
-        },
-      ],
-    }
-  }
+  params: Promise<{ lang: string }>;
 }
 
-const Page = async ({ params }: PageProps) => {
-  const locale = params.lang;
-  const pageVariables = {
-    preview,
-    slug: '/',
-    locale: `${locale}-CA`
-  };
+// Only the two languages exist: any other first segment is an unknown address.
+export const dynamicParams = false;
 
-  let page = await fetchData(GET_PAGE, pageVariables);
-  page = mappedPageData(page);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(routing.locales, lang)) notFound();
 
-  const slugify = (string: string) => {
-    return string
-      .toLowerCase()
-      .trim()
-      .replace(/[^\w\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .replace(/-+/g, '-');
-    }
+  const { seo } = await getHomePage(lang);
+
+  return pageMetadata({
+    locale: lang,
+    title: seo.title,
+    description: seo.description,
+    paths: { fr: '/fr', en: '/en' },
+  });
+}
+
+export default async function Page({ params }: PageProps) {
+  const { lang } = await params;
+  if (!hasLocale(routing.locales, lang)) notFound();
+
+  setRequestLocale(lang);
+  const [{ id, hero, figures, homes, members, petition, faq, contact }, settings] = await Promise.all([
+    getHomePage(lang),
+    getSettings(lang),
+  ]);
+
   return (
-    <div data-name={slugify(page.name ?? '')} className="translate-y-[-80px]">
-      {page?.sections?.length > 0 && page?.sections.map((item: object, index: Number) => (
-          <Block key={`item-${index}`} data={item} />
-        ))
-      }
-      <ContactForm />
+    <div data-ccid={id}>
+      <Hero hero={hero} />
+      <Figures figures={figures} />
+      <Homes homes={homes} />
+      <Members members={members} />
+      {petition && <Petition petition={petition} />}
+      <Faq faq={faq} />
+      <Contact contact={contact} settings={settings} />
     </div>
   );
-};
-
-export default Page;
+}
