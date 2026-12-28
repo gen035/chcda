@@ -30,7 +30,7 @@
 <path d="M890 486 V268 L980 190 L1070 268 V486 Z" fill="#a3afdb"></path>
 <path d="M710 268 L734 290 V486 H710 Z M1046 246 L1070 268 V486 H1046 Z" fill="#6d7ab0"></path>
 <path d="M514 276 L620 184 L714 266 L710 280 L620 202 L526 284 Z M692 258 L800 162 L908 258 L896 266 L800 182 L704 266 Z M886 266 L980 184 L1086 276 L1074 284 L980 202 L890 280 Z" fill="#0e1538"></path>
-<rect x="840" y="164" width="20" height="44" fill="#733038"></rect>
+<path d="M840 164 H860 V217 L840 199 Z" fill="#733038"></path>
 <use href="#lit" transform="translate(556 282)"></use><use href="#lit" transform="translate(636 282)"></use>
 <use href="#win" transform="translate(556 350)"></use><use href="#lit" transform="translate(636 350)"></use>
 <use href="#lit" transform="translate(556 420)"></use><use href="#win" transform="translate(636 420)"></use>
