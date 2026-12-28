@@ -1,0 +1,31 @@
+@use '../tools' as *;
+
+// The three key figures under the hero.
+.figures {
+  position: relative;
+  padding-block: clamp(28px, 4vw, 52px) clamp(48px, 6vw, 80px);
+  background: var(--band);
+  color: var(--white);
+
+  &__list {
+    @include auto-columns(280px);
+    gap: 32px 48px;
+  }
+
+  &__item {
+    margin: 0;
+    font-size: 1.25rem;
+    text-wrap: pretty;
+  }
+
+  &__value {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--figure);
+    font-family: var(--display);
+    font-size: clamp(2.75rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+}

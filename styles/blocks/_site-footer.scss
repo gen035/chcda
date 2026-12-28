@@ -1,0 +1,61 @@
+@use '../tools' as *;
+
+.site-footer {
+  padding-block: clamp(40px, 5vw, 64px) 32px;
+  background: var(--band);
+  color: var(--white);
+  font-size: 1.125rem;
+
+  :focus-visible {
+    outline-color: var(--white);
+  }
+
+  &__columns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px 64px;
+  }
+
+  &__logo {
+    flex: none;
+    align-self: flex-start;
+    width: 282px;
+    margin-right: auto;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  // Links, and the button that opens the cookie settings.
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: $touch-target;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--white);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      color: var(--sky);
+    }
+  }
+
+  // Without JavaScript the settings cannot open, and no optional cookie is ever set.
+  &__settings {
+    @media (scripting: none) {
+      display: none;
+    }
+  }
+
+  &__legal {
+    margin-top: 32px;
+    font-size: 1rem;
+  }
+}

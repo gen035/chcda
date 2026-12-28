@@ -1,0 +1,38 @@
+[
+  {
+    "id": "lD8xB3VChDb3edM73sMuos",
+    "question": {
+      "en-CA": "What is a cooperative for seniors?",
+      "fr-CA": "Qu’est-ce qu’une coopérative pour aînés ?"
+    },
+    "answer": {
+      "en-CA": "A group of resident members who together manage a community that meets their specific needs and provides services.",
+      "fr-CA": "Un regroupement de membres résidents qui gèrent ensemble un milieu de vie répondant à leurs besoins et offrant des services."
+    },
+    "openByDefault": true
+  },
+  {
+    "id": "OlqG75GkeX8KaYMcyujQ1u",
+    "question": {
+      "en-CA": "Who can become a member?",
+      "fr-CA": "Qui peut devenir membre ?"
+    },
+    "answer": {
+      "en-CA": "**All autonomous seniors aged 55 and over with an average income.** You simply have to follow the rules, obligations and principles defined by the cooperative.",
+      "fr-CA": "**Tous les aînés autonomes de 55 ans et plus à revenus moyens.** Il suffit d’adhérer aux règles, aux obligations et aux principes définis par la coopérative."
+    },
+    "openByDefault": true
+  },
+  {
+    "id": "0dJpxchxmy45bhPyw34MJV",
+    "question": {
+      "en-CA": "Why a cooperative?",
+      "fr-CA": "Pourquoi une coopérative ?"
+    },
+    "answer": {
+      "en-CA": "- Quality housing that costs less, with collective management and no private owner.\n- A brake on rent inflation.\n- Long-term security of tenure in quality, comfortable and affordable housing.",
+      "fr-CA": "- Des logements de qualité à moindre coût, une gestion collective et aucun propriétaire privé.\n- Un frein à l’inflation des loyers.\n- Une sécurité d’occupation à long terme dans des logements de qualité, confortables et abordables."
+    },
+    "openByDefault": false
+  }
+]

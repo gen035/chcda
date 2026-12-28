@@ -1,0 +1,35 @@
+@use '../tools' as *;
+
+// The top of the home page. The illustration is `.scene`.
+.hero {
+  padding-top: clamp(28px, 4vw, 56px);
+  background: var(--hero);
+
+  &__content {
+    position: relative;
+    z-index: $z-content; // above the scene, which slides under it
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 56px;
+  }
+
+  &__title {
+    flex: 1 1 560px;
+    min-width: 0;
+    max-width: 720px;
+  }
+
+  &__intro {
+    flex: 1 1 320px;
+    min-width: 0;
+    max-width: 400px;
+  }
+
+  &__text {
+    margin-bottom: 20px;
+    font-size: 1.3125rem;
+    line-height: 1.5;
+  }
+}

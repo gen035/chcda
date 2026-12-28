@@ -1,0 +1,58 @@
+@use '../tools' as *;
+
+// The illustration of the home page and of the 404 page, with its pause button.
+//
+// The drawings are 3200 by 560, with the subject in the middle 1440: a wider screen shows more on
+// both sides. From about 3540px the height grows again, so that the top is never cropped.
+.scene {
+  position: relative;
+
+  &__image {
+    width: 100%;
+    height: max(clamp(340px, 39vw, 620px), 17.5vw);
+    margin-bottom: -1px;
+    object-fit: cover;
+    object-position: 50% 100%;
+  }
+
+  // ThemedScene adds one of these two modifiers, from its `name`: scene--hero, scene--not-found.
+  // On the home page, the drawing slides under the text above it.
+  &--hero &__image {
+    margin-top: -20px;
+  }
+
+  &--not-found &__image {
+    margin-top: 28px;
+  }
+
+  // Straddles the bottom edge: on a phone, the ground of the drawing is shallower than the button,
+  // and runs on into the dark band below.
+  &__toggle {
+    position: absolute;
+    right: 12px;
+    bottom: -22px;
+    z-index: $z-content;
+    display: grid;
+    place-items: center;
+    width: $touch-target;
+    height: $touch-target;
+    padding: 0;
+    border: $border solid var(--field-line);
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--heading);
+
+    &:focus-visible {
+      outline-color: var(--white);
+    }
+
+    // Nothing moves, so there is nothing to pause.
+    @media (prefers-reduced-motion: reduce) {
+      display: none;
+    }
+
+    @media print {
+      display: none;
+    }
+  }
+}

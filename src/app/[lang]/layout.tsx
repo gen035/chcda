@@ -1,27 +1,43 @@
-import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, unstable_setRequestLocale } from 'next-intl/server';
-import Cookies from 'js-cookie';
-
-import { fetchData } from '@/api/fetchContentfulData';
-import { GET_SETTINGS } from '@/api/queries/settings';
-import { GET_FOOTER } from '@/api/queries/footer';
-import { GET_HEADER } from '@/api/queries/header';
-
-import { mappedFooterData } from '@/api/mapping/footer';
-import { mappedHeaderData } from '@/api/mapping/header';
-import { mappedSettingsData } from '@/api/mapping/settings';
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import { notFound } from 'next/navigation';
+import { hasLocale, NextIntlClientProvider } from 'next-intl';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 
 import CookieBanner from '@/components/CookieBanner';
 import CookieModal from '@/components/CookieModal';
 import Footer from '@/components/footer';
 import GoogleAnalyticsWrapper from '@/components/GoogleAnalyticsWrapper';
 import Header from '@/components/header';
+import ThemeScript from '@/components/ThemeScript';
 
-import '../../../styles/index.scss';
+import { routing } from '@/i18n/routing';
+import { getHomePage, getLegalLinks, getSettings } from '@/lib/content';
+import { IS_STAGING, SITE_URL } from '@/lib/site';
 
+import '../../../styles/main.scss';
+
+const redHatDisplay = localFont({
+  src: '../../fonts/red-hat-display-latin-wght-normal.woff2',
+  weight: '300 900',
+  display: 'swap',
+  variable: '--font-display',
+});
+
+const redHatText = localFont({
+  src: '../../fonts/red-hat-text-latin-wght-normal.woff2',
+  weight: '300 700',
+  display: 'swap',
+  variable: '--font-text',
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  robots: { index: !IS_STAGING, follow: !IS_STAGING },
+};
 
 export function generateStaticParams() {
-  return ['fr','en'].map((locale) => ({locale}));
+  return routing.locales.map((lang) => ({lang}));
 }
 
 export default async function RootLayout({
@@ -29,43 +45,51 @@ export default async function RootLayout({
   params
 }: {
   children: React.ReactNode
-  params: { lang: string }
+  params: Promise<{ lang: string }>
 }) {
-  unstable_setRequestLocale(params.lang);
-  const messages = await getMessages();
-  const preview = process.env.NEXT_NODE_ENV === 'development';
-  const settingsVariables = {
-    preview,
-    id: "4EEq37r3UhjLkLhaY2cpta"
-  };
+  const { lang } = await params;
+  if (!hasLocale(routing.locales, lang)) notFound();
 
-  const footerVariables = {
-    preview,
-    id: "1ACHOxB5btutff7Hq34R25",
-    locale: `${params.lang}-CA`
-  };
+  setRequestLocale(lang);
+  const [messages, t, homePage, legalLinks, settings] = await Promise.all([
+    getMessages(),
+    getTranslations('common'),
+    getHomePage(lang),
+    getLegalLinks(),
+    getSettings(lang),
+  ]);
 
-  const headerVariables = {
-    preview,
-    id: "4EbJ1SccXAaI1AQstM6duj",
-    locale: `${params.lang}-CA`
-  }
-
-  const settings = await fetchData(GET_SETTINGS, settingsVariables);
-  const footer = await fetchData(GET_FOOTER, footerVariables);
-  const header = await fetchData(GET_HEADER, headerVariables);
+  const cookiePolicyHref = `/${lang}/${legalLinks.cookies[lang].slug}`;
 
   return (
-    <html lang={params.lang}>
-      <head></head>
+    // The theme script adds `data-theme` before React hydrates.
+    <html
+      lang={lang}
+      className={`${redHatDisplay.variable} ${redHatText.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <ThemeScript />
+      </head>
       <body>
         <GoogleAnalyticsWrapper />
-        <NextIntlClientProvider messages={messages}>
-          <Header data={mappedHeaderData(header)} locale={params.lang} />
-            {children}
-            <CookieBanner locale={params.lang} />
-            <CookieModal />
-          <Footer data={mappedFooterData(footer)} settings={mappedSettingsData(settings)} locale={params.lang} />
+        {/* Only the namespaces that client components read. */}
+        <NextIntlClientProvider
+          messages={{ consent: messages.consent, contactForm: messages.contactForm, scene: messages.scene }}
+        >
+          <a className="skip-link" href="#main">{t('skipToContent')}</a>
+          {/* First in the page for keyboard and screen reader users; the stylesheet fixes it to the bottom. */}
+          <CookieBanner policyHref={cookiePolicyHref} />
+          <Header
+            locale={lang}
+            legalLinks={legalLinks}
+            showPetition={homePage.petition !== null}
+            button={settings.menuButton}
+          />
+          <main className="main-content" id="main" tabIndex={-1}>{children}</main>
+          <Footer locale={lang} legalLinks={legalLinks} settings={settings} />
+          <CookieModal policyHref={cookiePolicyHref} />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -1,0 +1,106 @@
+// Plain HTML elements. A class overrides these rules, with one exception: a class that sets the
+// colour of a link must set its `:hover` colour too, because `a:hover` is as strong as a class.
+// `:where()` makes a selector weaker, so that any class can override it.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.1875rem;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+// Text
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--heading);
+  font-family: var(--display);
+  text-wrap: balance;
+}
+
+// The vw limit keeps long words whole on narrow screens with a large browser font.
+h1 {
+  font-size: min(clamp(2.375rem, 5.2vw, 4.25rem), 12vw);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: min(clamp(2rem, 3.6vw, 3rem), 10vw);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 18px;
+}
+
+p:where(:last-child) {
+  margin-bottom: 0;
+}
+
+// French runs longer: no word alone on a last line.
+:where(:lang(fr)) {
+  p,
+  li,
+  summary,
+  strong {
+    text-wrap: pretty;
+  }
+}
+
+// Links and buttons
+
+a {
+  color: var(--heading);
+
+  &:hover {
+    color: var(--link-hover);
+  }
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}

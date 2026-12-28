@@ -1,0 +1,59 @@
+@use '../tools' as *;
+
+// A kind of cookie in the settings: what it does, and its switch.
+.cookie-option {
+  // In em, these follow the browser's font size: 360px and 288px at the default 16px.
+  $narrow: 22.5em;
+  $very-narrow: 18em;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0;
+  border-top: $border solid var(--soft-line);
+  font-size: 1.0625rem;
+
+  &__label {
+    cursor: pointer;
+    text-wrap: pretty;
+  }
+
+  &__name {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--heading);
+    font-family: var(--body);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  // "Always on", in place of a switch.
+  &__status {
+    flex: none;
+    padding-top: 2px;
+    color: var(--heading);
+  }
+
+  @media (max-width: $narrow) {
+    // Room for "Personnalisation" beside its switch.
+    &:lang(fr) {
+      gap: 12px;
+    }
+
+    // "Toujours actifs" goes below the text.
+    &--always-on:lang(fr) {
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+
+  @media (max-width: $very-narrow) {
+    &,
+    &:lang(fr) {
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+}

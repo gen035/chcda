@@ -1,0 +1,6 @@
+// Centres the content and limits its width.
+.container {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 1200px;
+  margin-inline: auto;
+}

@@ -1,134 +1,117 @@
-"use client"
-import React, { FC, useState } from 'react';
+'use client';
+
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
-import emailjs from 'emailjs-com';
 
-const ContactForm: FC = () => {
-  const t = useTranslations('contact.form');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [formSent, setFormSent] = useState(false);
-  const [hasError, setHasError] = useState(false);
+type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-  const [formData, setFormData] = useState({
-    name: '',
-    subject: '',
-    message: '',
-    email: '',
-    honeypot: '',
-  });
+/**
+ * The contact form. `email` is the address offered when sending is not possible; `labelledBy` is
+ * the id of the heading that names the form.
+ */
+export default function ContactForm({ email, labelledBy }: { email: string; labelledBy: string }) {
+  const t = useTranslations('contactForm');
+  const [status, setStatus] = useState<Status>('idle');
+  // A second submit can arrive before the next render, so the state cannot guard against it.
+  const sending = useRef(false);
+  const container = useRef<HTMLDivElement>(null);
 
-  const [errors, setErrors] = useState({
-    name: false,
-    subject: false,
-    message: false,
-    email: false,
-  });
+  // The form is gone once sent: move focus to what is left of it. The focus target is named by the
+  // heading, so that the message is read only once, by the live region.
+  useEffect(() => {
+    if (status === 'sent') container.current?.focus();
+  }, [status]);
 
-  const validateEmail = (email: string) => {
-    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return regex.test(email);
-  };
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (sending.current) return;
 
-  const validateField = (name: string, value: string) => {
-    switch (name) {
-      case 'name':
-        return !!value;
-      case 'subject':
-        return !!value;
-      case 'message':
-        return !!value;
-      case 'email':
-        return validateEmail(value);
-      default:
-        return true;
-    }
-  };
-
-   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    const isValid = validateField(name, value);
-    setFormData({ ...formData, [name]: value });
-    setErrors({ ...errors, [name]: !isValid });
-  };
-
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const validationErrors = {
-      name: !validateField('name', formData.name),
-      subject: !validateField('subject', formData.subject),
-      message: !validateField('message', formData.message),
-      email: !validateField('email', formData.email),
-    };
-    setErrors(validationErrors);
-
-    const isFormValid = Object.values(validationErrors).every((error) => !error);
-
-    if (!isFormValid || formData.honeypot) {
+    const data = new FormData(event.currentTarget);
+    // The hidden field is for robots, but autofill can fill it too: send nothing, and give a real
+    // visitor the address to write to.
+    if (data.get('honeypot')) {
+      setStatus('error');
       return;
     }
 
-    const templateParams = {
-      from_name: formData.name,
-      subject: formData.subject,
-      message: formData.message,
-      from_email: formData.email,
-    };
-
-    setIsSubmitting(true);
-
-    emailjs
-      .send(process.env.NEXT_PUBLIC_EMAIL_SERVICE!, process.env.NEXT_PUBLIC_EMAIL_TEMPLATE!, templateParams, process.env.NEXT_PUBLIC_EMAIL_TOKEN)
-      .then((response) => {
-        console.log('Email sent successfully:', response);
-        setFormSent(true);
-        // Handle success
-      })
-      .catch((error) => {
-        console.error('Email send failed:', error);
-        setHasError(true);
-        // Handle error
-      })
-      .finally(() => {
-        setTimeout(() => {
-          setIsSubmitting(false);
-        }, 1000);
-      });
+    sending.current = true;
+    setStatus('sending');
+    try {
+      // Loaded on demand: the library reads localStorage as it loads, which throws where storage
+      // is blocked and would take the whole page down.
+      const { default: emailjs } = await import('@emailjs/browser');
+      await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAIL_SERVICE!,
+        process.env.NEXT_PUBLIC_EMAIL_TEMPLATE!,
+        {
+          from_name: data.get('name'),
+          subject: data.get('subject'),
+          message: data.get('message'),
+          from_email: data.get('email'),
+        },
+        process.env.NEXT_PUBLIC_EMAIL_TOKEN,
+      );
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    } finally {
+      sending.current = false;
+    }
   };
-    
-  return (
-    <section className="max-w-screen-md mx-auto p-4 z-10">
-      <h1 className='text-center text-gradient text-primary mb-4'>Contact</h1>
-      {!formSent ? (
-        <>
-          <form className='flex flex-col'>
-            <label className={`input input-bordered flex items-center gap-2 mb-4 ${errors.name ? 'input-error' : ''}`}>
-              {t('name')}
-              <input type="text" className="grow" name="name" value={formData.name} onChange={handleChange} />
-            </label>
-            <label className={`input input-bordered flex items-center gap-2 mb-4 ${errors.email ? 'input-error' : ''}`}>
-              {t('email')}
-              <input type="text" className="grow" name="email" placeholder="email@email.com" value={formData.email} onChange={handleChange} />
-            </label>
-            <label className={`input input-bordered flex items-center gap-2 mb-4 ${errors.subject ? 'input-error' : ''}`}>
-              {t('subject')}
-              <input type="text" className="grow" name="subject" value={formData.subject} onChange={handleChange} />
-            </label>
-            <textarea placeholder="Message" className={`textarea textarea-bordered textarea-lg w-full mb-4 ${errors.message ? 'textarea-error' : ''}`} name="message" value={formData.message} onChange={handleChange}></textarea>
-            <button className={`btn btn-primary btn-gradient w-fit ${isSubmitting ? 'btn-disabled' : ''}`} onClick={(e) => handleSubmit(e)}>
-              {!isSubmitting ? t('submit') : <span className="loading loading-dots loading-xs text-white"></span>}
-            </button>
-            <div style={{ display: 'none' }}>
-              <input type="text" id="honeypot" name="honeypot" value={formData.honeypot} onChange={handleChange} />
-            </div>
-          </form>
-          {hasError && <p className='mt-2 text-red'>{t('error')}</p>}
-        </>
-      ): (<div className='text-center mt-8'>
-        <p>{t('success')}</p>
-      </div>)}
-    </section>
-  );
-};
 
-export default ContactForm;
+  const sent = status === 'sent';
+
+  return (
+    <div
+      className="split__wide"
+      ref={container}
+      {...(sent && { role: 'group', 'aria-labelledby': labelledBy, tabIndex: -1 })}
+    >
+      {/* Without JavaScript, the action opens the visitor's own email program, as in the reference. */}
+      {!sent && (
+        <form className="contact-form" aria-labelledby={labelledBy} action={`mailto:${email}`} method="post" encType="text/plain" onSubmit={handleSubmit}>
+          <div className="contact-form__pair">
+            <div className="contact-form__field">
+              <label className="contact-form__label" htmlFor="name">{t('name')}</label>
+              <input className="contact-form__input" id="name" name="name" type="text" autoComplete="name" required />
+            </div>
+            <div className="contact-form__field">
+              <label className="contact-form__label" htmlFor="email">{t('email')}</label>
+              <input className="contact-form__input" id="email" name="email" type="email" autoComplete="email" required />
+            </div>
+          </div>
+          <div className="contact-form__field">
+            <label className="contact-form__label" htmlFor="subject">{t('subject')}</label>
+            <input className="contact-form__input" id="subject" name="subject" type="text" />
+          </div>
+          <div className="contact-form__field">
+            <label className="contact-form__label" htmlFor="message">{t('message')}</label>
+            <textarea
+              className="contact-form__input contact-form__input--multiline"
+              id="message"
+              name="message"
+              rows={5}
+              required
+            />
+          </div>
+          <div hidden>
+            <input type="text" name="honeypot" tabIndex={-1} autoComplete="off" />
+          </div>
+          <div className="actions">
+            {/* aria-disabled, not disabled: a disabled button drops the keyboard focus. */}
+            <button className="button contact-form__submit" type="submit" aria-disabled={status === 'sending'}>
+              {status === 'sending' ? t('sending') : t('submit')}
+            </button>
+            <p className="contact-form__error" role="alert">
+              {status === 'error' && t('error', { email })}
+            </p>
+          </div>
+        </form>
+      )}
+      {/* Always present: a live region only announces changes made after it appears. */}
+      <p className={sent ? undefined : 'visually-hidden'} role="status">
+        {sent ? t('success') : status === 'sending' && t('sending')}
+      </p>
+    </div>
+  );
+}

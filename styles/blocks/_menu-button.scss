@@ -1,0 +1,31 @@
+@use '../tools' as *;
+
+// Opens the navigation on small screens. `aria-expanded` says whether it is open, and the styles
+// follow it: HeaderMenu and ThemeScript both set it. ThemeScript finds the button by this class.
+.menu-button {
+  display: none;
+
+  @include small-screen {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 7.25rem;
+    min-height: 48px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--button);
+    color: var(--button-text);
+    font-size: 1.125rem;
+    font-weight: 700;
+
+    &:hover {
+      background: var(--button-hover);
+    }
+  }
+
+  @include without-script {
+    display: none;
+  }
+}

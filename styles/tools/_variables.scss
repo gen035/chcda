@@ -1,0 +1,18 @@
+// Values shared by several files. Colours are in base/_theme.scss, as they change with the theme.
+
+// Below this width the navigation becomes a panel: the French one no longer fits beside the logo.
+// In em, so that a larger browser font gets the panel sooner.
+$menu-breakpoint: 72em;
+
+// The smallest comfortable size for a finger.
+$touch-target: 44px;
+
+$border: 2px;
+
+// What covers what, from back to front.
+$z-content: 1;
+$z-header: 2;
+$z-cookie-banner: 10;
+$z-menu-backdrop: 11;
+$z-open-menu: 12;
+$z-skip-link: 20;

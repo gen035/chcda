@@ -1,0 +1,38 @@
+@use 'variables' as *;
+
+// Screens where the navigation is a panel, opened by the menu button.
+@mixin small-screen {
+  @media screen and (max-width: $menu-breakpoint) {
+    @content;
+  }
+}
+
+// ThemeScript sets `data-theme` on <html>, so its presence means that scripts run.
+@mixin with-script {
+  :root[data-theme] & {
+    @content;
+  }
+}
+
+@mixin without-script {
+  :root:not([data-theme]) & {
+    @content;
+  }
+}
+
+// As many equal columns as fit, each at least `$min` wide. One column on narrow screens.
+@mixin auto-columns($min) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, $min), 1fr));
+}
+
+// A plus sign drawn in the text colour. Rotated by 45 degrees, it is a cross.
+@mixin plus-icon {
+  content: '';
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 3px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 3px 100% no-repeat;
+}

@@ -1,0 +1,45 @@
+// Two squares that compare the sizes of the homes, drawn to scale.
+.home-sizes {
+  $padding: clamp(14px, 2vw, 28px);
+
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+
+  // Homes.tsx sets `flex-grow` from the area. The padding is on the texts: on the square itself it
+  // would distort the scale.
+  &__square {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    margin: 0;
+    aspect-ratio: 1;
+
+    &--large {
+      background: var(--size-a);
+      color: var(--size-a-text);
+    }
+
+    &--small {
+      background: var(--size-b);
+      color: var(--white);
+    }
+  }
+
+  &__name {
+    margin: $padding $padding 0;
+    font-family: var(--display);
+    font-size: clamp(2.375rem, 5.6vw, 5rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  &__area {
+    margin: 0 $padding $padding;
+    font-size: clamp(1.0625rem, 1.8vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+}
