@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 
 import ContactForm from '@/components/contact';
+import ExternalLink from '@/components/ExternalLink';
 import type { HomePage, Settings } from '@/lib/content';
 
 interface ContactProps {
@@ -20,7 +21,7 @@ export default function Contact({ contact, settings }: ContactProps) {
           <p><a className="contact__email" href={`mailto:${settings.email}`}>{settings.email}</a></p>
           <p>
             {t.rich('news', {
-              link: (chunks) => <a className="text-link" href={settings.facebookUrl}>{chunks}</a>,
+              link: (chunks) => <ExternalLink className="text-link" href={settings.facebookUrl}>{chunks}</ExternalLink>,
             })}
           </p>
         </div>

@@ -1,13 +1,13 @@
 import { useTranslations } from 'next-intl';
 
-interface FormLinkProps {
+interface ExternalLinkProps {
   href: string;
   className: string;
   children: React.ReactNode;
 }
 
-/** A button to one of the Google Forms. It opens in a new tab, and says so to screen readers. */
-export default function FormLink({ href, className, children }: FormLinkProps) {
+/** A link to another site. It opens in a new tab, and says so to screen readers. */
+export default function ExternalLink({ href, className, children }: ExternalLinkProps) {
   const t = useTranslations('common');
 
   return (
