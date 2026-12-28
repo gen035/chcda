@@ -4,8 +4,9 @@ export const routing = defineRouting({
   // A list of all locales that are supported
   locales: ['fr', 'en'],
 
-  // Used when no locale matches
+  // Where `/` leads, whatever the browser's language
   defaultLocale: 'fr',
+  localeDetection: false,
 
   // Storing the language needs consent: src/proxy.ts handles the cookie
   localeCookie: false,
