@@ -48,10 +48,10 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <div data-ccid={id}>
-      <Hero hero={hero} applyUrl={settings.applyUrl} />
+      <Hero hero={hero} />
       <Figures figures={figures} />
       <Homes homes={homes} />
-      <Members members={members} applyUrl={settings.applyUrl} />
+      <Members members={members} />
       {petition && <Petition petition={petition} />}
       <Faq faq={faq} />
       <Contact contact={contact} settings={settings} />

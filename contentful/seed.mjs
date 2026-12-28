@@ -23,6 +23,7 @@ try {
 const DEFAULT_LOCALE = 'en-CA';
 // In publishing order: linked entries come before the entries that link to them.
 const FILES = [
+  ['linkButton', 'linkButtons'],
   ['faqItem', 'faqItems'],
   ['heroSection', 'heroSection'],
   ['figuresSection', 'figuresSection'],

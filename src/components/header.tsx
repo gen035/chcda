@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
 import { routing } from '@/i18n/routing';
-import type { LegalLinks, Locale } from '@/lib/content';
-import ExternalLink from './ExternalLink';
+import type { LegalLinks, LinkButton, Locale } from '@/lib/content';
+import ButtonLink from './ButtonLink';
 import HeaderMenu from './HeaderMenu';
 import LanguageLink from './LanguageLink';
 
@@ -12,10 +12,10 @@ interface HeaderProps {
   locale: Locale;
   legalLinks: LegalLinks;
   showPetition: boolean;
-  applyUrl: string;
+  button: LinkButton | null;
 }
 
-export default function Header({ locale, legalLinks, showPetition, applyUrl }: HeaderProps) {
+export default function Header({ locale, legalLinks, showPetition, button }: HeaderProps) {
   const t = useTranslations();
   const otherLocale = routing.locales.find((other) => other !== locale)!;
   const translatedPaths = Object.fromEntries(
@@ -39,7 +39,7 @@ export default function Header({ locale, legalLinks, showPetition, applyUrl }: H
           {showPetition && <a className="main-nav__link" href={`/${locale}#petition`}>{t('nav.petition')}</a>}
           <a className="main-nav__link" href={`/${locale}#contact`}>{t('nav.contact')}</a>
           {/* In the small-screen panel only. */}
-          <ExternalLink className="button main-nav__apply" href={applyUrl}>{t('common.apply')}</ExternalLink>
+          {button && <ButtonLink className="button main-nav__button" button={button} />}
           <LanguageLink className="main-nav__language" locale={otherLocale} paths={translatedPaths}>
             {t('nav.language')}
           </LanguageLink>

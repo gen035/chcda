@@ -2,10 +2,11 @@
   {
     "id": "j4NHSDFnIttEuFsoaSYzr3",
     "email": "lacitedesaines@gmail.com",
-    "facebookUrl": "https://www.facebook.com/people/La-cit%C3%A9-des-ain%C3%A9s-Coop%C3%A9rative-dhabitation/61561728553068/",
-    "applyUrl": {
-      "en-CA": "https://docs.google.com/forms/d/e/1FAIpQLSeiQkFQA9iprNqEnsGwFXSvx0CuhSJkqztjq4qEXTzcV7B32g/viewform?usp=sf_link",
-      "fr-CA": "https://docs.google.com/forms/d/e/1FAIpQLSfnim4wklV3mZZIix4RILDkyWw0dbArvibAVJvHQy7SHnyw3A/viewform?usp=sf_link"
+    "menuButton": {
+      "entry": "Of0DUflh5RF4BVsLjoro86"
+    },
+    "facebookLink": {
+      "entry": "oL1zxjv9joTgD9ku7kUwlK"
     },
     "legalName": {
       "en-CA": "Coopérative d’habitation de la Cité des ainés",

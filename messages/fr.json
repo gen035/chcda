@@ -1,7 +1,6 @@
 {
   "common": {
     "skipToContent": "Aller au contenu",
-    "apply": "Demande d’admission",
     "newTab": "(s’ouvre dans un nouvel onglet)",
     "logoAlt": "Coop d’habitation La cité des ainés",
     "shareImageAlt": "Illustration d’une résidence de trois étages devant des collines bleues, avec les mots : Coopérative d’habitation pour aînés de 55 ans et plus dans les Laurentides"
@@ -19,7 +18,6 @@
     "lightMode": "Mode clair"
   },
   "hero": {
-    "askQuestion": "Poser une question",
     "imageAlt": "Illustration d’une résidence de trois étages à pignons devant des collines bleues, avec des voisins à l’extérieur",
     "imageAltNight": "Illustration de la résidence la nuit, fenêtres allumées sous la pleine lune",
     "figuresLabel": "Chiffres clés"
@@ -65,7 +63,6 @@
   "footer": {
     "contactLabel": "Contact et réseaux sociaux",
     "legalLabel": "Mentions légales",
-    "facebook": "Suivez-nous sur Facebook",
     "privacyPolicy": "Politique de confidentialité",
     "cookiePolicy": "Politique sur les témoins",
     "cookieSettings": "Paramètres des témoins",

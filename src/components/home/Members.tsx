@@ -1,17 +1,9 @@
-import { useTranslations } from 'next-intl';
 import ReactMarkdown from 'react-markdown';
 
 import type { HomePage } from '@/lib/content';
-import ExternalLink from '../ExternalLink';
+import Actions from '../Actions';
 
-interface MembersProps {
-  members: HomePage['members'];
-  applyUrl: string;
-}
-
-export default function Members({ members, applyUrl }: MembersProps) {
-  const t = useTranslations('common');
-
+export default function Members({ members }: { members: HomePage['members'] }) {
   return (
     <section className="section members" id="members" data-ccid={members.id}>
       <div className="container">
@@ -30,10 +22,9 @@ export default function Members({ members, applyUrl }: MembersProps) {
             </li>
           ))}
         </ul>
-        <div className="actions">
-          <ExternalLink className="button" href={applyUrl}>{t('apply')}</ExternalLink>
+        <Actions buttons={members.buttons}>
           <strong>{members.note}</strong>
-        </div>
+        </Actions>
       </div>
     </section>
   );

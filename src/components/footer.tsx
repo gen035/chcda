@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
 import type { LegalLinks, Locale, Settings } from '@/lib/content';
+import ButtonLink from './ButtonLink';
 import CookieSettingsButton from './CookieSettingsButton';
-import ExternalLink from './ExternalLink';
 
 interface FooterProps {
   locale: Locale;
@@ -22,7 +22,7 @@ export default function Footer({ locale, legalLinks, settings }: FooterProps) {
           <Image className="site-footer__logo" src="/images/logo-white.png" width={1000} height={171} alt={t('common.logoAlt')} unoptimized />
           <nav className="site-footer__nav" aria-label={t('footer.contactLabel')}>
             <a className="site-footer__link" href={`mailto:${settings.email}`}>{settings.email}</a>
-            <ExternalLink className="site-footer__link" href={settings.facebookUrl}>{t('footer.facebook')}</ExternalLink>
+            {settings.facebookLink && <ButtonLink className="site-footer__link" button={settings.facebookLink} />}
           </nav>
           <nav className="site-footer__nav" aria-label={t('footer.legalLabel')}>
             <Link className="site-footer__link" href={`/${locale}/${legalLinks.privacy[locale].slug}`}>

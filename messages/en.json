@@ -1,7 +1,6 @@
 {
   "common": {
     "skipToContent": "Skip to content",
-    "apply": "Apply now",
     "newTab": "(opens in a new tab)",
     "logoAlt": "Coop d’habitation La cité des ainés",
     "shareImageAlt": "Illustration of a three-storey residence in front of blue hills, with the words: Cooperative housing for people 55 and over in the Laurentians"
@@ -19,7 +18,6 @@
     "lightMode": "Light mode"
   },
   "hero": {
-    "askQuestion": "Ask a question",
     "imageAlt": "Illustration of a gabled three-storey residence in front of blue hills, with neighbours outside",
     "imageAltNight": "Illustration of the residence at night, windows lit under a full moon",
     "figuresLabel": "Key figures"
@@ -65,7 +63,6 @@
   "footer": {
     "contactLabel": "Contact and social",
     "legalLabel": "Legal",
-    "facebook": "Follow us on Facebook",
     "privacyPolicy": "Privacy policy",
     "cookiePolicy": "Cookie policy",
     "cookieSettings": "Cookie settings",

@@ -1,15 +1,10 @@
 import { useTranslations } from 'next-intl';
 
 import type { HomePage } from '@/lib/content';
-import ExternalLink from '../ExternalLink';
+import Actions from '../Actions';
 import ThemedScene from '../ThemedScene';
 
-interface HeroProps {
-  hero: HomePage['hero'];
-  applyUrl: string;
-}
-
-export default function Hero({ hero, applyUrl }: HeroProps) {
+export default function Hero({ hero }: { hero: HomePage['hero'] }) {
   const t = useTranslations();
 
   return (
@@ -18,10 +13,7 @@ export default function Hero({ hero, applyUrl }: HeroProps) {
         <h1 className="hero__title">{hero.heading}</h1>
         <div className="hero__intro">
           <p className="hero__text">{hero.intro}</p>
-          <div className="actions">
-            <ExternalLink className="button" href={applyUrl}>{t('common.apply')}</ExternalLink>
-            <a className="text-link hero__question" href="#contact">{t('hero.askQuestion')}</a>
-          </div>
+          <Actions buttons={hero.buttons} />
         </div>
       </div>
       <ThemedScene name="hero" dayAlt={t('hero.imageAlt')} nightAlt={t('hero.imageAltNight')} />

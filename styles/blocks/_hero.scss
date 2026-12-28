@@ -32,10 +32,4 @@
     font-size: 1.3125rem;
     line-height: 1.5;
   }
-
-  // The margin cancels the padding: a larger touch target that takes no more room.
-  &__question {
-    margin-block: -7px;
-    padding-block: 7px;
-  }
 }

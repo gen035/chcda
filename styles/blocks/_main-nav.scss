@@ -27,7 +27,7 @@
   }
 
   // In the panel only.
-  &__apply {
+  &__button {
     display: none;
   }
 
@@ -57,7 +57,7 @@
       border-bottom: $border solid var(--soft-line);
     }
 
-    .main-nav__apply {
+    .main-nav__button {
       display: flex;
       flex: 1 1 100%;
       min-width: 0;

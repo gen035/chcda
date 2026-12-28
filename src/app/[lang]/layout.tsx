@@ -85,7 +85,7 @@ export default async function RootLayout({
             locale={lang}
             legalLinks={legalLinks}
             showPetition={homePage.petition !== null}
-            applyUrl={settings.applyUrl}
+            button={settings.menuButton}
           />
           <main className="main-content" id="main" tabIndex={-1}>{children}</main>
           <Footer locale={lang} legalLinks={legalLinks} settings={settings} />

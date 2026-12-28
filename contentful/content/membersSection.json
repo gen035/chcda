@@ -38,6 +38,9 @@
     "note": {
       "en-CA": "The number of homes will be limited.",
       "fr-CA": "Le nombre de logements sera limité."
-    }
+    },
+    "buttons": [
+      { "entry": "Of0DUflh5RF4BVsLjoro86" }
+    ]
   }
 ]

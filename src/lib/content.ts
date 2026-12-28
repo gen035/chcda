@@ -18,13 +18,21 @@ export interface Home {
   area: number;
 }
 
+/** A button or a link: the place that shows it decides which. */
+export interface LinkButton {
+  id: string;
+  label: string;
+  /** A full address, or `#section` of the home page. */
+  url: string;
+  newTab: boolean;
+}
+
 export interface Petition {
   id: string;
   heading: string;
   /** Markdown. */
   body: string;
-  button: string;
-  url: string;
+  buttons: LinkButton[];
 }
 
 export interface FaqItem {
@@ -38,7 +46,7 @@ export interface FaqItem {
 export interface HomePage {
   id: string;
   seo: { title: string; description: string };
-  hero: { id: string; heading: string; intro: string };
+  hero: { id: string; heading: string; intro: string; buttons: LinkButton[] };
   figures: { id: string; items: Figure[] };
   homes: {
     id: string;
@@ -57,6 +65,7 @@ export interface HomePage {
     /** Inline Markdown (bold). */
     reasons: string[];
     note: string;
+    buttons: LinkButton[];
   };
   /** Null when the section is switched off or unpublished. */
   petition: Petition | null;
@@ -79,9 +88,10 @@ export type LegalLinks = Record<LegalKind, Record<Locale, { slug: string; title:
 export interface Settings {
   id: string;
   email: string;
-  facebookUrl: string;
-  applyUrl: string;
   legalName: string;
+  /** Null when removed or unpublished, like `facebookLink`. */
+  menuButton: LinkButton | null;
+  facebookLink: LinkButton | null;
 }
 
 const CONTENTFUL_LOCALES: Record<Locale, string> = { fr: 'fr-CA', en: 'en-CA' };
@@ -115,17 +125,33 @@ const reader =
 type EntryFields<T> = { sys: { id: string } } & Nullable<T>;
 type Texts<K extends string> = Record<K, string>;
 
+type LinkButtonFields = EntryFields<Omit<LinkButton, 'id'>>;
+type WithButtons = { buttonsCollection: { items: (LinkButtonFields | null)[] } };
+
+const LINK_BUTTON_FRAGMENT = `
+  fragment Button on LinkButton { sys { id } label url newTab }
+`;
+
+function toLinkButton(entry: LinkButtonFields): LinkButton {
+  const get = reader('linkButton', entry);
+  return { id: entry.sys.id, label: get('label'), url: get('url'), newTab: get('newTab') };
+}
+
+/** Leaves out the unpublished ones. */
+const toLinkButtons = ({ items }: WithButtons['buttonsCollection']) =>
+  items.filter((item) => item !== null).map(toLinkButton);
+
 type HomePageFields = Nullable<
   Texts<'seoTitle' | 'seoDescription'> & {
-    hero: EntryFields<Texts<'heading' | 'intro'>>;
+    hero: EntryFields<Texts<'heading' | 'intro'> & WithButtons>;
     figures: EntryFields<Texts<`${'value' | 'label'}${1 | 2 | 3}`>>;
     homes: EntryFields<
       Texts<'heading' | 'body' | 'largeHomeName' | 'smallHomeName'> & { largeHomeArea: number; smallHomeArea: number }
     >;
     members: EntryFields<
-      Texts<'heading' | 'lead' | 'body' | 'reasonsHeading' | 'note'> & { reasons: (string | null)[] }
+      Texts<'heading' | 'lead' | 'body' | 'reasonsHeading' | 'note'> & { reasons: (string | null)[] } & WithButtons
     >;
-    petition: EntryFields<Texts<'heading' | 'body' | 'button' | 'url'> & { visible: boolean }>;
+    petition: EntryFields<Texts<'heading' | 'body'> & { visible: boolean } & WithButtons>;
     faq: EntryFields<
       Texts<'heading'> & { itemsCollection: { items: (EntryFields<Omit<FaqItem, 'id'>> | null)[] } }
     >;
@@ -138,11 +164,20 @@ const HOME_PAGE_QUERY = `
     homePage(id: $id, locale: $locale, preview: $preview) {
       seoTitle
       seoDescription
-      hero { sys { id } heading intro }
+      hero { sys { id } heading intro buttonsCollection(limit: 3) { items { ...Button } } }
       figures { sys { id } value1 label1 value2 label2 value3 label3 }
       homes { sys { id } heading body largeHomeName largeHomeArea smallHomeName smallHomeArea }
-      members { sys { id } heading lead body reasonsHeading reasons note }
-      petition { sys { id } visible heading body button url }
+      members {
+        sys { id }
+        heading
+        lead
+        body
+        reasonsHeading
+        reasons
+        note
+        buttonsCollection(limit: 3) { items { ...Button } }
+      }
+      petition { sys { id } visible heading body buttonsCollection(limit: 3) { items { ...Button } } }
       faq {
         sys { id }
         heading
@@ -153,6 +188,7 @@ const HOME_PAGE_QUERY = `
       contact { sys { id } heading intro }
     }
   }
+  ${LINK_BUTTON_FRAGMENT}
 `;
 
 function toHomePage({ homePage }: { homePage: HomePageFields | null }): HomePage {
@@ -174,7 +210,12 @@ function toHomePage({ homePage }: { homePage: HomePageFields | null }): HomePage
   return {
     id: HOME_PAGE_ID,
     seo: { title: page('seoTitle'), description: page('seoDescription') },
-    hero: { id: hero('sys').id, heading: hero('heading'), intro: hero('intro') },
+    hero: {
+      id: hero('sys').id,
+      heading: hero('heading'),
+      intro: hero('intro'),
+      buttons: toLinkButtons(hero('buttonsCollection')),
+    },
     figures: { id: figures('sys').id, items: [figure(1), figure(2), figure(3)] },
     homes: {
       id: homes('sys').id,
@@ -191,14 +232,14 @@ function toHomePage({ homePage }: { homePage: HomePageFields | null }): HomePage
       reasonsHeading: members('reasonsHeading'),
       reasons: members('reasons').filter((reason) => reason !== null),
       note: members('note'),
+      buttons: toLinkButtons(members('buttonsCollection')),
     },
     petition: petition?.('visible')
       ? {
           id: petition('sys').id,
           heading: petition('heading'),
           body: petition('body'),
-          button: petition('button'),
-          url: petition('url'),
+          buttons: toLinkButtons(petition('buttonsCollection')),
         }
       : null,
     faq: {
@@ -318,25 +359,27 @@ const SETTINGS_QUERY = `
   query Settings($id: String!, $locale: String!, $preview: Boolean!) {
     siteSettings(id: $id, locale: $locale, preview: $preview) {
       email
-      facebookUrl
-      applyUrl
       legalName
+      menuButton { ...Button }
+      facebookLink { ...Button }
     }
   }
+  ${LINK_BUTTON_FRAGMENT}
 `;
 
-type SettingsFields = Omit<Settings, 'id'>;
+type SettingsFields = Texts<'email' | 'legalName'> & Record<'menuButton' | 'facebookLink', LinkButtonFields>;
 
 function toSettings({ siteSettings }: { siteSettings: Nullable<SettingsFields> | null }): Settings {
   if (!siteSettings) throw new Error(`Contentful entry "${SETTINGS_ID}" of type "siteSettings" was not found.`);
 
-  const get = (field: keyof SettingsFields) => required('siteSettings', siteSettings, field);
+  const get = reader('siteSettings', siteSettings);
+  const { menuButton, facebookLink } = siteSettings;
   return {
     id: SETTINGS_ID,
     email: get('email'),
-    facebookUrl: get('facebookUrl'),
-    applyUrl: get('applyUrl'),
     legalName: get('legalName'),
+    menuButton: menuButton && toLinkButton(menuButton),
+    facebookLink: facebookLink && toLinkButton(facebookLink),
   };
 }
 

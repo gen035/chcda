@@ -1,0 +1,50 @@
+[
+  {
+    "id": "Of0DUflh5RF4BVsLjoro86",
+    "label": {
+      "en-CA": "Apply now",
+      "fr-CA": "Demande d’admission"
+    },
+    "url": {
+      "en-CA": "https://docs.google.com/forms/d/e/1FAIpQLSeiQkFQA9iprNqEnsGwFXSvx0CuhSJkqztjq4qEXTzcV7B32g/viewform?usp=sf_link",
+      "fr-CA": "https://docs.google.com/forms/d/e/1FAIpQLSfnim4wklV3mZZIix4RILDkyWw0dbArvibAVJvHQy7SHnyw3A/viewform?usp=sf_link"
+    },
+    "newTab": true
+  },
+  {
+    "id": "auWVIobcapBV8oF5EcjiLY",
+    "label": {
+      "en-CA": "Ask a question",
+      "fr-CA": "Poser une question"
+    },
+    "url": {
+      "en-CA": "#contact",
+      "fr-CA": "#contact"
+    },
+    "newTab": false
+  },
+  {
+    "id": "UB0RYn6kL6cP89cUPAuBgt",
+    "label": {
+      "en-CA": "Sign the petition",
+      "fr-CA": "Signer la pétition"
+    },
+    "url": {
+      "en-CA": "https://docs.google.com/forms/d/e/1FAIpQLSe2RqZqwvbLYEVtjyhtAj9IXegCwC0TYuWdzvL0FPJ1zfJErw/viewform",
+      "fr-CA": "https://docs.google.com/forms/d/e/1FAIpQLSe2RqZqwvbLYEVtjyhtAj9IXegCwC0TYuWdzvL0FPJ1zfJErw/viewform"
+    },
+    "newTab": true
+  },
+  {
+    "id": "oL1zxjv9joTgD9ku7kUwlK",
+    "label": {
+      "en-CA": "Follow us on Facebook",
+      "fr-CA": "Suivez-nous sur Facebook"
+    },
+    "url": {
+      "en-CA": "https://www.facebook.com/people/La-cit%C3%A9-des-ain%C3%A9s-Coop%C3%A9rative-dhabitation/61561728553068/",
+      "fr-CA": "https://www.facebook.com/people/La-cit%C3%A9-des-ain%C3%A9s-Coop%C3%A9rative-dhabitation/61561728553068/"
+    },
+    "newTab": true
+  }
+]

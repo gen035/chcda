@@ -9,19 +9,20 @@ const TYPES = {
     translated: ['seoTitle', 'seoDescription'],
     plain: ['hero', 'figures', 'homes', 'members', 'petition', 'faq', 'contact'],
   },
-  heroSection: { translated: ['heading', 'intro'], plain: [] },
+  linkButtons: { translated: ['label', 'url'], plain: ['newTab'] },
+  heroSection: { translated: ['heading', 'intro'], plain: ['buttons'] },
   figuresSection: { translated: ['value1', 'label1', 'value2', 'label2', 'value3', 'label3'], plain: [] },
   homesSection: {
     translated: ['heading', 'body'],
     plain: ['largeHomeName', 'largeHomeArea', 'smallHomeName', 'smallHomeArea'],
   },
-  membersSection: { translated: ['heading', 'lead', 'body', 'reasonsHeading', 'reasons', 'note'], plain: [] },
-  petitionSection: { translated: ['heading', 'body', 'button', 'url'], plain: ['visible'] },
+  membersSection: { translated: ['heading', 'lead', 'body', 'reasonsHeading', 'reasons', 'note'], plain: ['buttons'] },
+  petitionSection: { translated: ['heading', 'body'], plain: ['visible', 'buttons'] },
   faqSection: { translated: ['heading'], plain: ['items'] },
   contactSection: { translated: ['heading', 'intro'], plain: [] },
   faqItems: { translated: ['question', 'answer'], plain: ['openByDefault'] },
   legalPages: { translated: ['title', 'slug', 'seoDescription', 'body'], plain: ['kind'] },
-  siteSettings: { translated: ['applyUrl', 'legalName'], plain: ['email', 'facebookUrl'] },
+  siteSettings: { translated: ['legalName'], plain: ['email', 'menuButton', 'facebookLink'] },
 };
 
 const errors = [];

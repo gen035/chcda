@@ -3,7 +3,7 @@
 // One file per block, named after it: the styles of `.cookie-banner__title` are in
 // blocks/_cookie-banner.scss. The README explains the conventions.
 //
-// The order matters when an element has classes from two blocks: `.main-nav__apply` adjusts
+// The order matters when an element has classes from two blocks: `.main-nav__button` adjusts
 // `.button`, so the shared blocks come before the others.
 
 @use 'base/theme';

@@ -1,7 +1,7 @@
 import ReactMarkdown from 'react-markdown';
 
 import type { Petition as PetitionData } from '@/lib/content';
-import ExternalLink from '../ExternalLink';
+import ButtonLink from '../ButtonLink';
 
 export default function Petition({ petition }: { petition: PetitionData }) {
   return (
@@ -9,7 +9,11 @@ export default function Petition({ petition }: { petition: PetitionData }) {
       <div className="container split">
         <div className="split__narrow">
           <h2 className="petition__title">{petition.heading}</h2>
-          <ExternalLink className="button button--white" href={petition.url}>{petition.button}</ExternalLink>
+          <div className="actions">
+            {petition.buttons.map((button) => (
+              <ButtonLink className="button button--white" button={button} key={button.id} />
+            ))}
+          </div>
         </div>
         <div className="split__wide petition__text">
           <ReactMarkdown>{petition.body}</ReactMarkdown>

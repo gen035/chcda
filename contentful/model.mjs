@@ -1,5 +1,6 @@
 // Creates the redesign content types: node contentful/model.mjs <env>
 // A type that exists and differs, possibly edited in the web app, is only overwritten with --update.
+// --update also deletes the fields that are no longer listed here, with what entries hold in them.
 import { isDeepStrictEqual } from 'node:util';
 import { createClient, fail, isPublished, parseArguments, requireEnvironment } from './management.mjs';
 
@@ -9,7 +10,6 @@ const { environment, options } = parseArguments(
 );
 
 const EMAIL = { regexp: { pattern: '^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$' }, message: 'Enter an email address.' };
-const URL_PATTERN = { regexp: { pattern: '^https://\\S+$' }, message: 'Enter a full link starting with https://' };
 const SLUG = {
   regexp: { pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' },
   message: 'Use lowercase letters without accents, numbers and hyphens only.',
@@ -81,7 +81,42 @@ const section = (id, name, help = KEEP_PUBLISHED) =>
     validations: [{ linkContentType: [`${id}Section`] }],
   });
 
+const LINK_TARGET = {
+  regexp: { pattern: '^(https://\\S+|#(homes|members|petition|contact))$' },
+  message: 'Enter a full link starting with https://, or #homes, #members, #petition or #contact.',
+};
+
+const buttons = (help) =>
+  field('buttons', 'Buttons', 'entryCardsEditor', help, {
+    required: false,
+    items: { type: 'Link', linkType: 'Entry', validations: [{ linkContentType: ['linkButton'] }] },
+    validations: [{ size: { max: 3 }, message: 'Add three buttons at most.' }],
+  });
+
+const linkButton = (id, name, help) =>
+  field(id, name, 'entryCardEditor', help, {
+    required: false,
+    linkType: 'Entry',
+    validations: [{ linkContentType: ['linkButton'] }],
+  });
+
 const CONTENT_TYPES = [
+  // Before the types that link to it.
+  {
+    id: 'linkButton',
+    name: 'Button or link',
+    description: 'A button or a link. One entry can be used in several places: a change applies to all of them.',
+    displayField: 'label',
+    fields: [
+      translated('label', 'Text', 'singleLine', 'The words visitors click on.'),
+      translated('url', 'Link', 'singleLine', 'The full link, starting with https://. For a section of the home page: #homes, #members, #petition or #contact.', {
+        validations: [LINK_TARGET],
+      }),
+      field('newTab', 'Open in a new tab', 'boolean', 'Choose Yes for another website, No for a section of this site.', {
+        defaultValue: { 'en-CA': true },
+      }),
+    ],
+  },
   {
     id: 'heroSection',
     name: 'Home: hero',
@@ -90,6 +125,7 @@ const CONTENT_TYPES = [
     fields: [
       translated('heading', 'Heading', 'singleLine', 'The large title at the top of the home page.'),
       translated('intro', 'Introduction', 'multipleLine', 'The sentence under the large title.'),
+      buttons('The first one is shown as a button, the others as links. Drag to reorder.'),
     ],
   },
   {
@@ -126,6 +162,7 @@ const CONTENT_TYPES = [
         validations: [{ size: { min: 1 }, message: 'Add at least one reason.' }],
       }),
       translated('note', 'Closing note', 'singleLine', 'The highlighted line after the reasons.'),
+      buttons('Shown before the closing note: the first one as a button, the others as links. Drag to reorder.'),
     ],
   },
   {
@@ -139,10 +176,7 @@ const CONTENT_TYPES = [
       }),
       translated('heading', 'Heading', 'singleLine', 'Title of the petition section.'),
       translated('body', 'Text', 'markdown', 'Leave an empty line between paragraphs. Start a line with "- " to make a list.'),
-      translated('button', 'Button text', 'singleLine', 'The words on the button.'),
-      translated('url', 'Form link', 'urlEditor', 'The full link to the petition form, starting with https://', {
-        validations: [URL_PATTERN],
-      }),
+      buttons('Shown under the title. Drag to reorder.'),
     ],
   },
   // Before the section that links to it.
@@ -223,12 +257,8 @@ const CONTENT_TYPES = [
     displayField: 'legalName',
     fields: [
       field('email', 'Contact email', 'singleLine', 'Shown to visitors.', { validations: [EMAIL] }),
-      field('facebookUrl', 'Facebook page link', 'urlEditor', 'The full link, starting with https://', {
-        validations: [URL_PATTERN],
-      }),
-      translated('applyUrl', 'Application form link', 'urlEditor', 'The full link, starting with https://. Each language has its own form.', {
-        validations: [URL_PATTERN],
-      }),
+      linkButton('menuButton', 'Menu button', 'The button in the menu on phones and tablets.'),
+      linkButton('facebookLink', 'Facebook link', 'At the bottom of every page, and in the sentence about news in the contact section.'),
       translated('legalName', 'Legal name', 'singleLine', 'The full legal name of the cooperative.'),
     ],
   },
@@ -271,6 +301,14 @@ if (!options.has('--update')) {
 
 for (const { id, path, wanted, controls } of types) {
   let current = await client.request('GET', path);
+  const isRemoved = (field) => !wanted.fields.some(({ id }) => id === field.id);
+  if (current?.fields.some(isRemoved)) {
+    // Contentful only deletes a field that the published type already omits.
+    const fields = current.fields.map((field) => (isRemoved(field) ? { ...field, required: false, omitted: true } : field));
+    current = await client.request('PUT', path, { body: { ...pick(current, TYPE_KEYS), fields }, headers: version(current) });
+    current = await client.request('PUT', `${path}/published`, { headers: version(current) });
+    console.log(`${id}: fields to delete: ${fields.filter(isRemoved).map((field) => field.id).join(', ')}`);
+  }
   if (!current || typeDiffers(current, wanted)) {
     current = await client.request('PUT', path, { body: wanted, headers: current ? version(current) : {} });
     console.log(`${id}: content type saved`);
