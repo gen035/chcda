@@ -1,4 +1,4 @@
-// Creates the redesign content types: node contentful/model.mjs <env>
+// Creates the content types: node contentful/model.mjs <env>
 // A type that exists and differs, possibly edited in the web app, is only overwritten with --update.
 // Fields that are no longer listed here are only deleted, with what entries hold in them, with
 // --delete-fields as well.
