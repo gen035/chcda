@@ -96,8 +96,7 @@ export interface Settings {
 
 const CONTENTFUL_LOCALES: Record<Locale, string> = { fr: 'fr-CA', en: 'en-CA' };
 
-// The entries there is only one of. Their ids are set by contentful/content, so they are the same
-// in every environment.
+// The entries there is only one of. A copy of an environment keeps their ids.
 const HOME_PAGE_ID = 'dcOCUrxvyAwPFv8ValvSa2';
 const SETTINGS_ID = 'j4NHSDFnIttEuFsoaSYzr3';
 

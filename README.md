@@ -14,7 +14,7 @@ yarn dev                             # local server
 yarn build && yarn start             # production build and server
 yarn lint
 npx tsc --noEmit
-node contentful/check-content.mjs    # seed content and message files are complete
+node messages/check.mjs              # both message files are complete
 ```
 
 The build reads content from Contentful, so it needs the variables below.
@@ -67,13 +67,11 @@ They write through the management API and read `.env.local` only.
 ```sh
 node contentful/environment.mjs create <environment>   # copy of master
 node contentful/model.mjs <environment>                # content types
-node contentful/seed.mjs <environment>                 # entries from contentful/content
 ```
 
-- Work in a separate environment. Writing to `master` is refused without `--allow-master`.
-- `seed.mjs` writes nothing if an entry was changed or deleted in Contentful since the last run. Copy those changes into `contentful/content` first; `--force=<id>[,<id>]` overwrites the named entries.
-- `model.mjs` writes nothing if an existing type differs; `--update` overwrites it. Fields that are no longer in the script are listed, and only deleted with `--update --delete-fields`; run `seed.mjs` right after.
-- Commit `contentful/seed-state.<environment>.json` after a run: it is how edits are detected.
+- `model.mjs` describes the content types. To change one, edit it there, try it in a copy of `master`, then run it on `master`, which is refused without `--allow-master`.
+- To read another environment locally, set `NEXT_CONTENTFUL_ENVIRONMENT` and use access tokens allowed to read it.
+- `model.mjs` writes nothing if an existing type differs; `--update` overwrites it. Fields that are no longer in the script are listed, and only deleted, with their content, with `--update --delete-fields`.
 
 ## Fonts
 
