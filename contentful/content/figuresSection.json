@@ -18,12 +18,12 @@
       "fr-CA": "pour un 4½, environ"
     },
     "value3": {
-      "en-CA": "55yo",
-      "fr-CA": "55 ans"
+      "en-CA": "55 and over",
+      "fr-CA": "55 ans et plus"
     },
     "label3": {
-      "en-CA": "and over",
-      "fr-CA": " et plus"
+      "en-CA": "retired or not",
+      "fr-CA": "à la retraite ou non"
     }
   }
 ]

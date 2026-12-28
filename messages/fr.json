@@ -45,7 +45,7 @@
     "bannerLabel": "Témoins",
     "title": "Votre choix concernant les témoins",
     "text": "Nous utilisons des témoins (cookies) pour mesurer la fréquentation du site et mémoriser votre langue.",
-    "policyLink": "Consulter la politique de cookies",
+    "policyLink": "Consulter la politique sur les témoins",
     "settings": "Paramètres",
     "essentialsOnly": "Essentiels seulement",
     "acceptAll": "Tout accepter",
@@ -66,7 +66,7 @@
     "legalLabel": "Mentions légales",
     "facebook": "Suivez-nous sur Facebook",
     "privacyPolicy": "Politique de confidentialité",
-    "cookiePolicy": "Politique de cookies",
+    "cookiePolicy": "Politique sur les témoins",
     "cookieSettings": "Paramètres des témoins",
     "signature": "{name}, {year}"
   },
