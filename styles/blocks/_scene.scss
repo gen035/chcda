@@ -46,11 +46,6 @@
       outline-color: var(--white);
     }
 
-    // Nothing moves, so there is nothing to pause.
-    @media (prefers-reduced-motion: reduce) {
-      display: none;
-    }
-
     @media print {
       display: none;
     }

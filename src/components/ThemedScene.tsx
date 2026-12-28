@@ -36,9 +36,9 @@ const subscribeNever = () => () => {};
 
 /**
  * The day or night illustration, following the theme, with a button that pauses it: the animation
- * of an SVG in `<img>` cannot be stopped, so the still file takes its place. Visitors who ask for
- * less motion only get the still one. Both themes load eagerly so that a page printed from dark
- * mode has the light one.
+ * of an SVG in `<img>` cannot be stopped, so the still file takes its place. It plays by default
+ * for everyone, reduced motion included: the owner's choice, so the button must always be there.
+ * Both themes load eagerly so that a page printed from dark mode has the light one.
  */
 export default function ThemedScene({ name, dayAlt, nightAlt }: ThemedSceneProps) {
   const t = useTranslations('scene');
@@ -53,16 +53,14 @@ export default function ThemedScene({ name, dayAlt, nightAlt }: ThemedSceneProps
   return (
     <div className={`scene scene--${name}`}>
       {scenes.map(({ files, theme, alt }) => (
-        <picture className={theme} key={theme}>
-          <source media="(prefers-reduced-motion: reduce)" srcSet={files.still.src} />
-          <Image
-            className="scene__image"
-            src={paused ? files.still : files.animated}
-            alt={alt}
-            loading="eager"
-            unoptimized
-          />
-        </picture>
+        <Image
+          className={`scene__image ${theme}`}
+          key={theme}
+          src={paused ? files.still : files.animated}
+          alt={alt}
+          loading="eager"
+          unoptimized
+        />
       ))}
       {hydrated && (
         <button
